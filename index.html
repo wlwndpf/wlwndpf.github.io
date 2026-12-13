@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="인프라보안 15기 지형주의 보안 포트폴리오. Blue Team Quest에서 실습 환경을 설계하고, AI의 실수를 테스트로 확인해 고친 과정을 기록합니다.">
+  <meta name="referrer" content="no-referrer">
+  <title>지형주 | Security Portfolio</title>
+  <link rel="icon" href="assets/shield.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="portfolio.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#about">본문 바로가기</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.6 14.1A9 9 0 0 1 9.9 3.4 9 9 0 1 0 20.6 14.1Z"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .9a11.4 11.4 0 0 0-3.6 22.2c.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.3-3.9-1.3-.5-1.3-1.2-1.7-1.2-1.7-1.1-.7 0-.7 0-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.3 1a2.5 2.5 0 0 1 .7-1.5c-2.5-.3-5.2-1.3-5.2-5.7 0-1.2.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3 0 0 .9-.3 3.1 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.1-1.2 3.1-1.2.6 1.5.2 2.7.1 3 .8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.2 5.7 .4 .4 .7 1.1 .7 2.2v2.8c0 .4 .2 .7 .8 .6A11.4 11.4 0 0 0 12 .9Z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+    <symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></symbol>
+    <symbol id="date" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
+    <symbol id="computer" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-4 0h8M6 8l2 2-2 2m5 0h3"/></symbol>
+    <symbol id="app" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 8h20M6 5.5h.2m2.6 0H9M10 12l-3 2.5 3 2.5m4-5 3 2.5-3 2.5"/></symbol>
+    <symbol id="chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16v-4m6 4V6m6 10V9"/></symbol>
+    <symbol id="activity" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
+    <symbol id="flow" viewBox="0 0 24 24"><rect x="2" y="2" width="7" height="7" rx="1.5"/><rect x="15" y="15" width="7" height="7" rx="1.5"/><path d="M5.5 9v6a3.5 3.5 0 0 0 3.5 3.5h6M13 5h6v6m-6 0 6-6"/></symbol>
+    <symbol id="flag" viewBox="0 0 24 24"><path d="M5 22V4c5-5 9 4 16-1v11c-7 5-11-4-16 1"/></symbol>
+    <symbol id="server" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h1m-1 11h1"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#about" aria-label="지형주 소개"><img src="assets/shield.svg" width="30" height="32" alt="">지형주</a>
+      <nav id="navigation" aria-label="주요 메뉴">
+        <a href="#about" aria-current="location">About</a>
+        <a href="#project">Project</a>
+        <a href="#lab">Lab</a>
+        <a href="#logs">Logs</a>
+        <a href="#vision">Vision</a>
+      </nav>
+      <div class="actions">
+        <button type="button" class="icon-btn theme" aria-label="라이트 모드로 전환"><svg><use href="#sun"/></svg></button>
+        <button type="button" class="git" aria-haspopup="dialog" aria-label="GitHub 저장소 안내">
+          <svg><use href="#github"/></svg>GitHub<svg class="small"><use href="#chev"/></svg>
+        </button>
+        <button type="button" class="icon-btn menu" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navigation"><svg><use href="#menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="intro" id="about" aria-labelledby="intro-title">
+      <div class="wrap hero">
+        <div class="greeting">
+          <div class="eyebrow"><i></i> Security Portfolio</div>
+          <h1 id="intro-title">안녕하세요,<br><span>지형주</span>입니다<span class="period">.</span></h1>
+          <p>인프라보안 15기에서 공부하는 예비 보안 엔지니어입니다.<br class="wide"> 직접 만든 웹앱에서 공격의 흔적을 찾고, 탐지부터 대응까지<br class="wide"> 이어지는 보안관제 시스템을 만듭니다.</p>
+          <div class="ctas">
+            <a class="btn primary" href="#project">프로젝트 보기<svg><use href="#arrow"/></svg></a>
+            <a class="btn secondary" href="#logs"><svg><use href="#book"/></svg>문제 해결 로그</a>
+          </div>
+        </div>
+        <div class="art" aria-hidden="true">
+          <div class="dots"></div>
+          <b class="star s1"></b><b class="star s2"></b><b class="star s3"></b><b class="star s4"></b>
+          <img src="assets/terminal.png" alt="" width="1312" height="1199" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+    <section id="project" aria-labelledby="project-title">
+      <div class="wrap content">
+        <div class="kicker"><span>01</span> Project</div>
+        <div class="title-row">
+          <div class="title"><h2 id="project-title">Blue Team Quest</h2><span class="status"><i></i>1주차 진행 중</span></div>
+          <div class="date"><svg><use href="#date"/></svg>2026.12.07 <span>—</span> 2027.03.05 <em></em> 13주</div>
+        </div>
+        <p class="lead">AI와 함께 보안관제 시스템을 만듭니다. AI가 어디서 틀렸는지, 어떤 테스트로 오류를 찾고 고쳤는지 기록합니다.</p>
+        <div class="roadmap" role="group" aria-label="단계별 계획 보기">
+          <button data-phase="0" aria-pressed="true"><svg><use href="#computer"/></svg><span>1주</span><b>실습 랩 구축</b></button>
+          <button data-phase="1" aria-pressed="false"><svg><use href="#app"/></svg><span>2–4주</span><b>웹앱 개발</b></button>
+          <button data-phase="2" aria-pressed="false"><svg><use href="#chart"/></svg><span>5–8주</span><b>SIEM 구축</b></button>
+          <button data-phase="3" aria-pressed="false"><svg><use href="#activity"/></svg><span>9–10주</span><b>ML 이상 탐지</b></button>
+          <button data-phase="4" aria-pressed="false"><svg><use href="#flow"/></svg><span>11–12주</span><b>SOAR 구현</b></button>
+          <button data-phase="5" aria-pressed="false"><svg><use href="#flag"/></svg><span>13주</span><b>최종 발표</b></button>
+        </div>
+        <div class="phase" aria-live="polite">
+          <div><h3>실습 랩과 포트폴리오 준비</h3><p>개인 PC에서 웹서버와 점검 클라이언트를 분리하고, 코드와 공개할 글을 두 저장소에 나눠 관리합니다.</p></div>
+          <a class="inline-link" href="#lab">구성도 보기<svg><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <section id="lab" aria-labelledby="lab-title">
+      <div class="wrap content">
+        <div class="kicker"><span>02</span> Lab</div>
+        <div class="title-row">
+          <h2 id="lab-title">실습 랩 구성도</h2>
+          <div class="date"><svg><use href="#lock"/></svg>개인 PC 내부 전용</div>
+        </div>
+        <p class="lead">실습 요청은 개인 PC 안에서만 주고받습니다. GitHub Pages에는 정리한 글과 그림만 올립니다.</p>
+        <figure class="diagram">
+          <figcaption>Docker Compose <span>·</span> 내부 네트워크 설계</figcaption>
+          <div class="network">
+            <div class="node"><svg><use href="#computer"/></svg><div><strong>점검 클라이언트</strong><small>Python · check</small></div></div>
+            <div class="wire"><code>GET /health</code><i></i><code>200 OK</code></div>
+            <div class="node"><svg><use href="#server"/></svg><div><strong>Ubuntu 24.04</strong><small>웹서버 · web</small></div></div>
+          </div>
+          <div class="lab-note">호스트 공개 포트 0개로 설정 <span>·</span> Ubuntu 컨테이너 실행 검증 전</div>
+        </figure>
+        <div class="facts">
+          <article><h3>도구 선택</h3><p>Ubuntu 24.04를 기준으로 두 컨테이너를 한 번에 다시 만들 수 있도록 Docker Compose를 골랐습니다. HTTP 응답은 Python 표준 라이브러리로 확인합니다.</p></article>
+          <article><h3>검증 결과</h3><p>Windows에서 단위 테스트 7개를 통과했습니다. 로컬 웹서버에 한 번 요청해 상태 코드 200과 본문 <code>ok</code>도 확인했습니다. 컨테이너 간 통신은 다음 점검 대상입니다.</p></article>
+        </div>
+      </div>
+    </section>
+    <section id="logs" aria-labelledby="logs-title">
+      <div class="wrap content">
+        <div class="kicker"><span>03</span> Logs</div>
+        <div class="title-row"><h2 id="logs-title">문제 해결 로그</h2><div class="date">1주차 기록 초안 · 2건</div></div>
+        <p class="lead">AI가 처음 작성한 코드를 테스트하면서 찾은 오류입니다. 두 건 모두 AI가 수정하고 재검증했으며, 직접 재현할 차례입니다.</p>
+        <div class="entries">
+          <details>
+            <summary><span class="seq">01</span><span class="subject">끝까지 오지 않은 응답이 정상으로 표시된 이유</span><time datetime="2026-12-13">2026.12.13</time><svg><use href="#chev"/></svg></summary>
+            <div class="entry">
+              <p><strong>AI의 판단</strong><span>상태 코드가 200이고 읽은 본문이 <code>ok</code>와 줄바꿈이면 정상으로 처리했습니다.</span></p>
+              <p><strong>확인한 근거</strong><span>8바이트를 보내겠다고 선언한 뒤 3바이트만 보낸 응답을 메모리에서 만들었습니다. 초안은 5바이트가 비어 있어도 성공을 반환했습니다.</span></p>
+              <p><strong>원인과 수정</strong><span>한 번 읽어 온 값이 기대한 문자열과 같다는 사실만으로 전체 응답이 왔다고 판단했습니다. 이제 예상 길이 3바이트, 헤더 값, 본문을 함께 대조합니다.</span></p>
+              <p><strong>다시 검증</strong><span><code>test_truncated_response</code>에서 끊긴 응답을 실패로 판정했습니다. 정상 응답도 별도 테스트에서 통과했습니다.</span></p>
+            </div>
+          </details>
+          <details>
+            <summary><span class="seq">02</span><span class="subject">랩 밖에서 실행한 점검 프로그램이 연결을 시도한 이유</span><time datetime="2026-12-13">2026.12.13</time><svg><use href="#chev"/></svg></summary>
+            <div class="entry">
+              <p><strong>AI의 판단</strong><span>웹서버의 직접 실행만 막으면 실수로 랩 밖에서 프로그램을 실행해도 괜찮다고 보았습니다.</span></p>
+              <p><strong>확인한 근거</strong><span>네트워크 연결 함수를 모의 객체로 바꾸고 랩 설정을 비웠습니다. 실제 요청은 보내지 않았지만, 연결 함수 호출이 한 번 기록됐습니다.</span></p>
+              <p><strong>원인과 수정</strong><span>클라이언트에도 독립적인 실행 경로가 있었습니다. 컨테이너 간 점검은 실행 표시가 없으면 연결 전에 종료하도록 바꿨습니다.</span></p>
+              <p><strong>다시 검증</strong><span><code>test_outside_lab</code>에서 연결 함수 호출이 0회임을 확인했습니다. 이 검사는 오실행을 줄이며, 실제 네트워크 격리는 별도로 확인해야 합니다.</span></p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section id="vision" aria-labelledby="vision-title">
+      <div class="wrap content">
+        <div class="kicker"><span>04</span> Vision</div>
+        <h2 id="vision-title">보안 투자의 효과를 어떻게 보여 줄까요?</h2>
+        <p>고객이 로그인하지 못하면 스타트업은 매출과 신뢰를 함께 잃을 수 있습니다. 보안 담당자로서 제가 먼저 확인할 것은 이상 징후를 얼마나 빨리 발견하고, 정상 고객의 접속은 얼마나 잘 지키는가입니다.</p>
+        <p>13주 동안 같은 실습 상황에서 탐지 시간과 오탐 건수, 대응 시간을 비교하겠습니다. 투자자에게는 어떤 조치가 피해를 줄일 수 있는지, 다음으로 어디에 투자해야 하는지 측정 결과로 설명하겠습니다.</p>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>© 2026 지형주 <em></em> Blue Team Quest</span><a href="#about">맨 위로<svg><use href="#arrow"/></svg></a></div></footer>
+  <dialog aria-labelledby="repo-title">
+    <div class="dialog-head"><h2 id="repo-title"><svg><use href="#github"/></svg>GitHub 저장소</h2><form method="dialog"><button class="icon-btn" aria-label="창 닫기" autofocus><svg><use href="#close"/></svg></button></form></div>
+    <h3>wlwndpf.github.io <span>공개</span></h3>
+    <p>자기소개와 13주 계획, 구성도, 민감한 내용을 뺀 문제 해결 요약을 담은 GitHub Pages 사이트입니다.</p>
+    <a class="inline-link" href="https://github.com/wlwndpf/wlwndpf.github.io" target="_blank" rel="noopener noreferrer">포트폴리오 소스 보기<svg><use href="#link"/></svg></a>
+    <h3>blue-team-quest <span>비공개</span></h3>
+    <p>실습 코드와 테스트, 날짜별 문제 해결 기록을 관리합니다. 비밀번호, API 키, 내부 주소와 원본 로그는 두 저장소 모두에 올리지 않습니다.</p>
+  </dialog>
+</body>
+</html>
+
+

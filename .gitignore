@@ -1,0 +1,12 @@
+# 공개 페이지에는 아래 정적 파일만 기본 추적한다.
+*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/style.css
+!/portfolio.js
+!/assets/
+!/assets/shield.svg
+!/assets/terminal.png
+!/assets/PretendardVariable.woff2
+!/assets/Pretendard-LICENSE.txt
