@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="지형주의 Blue Team Quest 투자 브리핑. 실습 랩 재구축과 AI 코드 검증 결과를 바탕으로 로그인 탐지 실험을 제안합니다.">
+  <title>고객의 로그인을 지키는 보안 투자 | 지형주</title>
+  <link rel="icon" href="assets/shield.svg" type="image/svg+xml">
+  <style>
+    @font-face{font-family:Pretendard;src:url("assets/PretendardVariable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+    :root{--ink:#f0f6fc;--copy:#bac8d7;--soft:#9cabbf;--mint:#57efb5;--line:#293745;--bg:#0a1017;--mono:Consolas,monospace}
+    *{box-sizing:border-box}
+    html{background:var(--bg);color:var(--ink);scroll-snap-type:y proximity;scroll-behavior:smooth}
+    body,h1,h2,h3,p,figure,ol{margin:0}
+    body{font:460 18px/1.65 Pretendard,"Malgun Gothic",sans-serif;letter-spacing:-.023em;word-break:keep-all;overflow-wrap:anywhere}
+    a{color:inherit;text-decoration:none}
+    a:hover{color:var(--mint)}
+    a:focus-visible{outline:3px solid var(--mint);outline-offset:5px;border-radius:4px}
+    header{position:fixed;inset:0 0 auto;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+    .bar,section{width:min(88%,1170px);margin:auto}
+    .bar,.brand,nav,footer,.links,.steps,.steps li,.caption,.back{display:flex;align-items:center}
+    .bar,footer,.caption{justify-content:space-between}
+    .bar{height:72px;gap:14px}
+    .brand{gap:11px;font-weight:730;font-size:19px}
+    .back{gap:8px;color:var(--copy);font-size:15px}
+    nav{gap:6px;position:absolute;left:50%;transform:translateX(-50%)}
+    nav a{display:grid;place-items:center;height:44px;width:44px;color:var(--soft);font:600 14px var(--mono);border-bottom:2px solid transparent}
+    nav a:hover,nav a:focus-visible{color:var(--mint);border-color:currentColor}
+    section{min-height:100vh;min-height:100svh;scroll-snap-align:start;display:flex;flex-direction:column;padding:104px 0 26px;gap:24px}
+    .body{margin:auto 0}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center}
+    .opening{grid-template-columns:1.13fr 1fr}
+    .key,.folio{color:var(--mint);font:600 14px/1.4 var(--mono);letter-spacing:.095em}
+    .key{margin-bottom:20px;display:flex;gap:13px;align-items:center}
+    .key::before{content:"";width:9px;height:9px;background:var(--mint);box-shadow:0 0 14px #57efb577}
+    h1,h2{font-size:clamp(35px,4.15vw,58px);line-height:1.2;letter-spacing:-.047em;text-wrap:balance;font-weight:750}
+    h1{font-size:clamp(42px,4.95vw,67px)}
+    h1 span,h2 span,.lead b,.accent{color:var(--mint)}
+    .lead{margin-top:24px;font-size:clamp(17px,1.65vw,22px);line-height:1.72;color:var(--copy);max-width:820px;text-wrap:pretty}
+    .lead b{font-weight:640}
+    .art{position:relative;display:grid;place-items:center;background:radial-gradient(ellipse,#57efb51a,transparent 69%)}
+    .art::before{content:"";position:absolute;inset:-8% -6%;background:radial-gradient(circle,#65ebbc50 1px,transparent 1.2px) 0 0/21px 21px;mask-image:radial-gradient(ellipse,#000 38%,transparent 75%)}
+    .art img{width:86%;height:auto;position:relative}
+    .note{color:var(--soft);font-size:15px;line-height:1.65;margin-top:20px}
+    .duration{font-size:clamp(58px,7.3vw,104px);font-weight:720;letter-spacing:-.06em;line-height:1.2;color:var(--mint);font-variant-numeric:tabular-nums;margin-top:24px}
+    .duration small{font-size:.52em;margin-left:.1em}
+    .steps{padding:0;list-style:none;align-items:start;margin-top:38px}
+    .steps li{position:relative;flex:1;align-items:flex-start;flex-direction:column;padding-top:22px;border-top:2px solid var(--line);font-size:17px;color:var(--copy)}
+    .steps li::before{content:"";background:var(--mint);position:absolute;width:11px;height:11px;top:-6.5px;left:0}
+    .steps b{font:600 23px/1.4 var(--mono);color:var(--ink)}
+    .steps li:last-child b{color:var(--mint)}
+    .proof{grid-template-columns:.93fr 1.07fr}
+    .proof h2{font-size:clamp(34px,3.85vw,54px)}
+    .proof .lead{font-size:clamp(17px,1.55vw,21px)}
+    .caption{gap:8px;color:var(--copy);font-size:15px;margin:13px 0 0}
+    .caption span{font-size:14px;color:var(--mint);flex-shrink:0}
+    figure a{display:block}
+    .screen{background:#000;display:block;overflow:hidden;aspect-ratio:570/300;box-shadow:0 0 0 1px #35495a;border-radius:11px}
+    .screen img{display:block;width:224.561404%;height:auto}
+    figure a:hover .screen{box-shadow:0 0 0 1px var(--mint)}
+    .findings{margin-top:22px;display:grid;gap:12px}
+    .findings div{border-left:2px solid var(--mint);padding-left:16px}
+    .findings b{display:block;font-weight:660}
+    .findings p{font-size:16px;color:var(--copy)}
+    .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin:32px 0 24px;padding:26px 0;border-block:1px solid var(--line)}
+    h3{font-size:22px;line-height:1.35;margin-bottom:8px}
+    h3 span{color:var(--mint);font:600 17px var(--mono);margin-right:10px}
+    .metrics p,.plan{color:var(--copy)}
+    .plan{max-width:980px}
+    .plan b{color:var(--ink)}
+    footer{padding-top:18px;border-top:1px solid var(--line);gap:16px}
+    .folio{color:var(--soft);font-size:13px}
+    .links{gap:24px;font-size:16px;font-weight:620}
+    .links a{padding:9px 0}
+    .links a:last-child{color:var(--mint)}
+    .links a:hover,.back:hover{text-decoration:underline;text-underline-offset:5px}
+    @media (max-width:820px){
+      .bar,section{width:89%}
+      .bar{height:60px}
+      .brand{font-size:17px;gap:7px}
+      .brand img{width:23px;height:auto}
+      .back{font-size:14px}
+      section{padding:88px 0 22px;gap:24px}
+      .split{grid-template-columns:1fr;gap:26px}
+      .art{width:min(66%,330px);justify-self:center}
+      figure{width:min(100%,570px);margin-inline:auto}
+      .proof h2 br{display:none}
+      .metrics{gap:18px}
+      .metrics p,.plan,body{font-size:16px}
+      .findings{margin-top:16px}
+      .key{font-size:13px;margin-bottom:14px}
+      .lead{margin-top:16px}
+      .note{margin-top:14px;font-size:14px}
+      .links{gap:18px;font-size:15px}
+      .steps li{font-size:15px}
+      .steps b{font-size:20px}
+    }
+    @media (max-width:630px){
+      nav{display:none}
+      .bar,section{width:88%}
+      .folio{font-size:12px;letter-spacing:.05em}
+      .links{gap:14px}
+      .links a{padding:10px 0}
+      h1{font-size:clamp(31px,8.8vw,48px)}
+      h2,.proof h2{font-size:clamp(27px,7.3vw,38px)}
+      .proof h2 br{display:initial}
+      .steps{display:grid;gap:0;margin-top:26px}
+      .steps li{flex-direction:row;gap:22px;border-left:2px solid var(--line);border-top:0;padding:6px 0 7px 20px;align-items:center}
+      .steps li::before{left:-6.5px;top:calc(50% - 5.5px)}
+      .caption,.caption span{font-size:13px}
+      .metrics{grid-template-columns:1fr;gap:16px;margin:21px 0;padding:20px 0}
+      h3{font-size:19px;margin-bottom:3px}
+      h3 span{font-size:15px}
+      .findings p,.metrics p,.plan{font-size:15px}
+      .key{font-size:12px;letter-spacing:.075em}
+      footer{padding-top:10px;gap:8px}
+      .screen{border-radius:6px}
+    }
+    @media (max-width:380px){
+      .folio{letter-spacing:0;font-size:11px}
+      .links{font-size:14px;gap:12px}
+      .detail{display:none}
+      .lead,.proof .lead{font-size:16px}
+    }
+    @media screen and (min-width:821px) and (max-height:800px){
+      .bar{height:58px}
+      section{padding:78px 0 12px;gap:12px}
+      .key{margin-bottom:12px}
+      .lead,.proof .lead{margin-top:14px;font-size:18px}
+      .note{margin-top:14px}
+      .metrics{margin:20px 0;padding:18px 0}
+      .metrics p,.plan{font-size:16px}
+      .steps{margin-top:26px}
+      footer{padding-top:8px}
+    }
+    @media (max-height:600px),(prefers-reduced-motion:reduce){
+      html{scroll-snap-type:none;scroll-behavior:auto}
+    }
+    @media print{
+      @page{size:A4 landscape;margin:0}
+      :root{--ink:#111e2b;--copy:#314659;--mint:#00684b;--soft:#44556b;--bg:white;--line:#c8d2da}
+      html{scroll-snap-type:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+      header,.links,.caption span{display:none}
+      section{min-height:0;width:100%;height:209mm;padding:16mm 17mm 9mm;break-after:page;break-inside:avoid}
+      section:last-child{break-after:auto}
+      .folio::after{content:"   /   BLUE TEAM QUEST     2026.12.13     지형주"}
+      .art::before{display:none}
+      .screen{border-radius:0}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a class="brand" href="#intro"><img src="assets/shield.svg" alt="" width="27" height="29">지형주</a>
+      <nav aria-label="발표 순서">
+        <a class="num" href="#intro" aria-label="1장 고객의 로그인">01</a>
+        <a class="num" href="#rebuild" aria-label="2장 실습 랩 자동화">02</a>
+        <a class="num" href="#web" aria-label="3장 웹 응답 검증">03</a>
+        <a class="num" href="#tests" aria-label="4장 AI 오류 검증">04</a>
+        <a class="num" href="#decision" aria-label="5장 투자 제안">05</a>
+      </nav>
+      <a class="back" href="index.html#vision">포트폴리오로 돌아가기 ↗</a>
+    </div>
+  </header>
+  <main>
+    <section id="intro" aria-labelledby="title">
+      <div class="body split opening">
+        <div>
+          <p class="key">BLUE TEAM QUEST · 90 SEC</p>
+          <h1 id="title">고객의 로그인을<br><span>지키는 보안 투자</span></h1>
+          <p class="lead">인프라보안 15기 지형주입니다. 이상 징후를 늦게 발견해도, 정상 고객을 잘못 막아도 서비스에 대한 신뢰를 잃을 수 있습니다.</p>
+          <p class="note">1주차 투자 브리핑　·　2026.12.13</p>
+        </div>
+        <div class="art"><img src="assets/terminal.png" width="1312" height="1199" alt=""></div>
+      </div>
+      <footer><span class="folio">01 / 05</span><div class="links"><a href="#rebuild">실험 환경 보기 ↓</a></div></footer>
+    </section>
+
+    <section id="rebuild" aria-labelledby="rebuild-title">
+      <div class="body">
+        <p class="key">02 · REPRODUCIBILITY</p>
+        <h2 id="rebuild-title">같은 조건에서 다시 실험할 수 있을까?</h2>
+        <p class="lead">한 명령으로 새 VirtualBox 가상머신 한 대에 Ubuntu와 Docker를 설치했습니다. 두 차례 모두 빈 디스크에서 시작해 웹 응답과 코드 검사를 통과했습니다.</p>
+        <p class="duration">7<small>분</small> 17<small>초</small></p>
+        <p class="note">두 번째 실행에서 준비된 설치 자료 검사부터 VM 종료와 등록 해제까지 걸린 시간입니다. 첫 번째 실행은 6분 33초였습니다.</p>
+        <ol class="steps" aria-label="두 번째 실행의 단계별 누적 경과 시간">
+          <li><b>1:24</b>빈 디스크 확인</li>
+          <li><b>5:23</b>Ubuntu 설치 완료</li>
+          <li><b>6:18</b>웹 응답 검사 통과</li>
+          <li><b>7:17</b>VM 등록 해제</li>
+        </ol>
+      </div>
+      <footer><span class="folio">02 / 05</span><div class="links"><a href="#intro">↑ 이전</a><a href="#web">웹 응답 검증 ↓</a></div></footer>
+    </section>
+
+    <section id="web" aria-labelledby="web-title">
+      <div class="body split proof">
+        <div>
+          <p class="key">03 · ISOLATED LAB</p>
+          <h2 id="web-title">두 환경의 웹 응답이<br> <span>같았습니다.</span></h2>
+          <p class="lead">기존 VMware와 VirtualBox의 Ubuntu 두 대에서 각각 점검했습니다. 둘 다 HTTP 200을 반환했고, 본문 3바이트가 일치했습니다.</p>
+          <p class="lead">새로 만든 VM 한 대에서도 같은 응답을 확인했습니다. 호스트에 공개한 웹 포트는 <b>0개</b>였습니다.</p>
+        </div>
+        <figure>
+          <a href="week01-web.png" target="_blank" rel="noopener">
+            <span class="screen"><img src="week01-web.png" width="1280" height="800" alt="새 Ubuntu VM에서 HTTP 200, 본문 3바이트 일치, 내부 전용 네트워크와 공개 포트 0개 확인"></span>
+            <span class="caption">2차 재구축 · 웹 점검 화면<span>원본 보기 ↗</span></span>
+          </a>
+        </figure>
+      </div>
+      <footer><span class="folio">03 / 05</span><div class="links"><a href="#rebuild">↑ 이전</a><a href="#tests">AI 오류 검증 ↓</a></div></footer>
+    </section>
+
+    <section id="tests" aria-labelledby="tests-title">
+      <div class="body split proof">
+        <div>
+          <p class="key">04 · AUTOMATED TESTS</p>
+          <h2 id="tests-title">정상처럼 보이는 실패를<br> <span>어떻게 찾았을까?</span></h2>
+          <p class="lead">AI가 작성한 첫 코드에 두 가지 반례를 넣었습니다. 수정한 코드는 단위 테스트 7개를 모두 통과했습니다.</p>
+          <div class="findings">
+            <div><b>끊긴 응답을 정상으로 판정</b><p>8바이트 중 3바이트만 도착하면 이제 거부합니다.</p></div>
+            <div><b>랩 밖에서 연결을 시도</b><p>실행 조건을 검사하자 모의 호출이 1회에서 0회로 줄었습니다.</p></div>
+          </div>
+          <p class="note">AI가 자동으로 검증한 결과입니다. 직접 재현은 남아 있습니다.</p>
+        </div>
+        <figure>
+          <a href="week01-tests.png" target="_blank" rel="noopener">
+            <span class="screen"><img src="week01-tests.png" width="1280" height="800" alt="자동 검증 결과, 불완전 응답 거부와 모의 호출 0회, 단위 테스트 7개 통과"></span>
+            <span class="caption">2차 재구축 · 수정 전후 비교<span>원본 보기 ↗</span></span>
+          </a>
+        </figure>
+      </div>
+      <footer><span class="folio">04 / 05</span><div class="links"><a href="#web">↑ 이전</a><a href="#decision">투자 제안 ↓</a></div></footer>
+    </section>
+
+    <section id="decision" aria-labelledby="decision-title">
+      <div class="body">
+        <p class="key">05 · INVESTMENT DECISION</p>
+        <h2 id="decision-title"><span>로그인 기록과 탐지 실험</span>에<br>먼저 투자해 주세요.</h2>
+        <p class="lead">다음 단계에서 로그인 기록을 수집하고 탐지 규칙을 검증할 개발 시간을 승인해 주세요. 같은 실습 상황을 반복해 아래 세 지표를 비교하겠습니다.</p>
+        <div class="metrics">
+          <div><h3><span>01</span>탐지 시간</h3><p>이상 징후부터 첫 경보까지 몇 초 걸렸나?</p></div>
+          <div><h3><span>02</span>오탐 건수</h3><p>정상 로그인 100건 중 몇 건에 경보가 울렸나?</p></div>
+          <div><h3><span>03</span>대응 시간</h3><p>첫 경보부터 조치 완료까지 몇 초 걸렸나?</p></div>
+        </div>
+        <p class="plan"><b>후속 투자 기준</b>　탐지가 늦거나 오탐이 많으면 수집 방식과 탐지 규칙을 개선하겠습니다. 경보 후 조치가 지연되면 대응 자동화에 우선 투자를 제안하겠습니다.</p>
+        <p class="note">세 지표는 측정 예정입니다. 현재 확인한 범위는 실습 환경과 웹 응답, 점검 코드입니다.</p>
+      </div>
+      <footer><span class="folio">05 / 05</span><div class="links"><a href="#tests">↑ 이전</a><a href="index.html#vision">포트폴리오<span class="detail">로 돌아가기</span> ↗</a></div></footer>
+    </section>
+  </main>
+</body>
+</html>

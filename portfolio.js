@@ -135,7 +135,7 @@ dialog.addEventListener("click", event => {
 });
 
 
-// 같은 화면에서 두 캡처를 바꿔 보거나 원본 크기로 확대한다.
+// 같은 화면에서 콘솔 캡처를 바꿔 보거나 원본 크기로 확대한다.
 const captureModal = document.querySelector(".capture-dialog");
 const imageBox = captureModal.querySelector(".preview-area");
 const zoom = captureModal.querySelector(".zoom");
