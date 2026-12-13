@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <meta name="description" content="인프라보안 15기 지형주의 보안 포트폴리오. Blue Team Quest에서 실습 환경을 설계하고, AI의 실수를 테스트로 확인해 고친 과정을 기록합니다.">
+  <meta name="description" content="지형주의 Blue Team Quest. VMware와 VirtualBox에서 검증한 Ubuntu 보안 실습 랩, Docker 상태 점검 결과와 AI 문제 해결 기록을 소개합니다.">
   <meta name="referrer" content="no-referrer">
-  <title>지형주 | Security Portfolio</title>
+  <title>지형주 | Blue Team Quest · 보안 포트폴리오</title>
   <link rel="icon" href="assets/shield.svg" type="image/svg+xml">
   <link rel="preload" href="assets/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script src="portfolio.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="portfolio.js?v=2" defer></script>
 </head>
 <body>
-  <a class="skip" href="#about">본문 바로가기</a>
+  <a class="skip" href="#home">본문 바로가기</a>
   <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
     <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
     <symbol id="moon" viewBox="0 0 24 24"><path d="M20.6 14.1A9 9 0 0 1 9.9 3.4 9 9 0 1 0 20.6 14.1Z"/></symbol>
@@ -33,15 +33,28 @@
     <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
     <symbol id="link" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+    <symbol id="stack" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 20V12l9-5M3 7l9 5m-4.5-7.5 9 5"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M17 12a5 5 0 1 1-5-5m0 5 7-7"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="notebook" viewBox="0 0 24 24"><path d="M7 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM3 8h4m-4 8h4m4-8h5m-5 4h4"/></symbol>
+    <symbol id="terminal" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m8 0h8"/></symbol>
+    <symbol id="shieldcheck" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5Zm-3.5 9.5 2.5 2.5 5-5"/></symbol>
   </svg>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="#about" aria-label="지형주 소개"><img src="assets/shield.svg" width="30" height="32" alt="">지형주</a>
+      <a class="brand" href="#home" aria-label="지형주 소개"><img src="assets/shield.svg" width="30" height="32" alt="">지형주</a>
       <nav id="navigation" aria-label="주요 메뉴">
-        <a href="#about" aria-current="location">About</a>
-        <a href="#project">Project</a>
-        <a href="#lab">Lab</a>
-        <a href="#logs">Logs</a>
+        <a href="#home" aria-current="location">Home</a>
+        <a href="#project">Dashboard</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#lab">VM Lab</a>
+        <a href="#docker">Docker</a>
+        <a href="#logs">AI Logs</a>
+        <a href="#about">About</a>
         <a href="#vision">Vision</a>
       </nav>
       <div class="actions">
@@ -54,15 +67,15 @@
     </div>
   </header>
   <main>
-    <section class="intro" id="about" aria-labelledby="intro-title">
+    <section class="intro" id="home" aria-labelledby="intro-title">
       <div class="wrap hero">
         <div class="greeting">
-          <div class="eyebrow"><i></i> Security Portfolio</div>
+          <div class="eyebrow"><i></i>Security Portfolio</div>
           <h1 id="intro-title">안녕하세요,<br><span>지형주</span>입니다<span class="period">.</span></h1>
-          <p>인프라보안 15기에서 공부하는 예비 보안 엔지니어입니다.<br class="wide"> 직접 만든 웹앱에서 공격의 흔적을 찾고, 탐지부터 대응까지<br class="wide"> 이어지는 보안관제 시스템을 만듭니다.</p>
+          <p>인프라보안 15기에서 보안관제를 공부합니다.<br>직접 만든 웹앱의 로그에서 이상 징후를 찾고,<br class="wide"> 탐지부터 대응까지 걸리는 시간을 줄이는 게 목표입니다.</p>
           <div class="ctas">
-            <a class="btn primary" href="#project">프로젝트 보기<svg><use href="#arrow"/></svg></a>
-            <a class="btn secondary" href="#logs"><svg><use href="#book"/></svg>문제 해결 로그</a>
+            <a class="btn primary" href="#docker">실습 결과 보기<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="btn secondary" href="#logs"><svg aria-hidden="true"><use href="#book"/></svg>문제 해결 로그</a>
           </div>
         </div>
         <div class="art" aria-hidden="true">
@@ -72,92 +85,301 @@
         </div>
       </div>
     </section>
+
     <section id="project" aria-labelledby="project-title">
-      <div class="wrap content">
-        <div class="kicker"><span>01</span> Project</div>
+      <div class="wrap content" id="dashboard">
+        <div class="kicker"><span>01</span>Dashboard</div>
         <div class="title-row">
           <div class="title"><h2 id="project-title">Blue Team Quest</h2><span class="status"><i></i>1주차 진행 중</span></div>
-          <div class="date"><svg><use href="#date"/></svg>2026.12.07 <span>—</span> 2027.03.05 <em></em> 13주</div>
+          <div class="date"><svg aria-hidden="true"><use href="#date"/></svg>2026.12.07 <span>—</span> 2027.03.05 <em></em> 13주</div>
         </div>
-        <p class="lead">AI와 함께 보안관제 시스템을 만듭니다. AI가 어디서 틀렸는지, 어떤 테스트로 오류를 찾고 고쳤는지 기록합니다.</p>
-        <div class="roadmap" role="group" aria-label="단계별 계획 보기">
-          <button data-phase="0" aria-pressed="true"><svg><use href="#computer"/></svg><span>1주</span><b>실습 랩 구축</b></button>
-          <button data-phase="1" aria-pressed="false"><svg><use href="#app"/></svg><span>2–4주</span><b>웹앱 개발</b></button>
-          <button data-phase="2" aria-pressed="false"><svg><use href="#chart"/></svg><span>5–8주</span><b>SIEM 구축</b></button>
-          <button data-phase="3" aria-pressed="false"><svg><use href="#activity"/></svg><span>9–10주</span><b>ML 이상 탐지</b></button>
-          <button data-phase="4" aria-pressed="false"><svg><use href="#flow"/></svg><span>11–12주</span><b>SOAR 구현</b></button>
-          <button data-phase="5" aria-pressed="false"><svg><use href="#flag"/></svg><span>13주</span><b>최종 발표</b></button>
+        <div class="stats">
+          <a href="#roadmap"><div class="stat-top"><svg aria-hidden="true"><use href="#radar"/></svg>현재 주차<svg aria-hidden="true"><use href="#link"/></svg></div><strong>01<small> / 13</small></strong><span class="ring" aria-hidden="true"></span><p>실습 랩 구축</p></a>
+          <a href="#vms"><div class="stat-top"><svg aria-hidden="true"><use href="#stack"/></svg>가상머신<svg aria-hidden="true"><use href="#link"/></svg></div><strong>12<small>대</small></strong><p>Linux 6대 부팅 확인</p></a>
+          <a href="#docker"><div class="stat-top"><svg aria-hidden="true"><use href="#cube"/></svg>Docker 검증<svg aria-hidden="true"><use href="#link"/></svg></div><strong>2<small> / 2</small></strong><p>두 환경 모두 HTTP 200</p></a>
+          <a href="#logs"><div class="stat-top"><svg aria-hidden="true"><use href="#notebook"/></svg>AI 문제 해결<svg aria-hidden="true"><use href="#link"/></svg></div><strong>02<small>건</small></strong><p>오류 재현과 수정 기록</p></a>
         </div>
-        <div class="phase" aria-live="polite">
-          <div><h3>실습 랩과 포트폴리오 준비</h3><p>개인 PC에서 웹서버와 점검 클라이언트를 분리하고, 코드와 공개할 글을 두 저장소에 나눠 관리합니다.</p></div>
-          <a class="inline-link" href="#lab">구성도 보기<svg><use href="#arrow"/></svg></a>
-        </div>
+        <div class="next-line"><span><svg aria-hidden="true"><use href="#right"/></svg>다음 목표</span>웹앱의 로그인 기능을 만들고, 정상 요청이 어떤 기록을 남기는지 확인합니다.</div>
       </div>
     </section>
-    <section id="lab" aria-labelledby="lab-title">
+
+    <section id="roadmap" aria-labelledby="roadmap-title">
       <div class="wrap content">
-        <div class="kicker"><span>02</span> Lab</div>
+        <div class="kicker"><span>02</span>Roadmap</div>
         <div class="title-row">
-          <h2 id="lab-title">실습 랩 구성도</h2>
-          <div class="date"><svg><use href="#lock"/></svg>개인 PC 내부 전용</div>
+          <h2 id="roadmap-title">13주간의 보안관제 프로젝트</h2>
+          <button type="button" class="inline-link" id="all-weeks" aria-controls="weeks" aria-expanded="false">전체 일정 보기<svg aria-hidden="true"><use href="#chev"/></svg></button>
         </div>
-        <p class="lead">실습 요청은 개인 PC 안에서만 주고받습니다. GitHub Pages에는 정리한 글과 그림만 올립니다.</p>
-        <figure class="diagram">
-          <figcaption>Docker Compose <span>·</span> 내부 네트워크 설계</figcaption>
-          <div class="network">
-            <div class="node"><svg><use href="#computer"/></svg><div><strong>점검 클라이언트</strong><small>Python · check</small></div></div>
-            <div class="wire"><code>GET /health</code><i></i><code>200 OK</code></div>
-            <div class="node"><svg><use href="#server"/></svg><div><strong>Ubuntu 24.04</strong><small>웹서버 · web</small></div></div>
-          </div>
-          <div class="lab-note">호스트 공개 포트 0개로 설정 <span>·</span> Ubuntu 컨테이너 실행 검증 전</div>
-        </figure>
-        <div class="facts">
-          <article><h3>도구 선택</h3><p>Ubuntu 24.04를 기준으로 두 컨테이너를 한 번에 다시 만들 수 있도록 Docker Compose를 골랐습니다. HTTP 응답은 Python 표준 라이브러리로 확인합니다.</p></article>
-          <article><h3>검증 결과</h3><p>Windows에서 단위 테스트 7개를 통과했습니다. 로컬 웹서버에 한 번 요청해 상태 코드 200과 본문 <code>ok</code>도 확인했습니다. 컨테이너 간 통신은 다음 점검 대상입니다.</p></article>
+        <p class="lead">웹앱에서 수집한 로그로 탐지 규칙을 만들고, 이상 징후를 발견하면 대응하는 시스템까지 연결합니다.</p>
+        <div class="roadmap" role="group" aria-label="단계별 일정">
+          <button data-phase="0" aria-pressed="true" aria-controls="weeks"><svg aria-hidden="true"><use href="#computer"/></svg><span>1주</span><b>실습 랩 구축</b></button>
+          <button data-phase="1" aria-pressed="false" aria-controls="weeks"><svg aria-hidden="true"><use href="#app"/></svg><span>2–4주</span><b>웹앱 개발</b></button>
+          <button data-phase="2" aria-pressed="false" aria-controls="weeks"><svg aria-hidden="true"><use href="#chart"/></svg><span>5–8주</span><b>SIEM 구축</b></button>
+          <button data-phase="3" aria-pressed="false" aria-controls="weeks"><svg aria-hidden="true"><use href="#activity"/></svg><span>9–10주</span><b>ML 이상 탐지</b></button>
+          <button data-phase="4" aria-pressed="false" aria-controls="weeks"><svg aria-hidden="true"><use href="#flow"/></svg><span>11–12주</span><b>SOAR 구현</b></button>
+          <button data-phase="5" aria-pressed="false" aria-controls="weeks"><svg aria-hidden="true"><use href="#flag"/></svg><span>13주</span><b>최종 발표</b></button>
+        </div>
+        <div id="weeks" aria-live="polite">
+          <article data-stage="0">
+            <div><strong>01주차</strong> <span>12.07 – 12.13</span></div>
+            <div><h3>실습 랩과 포트폴리오</h3><p>두 Ubuntu VM에서 웹 응답을 비교하고 실습망의 공개 포트를 확인합니다.</p></div>
+            <a class="inline-link" href="#lab">실습 랩 보기<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </article>
+          <article data-stage="1">
+            <div><strong>02주차</strong> <span>12.14 – 12.20</span></div>
+            <div><h3>웹앱 기본 기능</h3><p>가입부터 로그인까지 사용자 흐름을 만들고 정상 요청의 기준을 정합니다.</p></div>
+            <span class="future">다음 주</span>
+          </article>
+          <article data-stage="1">
+            <div><strong>03주차</strong> <span>12.21 – 12.27</span></div>
+            <div><h3>웹앱 이벤트 기록</h3><p>요청 시각과 처리 결과를 남기고 기록에서 개인정보를 뺍니다.</p></div>
+            <span class="future">예정</span>
+          </article>
+          <article data-stage="1">
+            <div><strong>04주차</strong> <span>12.28 – 01.03</span></div>
+            <div><h3>보안 점검과 로그 비교</h3><p>격리한 환경에서 정상과 비정상 사례를 구분하고 수집할 필드를 고릅니다.</p></div>
+            <span class="future">예정</span>
+          </article>
+          <article data-stage="2">
+            <div><strong>05주차</strong> <span>01.04 – 01.10</span></div>
+            <div><h3>수집 에이전트</h3><p>웹앱이 기록한 이벤트를 읽고 전송 전후의 건수를 대조합니다.</p></div>
+            <span class="future">예정</span>
+          </article>
+          <article data-stage="2">
+            <div><strong>06주차</strong> <span>01.11 – 01.17</span></div>
+            <div><h3>수집 서버</h3><p>서로 다른 형식의 이벤트를 같은 시간 기준으로 저장하고 검색합니다.</p></div>
+            <span class="future">예정</span>
+          </article>
+          <article data-stage="2">
+            <div><strong>07주차</strong> <span>01.18 – 01.24</span></div>
+            <div><h3>탐지 규칙</h3><p>이상 징후에 경보가 울리는 조건을 정하고 정상 사례로 오탐을 확인합니다.</p></div>
+            <span class="future">예정</span>
+          </article>
+          <article data-stage="2">
+            <div><strong>08주차</strong> <span>01.25 – 01.31</span></div>
+            <div><h3>관제 대시보드</h3><p>경보에서 처음 기록된 이벤트까지 추적할 수 있도록 연결합니다.</p></div>
+            <span class="future">예정</span>
+          </article>
+          <article data-stage="3">
+            <div><strong>09주차</strong> <span>02.01 – 02.07</span></div>
+            <div><h3>데이터셋과 모델</h3><p>실습 기록을 학습용과 평가용으로 나눠 평소와 다른 패턴을 찾습니다.</p></div>
+            <span class="future">예정</span>
+          </article>
+          <article data-stage="3">
+            <div><strong>10주차</strong> <span>02.08 – 02.14</span></div>
+            <div><h3>탐지 결과 비교</h3><p>같은 데이터로 규칙과 모델을 평가하고 놓친 사례를 SIEM에서 비교합니다.</p></div>
+            <span class="future">예정</span>
+          </article>
+          <article data-stage="4">
+            <div><strong>11주차</strong> <span>02.15 – 02.21</span></div>
+            <div><h3>대응 플레이북</h3><p>경보별로 확인, 승인, 조치, 복구 순서를 정하고 담당자의 판단이 필요한 단계를 표시합니다.</p></div>
+            <span class="future">예정</span>
+          </article>
+          <article data-stage="4">
+            <div><strong>12주차</strong> <span>02.22 – 02.28</span></div>
+            <div><h3>대응 자동화와 이력</h3><p>반복 업무를 자동화하고 사건별 처리 시간과 결과를 남깁니다.</p></div>
+            <span class="future">예정</span>
+          </article>
+          <article data-stage="5">
+            <div><strong>13주차</strong> <span>03.01 – 03.05</span></div>
+            <div><h3>투자자를 위한 시연</h3><p>탐지 시간과 오탐 건수, 대응 시간의 변화를 근거로 투자 우선순위를 제안합니다.</p></div>
+            <span class="future">예정</span>
+          </article>
         </div>
       </div>
     </section>
+
+    <section id="lab" aria-labelledby="lab-title">
+      <div class="wrap content" id="architecture">
+        <div class="kicker"><span>03</span>Lab Architecture</div>
+        <div class="title-row">
+          <h2 id="lab-title">개인 PC 안의 실습 랩</h2>
+          <div class="switcher" role="group" aria-label="구성도 선택">
+            <button aria-pressed="true" aria-controls="current-lab">현재 구성</button>
+            <button aria-pressed="false" aria-controls="planned-lab">확장 계획</button>
+          </div>
+        </div>
+        <figure class="diagram" id="current-lab">
+          <figcaption><svg aria-hidden="true"><use href="#lock"/></svg>외부 네트워크 어댑터 없음 <span>·</span> 개인 PC</figcaption>
+          <div class="hosts"><b>VMware Workstation</b><span>또는</span><b>VirtualBox</b></div>
+          <div class="vm-frame">
+            <b>Ubuntu Server 24.04 LTS</b> <span>Docker Compose · 내부망</span>
+            <div class="network">
+              <div class="node"><svg aria-hidden="true"><use href="#computer"/></svg><div><strong>점검 클라이언트</strong><small>Python · check</small></div></div>
+              <div class="wire"><code>GET /health</code><i></i><code>200 OK</code></div>
+              <div class="node"><svg aria-hidden="true"><use href="#server"/></svg><div><strong>웹서버</strong><small>Python · web</small></div></div>
+            </div>
+          </div>
+          <p class="lab-note">두 Ubuntu VM에서 같은 구조를 각각 실행했습니다. 웹서버의 호스트 공개 포트는 양쪽 모두 0개입니다.</p>
+        </figure>
+        <figure class="diagram" id="planned-lab">
+          <figcaption><svg aria-hidden="true"><use href="#flow"/></svg>2–12주차 설계안 <span>·</span> 구현 예정</figcaption>
+          <div class="pipeline">
+            <div><svg aria-hidden="true"><use href="#app"/></svg><b>웹앱</b><small>이벤트 기록</small></div><svg aria-hidden="true"><use href="#right"/></svg>
+            <div><svg aria-hidden="true"><use href="#chart"/></svg><b>SIEM</b><small>수집과 규칙 탐지</small></div><svg aria-hidden="true"><use href="#right"/></svg>
+            <div><svg aria-hidden="true"><use href="#activity"/></svg><b>ML</b><small>이상 패턴 비교</small></div><svg aria-hidden="true"><use href="#right"/></svg>
+            <div><svg aria-hidden="true"><use href="#flow"/></svg><b>SOAR</b><small>승인과 대응 이력</small></div>
+          </div>
+          <p class="lab-note">규칙과 모델이 찾은 경보를 한곳에서 비교하고, 담당자 확인을 거쳐 조치한 과정을 기록할 계획입니다.</p>
+        </figure>
+        <div class="subhead" id="vms"><h3>가상머신 12대 구성 현황</h3><span>2026.12.13 기준</span></div>
+        <p class="hint">가상화 프로그램마다 독립된 가상 디스크로 6대씩 등록했습니다. Linux 6대는 부팅을 확인했고 Windows 6대는 설치를 준비했습니다.</p>
+        <table>
+          <caption class="sr-only">가상화 프로그램별 운영체제 점검 결과</caption>
+          <thead><tr><th scope="col">운영체제</th><th scope="col">VMware</th><th scope="col">VirtualBox</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Ubuntu Server 24.04.5 LTS</th><td><span class="pass"><svg aria-hidden="true"><use href="#tick"/></svg>Docker 검증</span></td><td><span class="pass"><svg aria-hidden="true"><use href="#tick"/></svg>Docker 검증</span></td></tr>
+            <tr><th scope="row">Debian 13</th><td><span class="pass"><svg aria-hidden="true"><use href="#tick"/></svg>부팅 확인</span></td><td><span class="pass"><svg aria-hidden="true"><use href="#tick"/></svg>부팅 확인</span></td></tr>
+            <tr><th scope="row">Kali Linux 2026.3</th><td><span class="pass"><svg aria-hidden="true"><use href="#tick"/></svg>부팅 확인</span></td><td><span class="pass"><svg aria-hidden="true"><use href="#tick"/></svg>부팅 확인</span></td></tr>
+            <tr><th scope="row">Windows Server 2008 SP2</th><td><span class="pending"><svg aria-hidden="true"><use href="#clock"/></svg>설치 대기</span></td><td><span class="pending"><svg aria-hidden="true"><use href="#clock"/></svg>설치 대기</span></td></tr>
+            <tr><th scope="row">Windows Server 2016</th><td><span class="pending"><svg aria-hidden="true"><use href="#clock"/></svg>설치 대기</span></td><td><span class="pending"><svg aria-hidden="true"><use href="#clock"/></svg>설치 대기</span></td></tr>
+            <tr><th scope="row">Windows 11</th><td><span class="pending"><svg aria-hidden="true"><use href="#clock"/></svg>TPM 설정 대기</span></td><td><span class="pending"><svg aria-hidden="true"><use href="#clock"/></svg>설치 대기</span></td></tr>
+          </tbody>
+        </table>
+        <p class="footnote">Windows는 에디션 선택과 사용권 동의가 남아 있습니다. VMware의 Windows 11은 가상 TPM 설정도 필요합니다.</p>
+      </div>
+    </section>
+
+    <section id="docker" aria-labelledby="docker-title">
+      <div class="wrap content">
+        <div class="kicker"><span>04</span>Docker Lab</div>
+        <div class="title-row"><h2 id="docker-title">두 환경에서 같은 응답을 받았을까?</h2><div class="date"><svg aria-hidden="true"><use href="#date"/></svg>2026.12.13 점검</div></div>
+        <p class="lead">VMware와 VirtualBox의 Ubuntu에서 각각 컨테이너를 실행했습니다. 두 곳 모두 웹서버가 정상 응답했고, 응답 길이와 내용까지 일치했습니다.</p>
+        <div class="result-grid">
+          <div class="console">
+            <div class="console-head"><i></i><i></i><i></i><span>health-check</span></div>
+            <div class="console-body">
+              <div><b>→</b> GET /health</div>
+              <strong>200 OK<svg aria-hidden="true"><use href="#tick"/></svg></strong>
+              <dl>
+                <dt>Content-Length</dt><dd>3 bytes</dd>
+                <dt>Body</dt><dd>ok\n</dd>
+                <dt>Web</dt><dd>Healthy</dd>
+              </dl>
+              <p>두 환경의 응답을 요약한 화면입니다.</p>
+            </div>
+          </div>
+          <div class="verify">
+            <h3>환경별 점검 결과</h3>
+            <table>
+              <caption class="sr-only">VMware와 VirtualBox에서 실행한 Docker 점검 항목 비교</caption>
+              <thead><tr><th scope="col">확인 항목</th><th scope="col">VMware</th><th scope="col">VirtualBox</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">상태 코드</th><td>200</td><td>200</td></tr>
+                <tr><th scope="row">본문과 길이</th><td>일치</td><td>일치</td></tr>
+                <tr><th scope="row">네트워크</th><td>내부 전용</td><td>내부 전용</td></tr>
+                <tr><th scope="row">공개 포트</th><td>0개</td><td>0개</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="proof"><svg aria-hidden="true"><use href="#shieldcheck"/></svg><span><b>같은 이미지 4종으로 비교했습니다.</b> Ubuntu 24.04, Debian 13, 웹서버와 점검 클라이언트의 이미지 ID가 두 환경에서 각각 일치했습니다. Docker Engine 29.9.3과 Compose 5.8.1을 사용했습니다.</span></p>
+        <details class="rerun">
+          <summary><svg aria-hidden="true"><use href="#stack"/></svg><span class="subject">오프라인 설치가 두 VM에서 똑같이 멈춘 이유</span><svg aria-hidden="true"><use href="#chev"/></svg></summary>
+          <div class="run-body">
+            <p><b>증상</b>　두 환경 모두 Docker 설치를 준비하면서 디스크를 찾는 단계에서 멈췄습니다. 공통으로 확인된 단서는 <code>p</code>라는 열을 찾을 수 없다는 메시지였습니다.</p>
+            <p><b>원인</b>　AI가 작성한 스크립트는 <code>lsblk -lnop</code>처럼 옵션을 붙여 썼습니다. 출력할 열 이름을 받는 <code>-o</code>가 바로 뒤의 <code>p</code>를 열 이름으로 읽었습니다.</p>
+            <p><b>해결</b>　옵션을 <code>--list --noheadings --paths --output NAME,FSTYPE</code>으로 풀어 썼습니다. 두 VM 모두 디스크를 찾았고, 설치를 마친 뒤 웹 응답 검사까지 통과했습니다.</p>
+          </div>
+        </details>
+        <details class="rerun">
+          <summary><svg aria-hidden="true"><use href="#terminal"/></svg><span class="subject">두 컨테이너를 다시 실행하는 방법</span><svg aria-hidden="true"><use href="#chev"/></svg></summary>
+          <div class="run-body">
+            <p>이미지 4종과 Compose 설정을 미리 넣어 둔 Ubuntu 실습 VM에서 실행합니다. 웹서버가 준비되면 점검 컨테이너가 한 번 요청을 보냅니다.</p>
+            <div class="snippet"><pre><code id="run-code">cd /opt/btq
+sudo docker compose up --no-build --pull never --exit-code-from check</code></pre><button class="copy-code" type="button" hidden><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">복사</span></button></div>
+            <p>정상 응답이면 점검 프로그램은 종료 코드 0을 반환하고 두 서비스가 멈춥니다. 이 명령은 기존 VM 안에서 두 서비스를 재실행합니다. 실습을 마치면 같은 폴더에서 <code>sudo docker compose down</code>으로 정리합니다.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
     <section id="logs" aria-labelledby="logs-title">
       <div class="wrap content">
-        <div class="kicker"><span>03</span> Logs</div>
-        <div class="title-row"><h2 id="logs-title">문제 해결 로그</h2><div class="date">1주차 기록 초안 · 2건</div></div>
-        <p class="lead">AI가 처음 작성한 코드를 테스트하면서 찾은 오류입니다. 두 건 모두 AI가 수정하고 재검증했으며, 직접 재현할 차례입니다.</p>
-        <div class="entries">
-          <details>
-            <summary><span class="seq">01</span><span class="subject">끝까지 오지 않은 응답이 정상으로 표시된 이유</span><time datetime="2026-12-13">2026.12.13</time><svg><use href="#chev"/></svg></summary>
-            <div class="entry">
-              <p><strong>AI의 판단</strong><span>상태 코드가 200이고 읽은 본문이 <code>ok</code>와 줄바꿈이면 정상으로 처리했습니다.</span></p>
-              <p><strong>확인한 근거</strong><span>8바이트를 보내겠다고 선언한 뒤 3바이트만 보낸 응답을 메모리에서 만들었습니다. 초안은 5바이트가 비어 있어도 성공을 반환했습니다.</span></p>
-              <p><strong>원인과 수정</strong><span>한 번 읽어 온 값이 기대한 문자열과 같다는 사실만으로 전체 응답이 왔다고 판단했습니다. 이제 예상 길이 3바이트, 헤더 값, 본문을 함께 대조합니다.</span></p>
-              <p><strong>다시 검증</strong><span><code>test_truncated_response</code>에서 끊긴 응답을 실패로 판정했습니다. 정상 응답도 별도 테스트에서 통과했습니다.</span></p>
-            </div>
-          </details>
-          <details>
-            <summary><span class="seq">02</span><span class="subject">랩 밖에서 실행한 점검 프로그램이 연결을 시도한 이유</span><time datetime="2026-12-13">2026.12.13</time><svg><use href="#chev"/></svg></summary>
-            <div class="entry">
-              <p><strong>AI의 판단</strong><span>웹서버의 직접 실행만 막으면 실수로 랩 밖에서 프로그램을 실행해도 괜찮다고 보았습니다.</span></p>
-              <p><strong>확인한 근거</strong><span>네트워크 연결 함수를 모의 객체로 바꾸고 랩 설정을 비웠습니다. 실제 요청은 보내지 않았지만, 연결 함수 호출이 한 번 기록됐습니다.</span></p>
-              <p><strong>원인과 수정</strong><span>클라이언트에도 독립적인 실행 경로가 있었습니다. 컨테이너 간 점검은 실행 표시가 없으면 연결 전에 종료하도록 바꿨습니다.</span></p>
-              <p><strong>다시 검증</strong><span><code>test_outside_lab</code>에서 연결 함수 호출이 0회임을 확인했습니다. 이 검사는 오실행을 줄이며, 실제 네트워크 격리는 별도로 확인해야 합니다.</span></p>
-            </div>
-          </details>
+        <div class="kicker"><span>05</span>AI Logs</div>
+        <div class="title-row"><h2 id="logs-title">AI가 놓친 두 가지 조건</h2><div class="date"><svg aria-hidden="true"><use href="#date"/></svg>2026.12.13 · 1주차</div></div>
+        <p class="lead">OpenAI Codex가 작성한 코드를 반례로 검증했습니다. 두 건 모두 AI가 재현하고 수정한 기록이며, 제가 직접 재현하는 단계는 남아 있습니다.</p>
+        <div class="journals">
+          <article>
+            <div class="log-id"><span>LOG 01</span>HTTP 응답 검사</div>
+            <h3>8바이트를 보낸다더니 3바이트만 왔다</h3>
+            <p>상태 코드가 200이고 본문에 ok가 있어도, 헤더에서 약속한 길이만큼 데이터가 도착하지 않을 수 있습니다.</p>
+            <div class="diff"><span>정상으로 오인</span><svg aria-hidden="true"><use href="#right"/></svg><b>불완전 응답 거부</b></div>
+            <details>
+              <summary><span class="subject">문제 해결 과정 보기</span><svg aria-hidden="true"><use href="#chev"/></svg></summary>
+              <dl>
+                <dt>1. 상황</dt><dd>웹서버가 정상인지 확인할 때, 전송 도중 끊긴 응답도 걸러내야 했습니다.</dd>
+                <dt>2. AI 요청 요약</dt><dd>8바이트를 예고한 응답이 3바이트에서 끊기면 어떻게 판정하는지, 초안과 수정본을 메모리에서 비교해 달라고 요청했습니다.</dd>
+                <dt>3. AI가 놓친 점</dt><dd>AI는 상태 코드와 읽어 온 본문이 일치하면 통과시켰습니다. 헤더의 길이와 실제로 받은 길이는 대조하지 않았습니다.</dd>
+                <dt>4. 발견 근거</dt><dd>첫 테스트 5개는 통과했습니다. 8바이트를 예고하고 <code>ok</code>와 줄바꿈만 보낸 사례를 추가하자, 초안은 5바이트가 빠진 응답에도 성공 코드 0을 반환했습니다.</dd>
+                <dt>5. 원인 분석</dt><dd><code>read(16)</code>의 16은 한 번에 읽는 최대 길이입니다. 이 함수가 돌려준 문자열만으로 전송이 끝났다고 판단한 것이 원인이었습니다.</dd>
+                <dt>6. 수정과 재검증</dt><dd>이 서버에서 약속한 길이인 3바이트와 헤더를 먼저 대조한 뒤 본문까지 확인했습니다. <code>test_truncated_response</code>에서 끊긴 응답은 거부하고 정상 응답은 그대로 통과시켰습니다.</dd>
+                <dt>7. 배운 점</dt><dd>다음에는 정상 응답과 함께 헤더와 실제 데이터가 서로 다른 사례도 테스트에 넣겠습니다.</dd>
+              </dl>
+            </details>
+          </article>
+          <article>
+            <div class="log-id"><span>LOG 02</span>실행 환경 검사</div>
+            <h3>랩 밖에서도 연결을 시도했다</h3>
+            <p>서버의 실행 조건은 검사했지만, 점검 프로그램을 단독으로 실행했을 때의 동작을 놓쳤습니다.</p>
+            <div class="diff"><span>모의 호출 1회</span><svg aria-hidden="true"><use href="#right"/></svg><b>모의 호출 0회</b></div>
+            <details>
+              <summary><span class="subject">문제 해결 과정 보기</span><svg aria-hidden="true"><use href="#chev"/></svg></summary>
+              <dl>
+                <dt>1. 상황</dt><dd>실습 환경 설정이 없는 PC에서 점검 파일을 잘못 실행해도 연결을 시도하지 않아야 했습니다.</dd>
+                <dt>2. AI 요청 요약</dt><dd>실제 통신 없이 연결 함수를 모의 객체로 바꾸고, 랩 설정을 비웠을 때 초안과 수정본의 호출 수를 비교해 달라고 요청했습니다.</dd>
+                <dt>3. AI가 놓친 점</dt><dd>AI는 서버에만 실행 조건을 뒀습니다. 점검 프로그램은 실행 위치를 확인하지 않고 연결 객체부터 만들었습니다.</dd>
+                <dt>4. 발견 근거</dt><dd><code>test_outside_lab</code>에서 예상한 호출 수는 0회였는데 1회가 기록됐습니다. 모의 객체가 가로채 실제 외부 통신은 없었습니다.</dd>
+                <dt>5. 원인 분석</dt><dd>같은 Compose 네트워크 안에서만 통하는 서비스 이름을 어디서나 사용할 수 있다고 가정했습니다.</dd>
+                <dt>6. 수정과 재검증</dt><dd>서버 테스트에 이어 클라이언트 테스트를 추가했습니다. 점검용 실행 표시가 없으면 연결 전에 종료하게 바꾸자 호출 수가 0회로 줄었고, 정상 환경 테스트도 통과했습니다.</dd>
+                <dt>7. 배운 점</dt><dd>각 프로그램의 실행 조건을 따로 검사하겠습니다. 실수로 실행하는 일을 줄이는 조건과 실제 네트워크 격리 설정도 각각 확인하겠습니다.</dd>
+              </dl>
+            </details>
+          </article>
+        </div>
+        <p class="proof"><svg aria-hidden="true"><use href="#tick"/></svg><span><b>Windows에서 Python 단위 테스트 7개를 통과했습니다.</b> 실제 질문 전문과 비교 테스트는 비공개 실습 저장소에 보관합니다.</span></p>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <div class="wrap content bio">
+        <div>
+          <div class="kicker"><span>06</span>About Me</div>
+          <h2 id="about-title">기록으로 설명하는<br>보안 엔지니어를 향해</h2>
+          <p>안녕하세요. 인프라보안 15기 지형주입니다. 제가 관심을 두는 질문은 “이 경보가 울린 이유를 다른 사람도 확인할 수 있을까?”입니다.</p>
+          <p>AI와 함께 코드를 만들 때 먼저 실패해야 할 사례를 정합니다. 결과가 예상과 다르면 원인을 찾고, 수정한 뒤 같은 조건에서 다시 확인합니다.</p>
+          <a href="https://github.com/wlwndpf/wlwndpf.github.io" class="inline-link" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#github"/></svg>포트폴리오 소스 보기<svg aria-hidden="true"><use href="#link"/></svg></a>
+        </div>
+        <div id="skills">
+          <h3>사용한 도구와 선택한 이유</h3>
+          <div class="skill"><svg aria-hidden="true"><use href="#stack"/></svg><div><b>VMware · VirtualBox</b><span>환경별 결과 비교</span><p>같은 구성의 Ubuntu를 각각 만들었습니다. 웹 점검 결과가 가상화 프로그램에 따라 달라지는지 비교할 수 있습니다.</p></div></div>
+          <div class="skill"><svg aria-hidden="true"><use href="#cube"/></svg><div><b>Ubuntu · Docker Compose</b><span>서비스 재실행</span><p>웹서버와 점검 프로그램을 별도 컨테이너로 두고, 서버가 준비되면 점검을 시작하도록 순서를 정했습니다.</p></div></div>
+          <div class="skill"><svg aria-hidden="true"><use href="#app"/></svg><div><b>Python · unittest</b><span>테스트 자동화</span><p>응답을 메모리에서 만들고 연결 함수를 모의 객체로 바꿔, 실패 조건을 외부 통신 없이 반복해서 검사했습니다.</p></div></div>
+          <div class="skill"><svg aria-hidden="true"><use href="#github"/></svg><div><b>GitHub · GitHub Pages</b><span>실습과 공개 자료 분리</span><p>실습 코드와 검증 기록은 비공개로 관리합니다. 공개 사이트는 HTML, CSS, JavaScript로 만들어 별도 서버를 운영하지 않고 배포합니다.</p></div></div>
         </div>
       </div>
     </section>
+
     <section id="vision" aria-labelledby="vision-title">
       <div class="wrap content">
-        <div class="kicker"><span>04</span> Vision</div>
-        <h2 id="vision-title">보안 투자의 효과를 어떻게 보여 줄까요?</h2>
-        <p>고객이 로그인하지 못하면 스타트업은 매출과 신뢰를 함께 잃을 수 있습니다. 보안 담당자로서 제가 먼저 확인할 것은 이상 징후를 얼마나 빨리 발견하고, 정상 고객의 접속은 얼마나 잘 지키는가입니다.</p>
-        <p>13주 동안 같은 실습 상황에서 탐지 시간과 오탐 건수, 대응 시간을 비교하겠습니다. 투자자에게는 어떤 조치가 피해를 줄일 수 있는지, 다음으로 어디에 투자해야 하는지 측정 결과로 설명하겠습니다.</p>
+        <div class="kicker"><span>07</span>Investor Vision</div>
+        <h2 id="vision-title">고객의 로그인을 지키려면<br>어디에 먼저 투자해야 할까요?</h2>
+        <p>문제를 늦게 발견하면 서비스 장애가 길어집니다. 경보가 너무 자주 울리면 정상 고객의 접속까지 막을 수 있습니다. 스타트업 보안 담당자로서 같은 로그인 상황을 반복해 세 가지 지표를 비교하겠습니다.</p>
+        <div class="metrics">
+          <div><svg aria-hidden="true"><use href="#radar"/></svg><h3>탐지 시간</h3><span>이상 징후가 생긴 시점부터 첫 경보까지 몇 초가 걸렸나?</span></div>
+          <div><svg aria-hidden="true"><use href="#activity"/></svg><h3>오탐 건수</h3><span>정상 로그인 100건 중 몇 건에 잘못된 경보가 울렸나?</span></div>
+          <div><svg aria-hidden="true"><use href="#clock"/></svg><h3>대응 시간</h3><span>첫 경보를 받은 뒤 조치를 마칠 때까지 얼마나 걸렸나?</span></div>
+        </div>
+        <p class="decision">첫 주에는 비교에 쓸 실습 환경을 검증했습니다. 이후 탐지가 늦다면 로그 수집과 규칙 개선에, 경보 이후에 지연이 크다면 대응 자동화에 먼저 투자하도록 제안하겠습니다.</p>
+        <a class="inline-link" href="#roadmap">측정 계획을 담은 로드맵 보기<svg aria-hidden="true"><use href="#right"/></svg></a>
       </div>
     </section>
   </main>
-  <footer><div class="wrap"><span>© 2026 지형주 <em></em> Blue Team Quest</span><a href="#about">맨 위로<svg><use href="#arrow"/></svg></a></div></footer>
+  <footer><div class="wrap"><span>© 2026 지형주 <em></em> Blue Team Quest</span><a href="#home">맨 위로<svg><use href="#arrow"/></svg></a></div></footer>
   <dialog aria-labelledby="repo-title">
     <div class="dialog-head"><h2 id="repo-title"><svg><use href="#github"/></svg>GitHub 저장소</h2><form method="dialog"><button class="icon-btn" aria-label="창 닫기" autofocus><svg><use href="#close"/></svg></button></form></div>
     <h3>wlwndpf.github.io <span>공개</span></h3>
-    <p>자기소개와 13주 계획, 구성도, 민감한 내용을 뺀 문제 해결 요약을 담은 GitHub Pages 사이트입니다.</p>
+    <p>자기소개와 13주 계획, 가상머신과 Docker 실습 결과, 민감한 내용을 뺀 문제 해결 요약을 담은 GitHub Pages 사이트입니다.</p>
     <a class="inline-link" href="https://github.com/wlwndpf/wlwndpf.github.io" target="_blank" rel="noopener noreferrer">포트폴리오 소스 보기<svg><use href="#link"/></svg></a>
     <h3>blue-team-quest <span>비공개</span></h3>
     <p>실습 코드와 테스트, 날짜별 문제 해결 기록을 관리합니다. 비밀번호, API 키, 내부 주소와 원본 로그는 두 저장소 모두에 올리지 않습니다.</p>

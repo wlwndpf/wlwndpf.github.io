@@ -59,41 +59,68 @@ function highlight() {
 }
 window.addEventListener("scroll", highlight, {passive:true});
 window.addEventListener("resize", () => {
-  if (window.innerWidth > 760) menu(false);
+  if (window.innerWidth > 900) menu(false);
   highlight();
 });
 window.addEventListener("load", highlight);
 window.addEventListener("hashchange", highlight);
 document.querySelectorAll("details").forEach(item => item.addEventListener("toggle", highlight));
 
-// 1주차 항목은 자바스크립트가 꺼져도 본문에 남는다.
-const panel = document.querySelector(".phase");
-const phaseTitle = panel.querySelector("h3");
-const phaseText = panel.querySelector("p");
-const detailLink = panel.querySelector("a");
-const plans = [
-  [phaseTitle.textContent, phaseText.textContent],
-  ["실습용 웹앱과 요청 기록", "격리한 웹앱에서 정상 요청과 실습용 이벤트가 어떤 차이를 남기는지 비교합니다. 다음 단계에서 쓸 로그 항목을 정합니다."],
-  ["로그 수집과 탐지 규칙", "수집 에이전트와 서버를 연결하고, 여러 이벤트를 한곳에서 검색하는 SIEM을 만듭니다. 규칙에 따라 발생한 경보를 대시보드에 표시합니다."],
-  ["머신러닝으로 이상 징후 찾기", "실습 데이터를 학습용과 평가용으로 나눕니다. 규칙이 놓친 사례와 모델의 오탐을 비교하고 결과를 SIEM에서 함께 확인합니다."],
-  ["대응 절차와 자동화", "경보 확인, 담당자 승인, 대응과 복구 순서를 플레이북으로 정리합니다. 자동화한 단계와 담당자의 판단은 사건별로 기록합니다."],
-  ["투자자를 위한 최종 시연", "같은 상황에서 탐지와 대응에 걸린 시간, 오탐 건수를 비교합니다. 검증한 개선점과 남은 위험을 포트폴리오로 설명합니다."]
-];
+
+// 6단계 중 하나를 고르거나 전체 일정을 펼친다.
 const buttons = [...document.querySelectorAll("[data-phase]")];
-const future = document.createElement("span");
-future.className = "later";
-future.textContent = "진행 예정";
-future.hidden = true;
-panel.append(future);
-buttons.forEach((button, index) => {
-  button.addEventListener("click", () => {
-    buttons.forEach(other => other.setAttribute("aria-pressed", String(other === button)));
-    phaseTitle.textContent = plans[index][0];
-    phaseText.textContent = plans[index][1];
-    detailLink.hidden = index !== 0;
-    future.hidden = index === 0;
+const rows = document.querySelectorAll("[data-stage]");
+const allWeeks = document.querySelector("#all-weeks");
+let phase = "0";
+function selectPhase(showAll) {
+  buttons.forEach(button => {
+    button.setAttribute("aria-pressed", String(!showAll && button.dataset.phase === phase));
   });
-});
+  rows.forEach(row => { row.hidden = !showAll && row.dataset.stage !== phase; });
+  allWeeks.setAttribute("aria-expanded", String(showAll));
+  allWeeks.firstChild.textContent = showAll ? "전체 일정 접기" : "전체 일정 보기";
+}
+buttons.forEach(button => button.addEventListener("click", () => {
+  phase = button.dataset.phase;
+  selectPhase(false);
+}));
+allWeeks.addEventListener("click", () => selectPhase(allWeeks.getAttribute("aria-expanded") !== "true"));
+selectPhase(false);
+
+// 현재 구성과 향후 계획은 각각 독립된 그림이다.
+const views = document.querySelectorAll(".switcher button");
+function displayLab(selected) {
+  views.forEach(button => {
+    button.setAttribute("aria-pressed", String(button === selected));
+    document.getElementById(button.getAttribute("aria-controls")).hidden = button !== selected;
+  });
+}
+views.forEach(button => button.addEventListener("click", () => displayLab(button)));
+displayLab(views[0]);
+
+// 로컬 파일과 클립보드 사용이 제한된 브라우저에서는 명령을 직접 선택할 수 있다.
+const copyButton = document.querySelector(".copy-code");
+if (navigator.clipboard?.writeText) {
+  copyButton.hidden = false;
+  let resetTimer;
+  copyButton.addEventListener("click", async () => {
+    const code = document.getElementById("run-code");
+    const text = copyButton.querySelector("span");
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      text.textContent = "복사 완료";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      text.textContent = "직접 복사";
+    }
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => { text.textContent = "복사"; }, 2400);
+  });
+}
 
 // 공개 포트폴리오와 비공개 실습 저장소의 역할을 안내한다.
 const dialog = document.querySelector("dialog");
