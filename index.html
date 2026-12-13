@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <meta name="description" content="지형주의 Blue Team Quest. Ubuntu 실습 랩 자동 구축 과정, VM 콘솔 증빙과 AI 코드 수정 전후 결과를 소개합니다.">
+  <meta name="description" content="지형주의 Blue Team Quest. Ubuntu 실습 랩 구축 과정과 AI 코드의 오류 두 건을 직접 재현하고 수정 전후를 비교한 결과를 소개합니다.">
   <meta name="referrer" content="no-referrer">
   <title>지형주 | Blue Team Quest · 보안 포트폴리오</title>
   <link rel="icon" href="assets/shield.svg" type="image/svg+xml">
   <link rel="preload" href="assets/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
   <script src="portfolio.js?v=4" defer></script>
 </head>
 <body>
@@ -90,14 +90,14 @@
       <div class="wrap content" id="dashboard">
         <div class="kicker"><span>01</span>Dashboard</div>
         <div class="title-row">
-          <div class="title"><h2 id="project-title">Blue Team Quest</h2><span class="status"><i></i>1주차 진행 중</span></div>
+          <div class="title"><h2 id="project-title">Blue Team Quest</h2><span class="status"><i></i>1주차 검증 완료</span></div>
           <div class="date"><svg aria-hidden="true"><use href="#date"/></svg>2026.12.07 <span>—</span> 2027.03.05 <em></em> 13주</div>
         </div>
         <div class="stats">
-          <a href="#roadmap"><div class="stat-top"><svg aria-hidden="true"><use href="#radar"/></svg>현재 주차<svg aria-hidden="true"><use href="#link"/></svg></div><strong>01<small> / 13</small></strong><span class="ring" aria-hidden="true"></span><p>실습 랩 구축</p></a>
+          <a href="#roadmap"><div class="stat-top"><svg aria-hidden="true"><use href="#radar"/></svg>완료한 주차<svg aria-hidden="true"><use href="#link"/></svg></div><strong>01<small> / 13</small></strong><span class="ring" aria-hidden="true"></span><p>실습 랩 구축</p></a>
           <a href="#vms"><div class="stat-top"><svg aria-hidden="true"><use href="#stack"/></svg>가상머신<svg aria-hidden="true"><use href="#link"/></svg></div><strong>12<small>대</small></strong><p>Linux 6대 부팅 확인</p></a>
           <a href="#docker"><div class="stat-top"><svg aria-hidden="true"><use href="#cube"/></svg>Docker 검증<svg aria-hidden="true"><use href="#link"/></svg></div><strong>2<small> / 2</small></strong><p>두 환경 모두 HTTP 200</p></a>
-          <a href="#logs"><div class="stat-top"><svg aria-hidden="true"><use href="#notebook"/></svg>AI 문제 해결<svg aria-hidden="true"><use href="#link"/></svg></div><strong>02<small>건</small></strong><p>오류 재현과 수정 기록</p></a>
+          <a href="#observation"><div class="stat-top"><svg aria-hidden="true"><use href="#notebook"/></svg>AI 오류 직접 검증<svg aria-hidden="true"><use href="#link"/></svg></div><strong>02<small>건</small></strong><p>수정 전후 비교 완료</p></a>
         </div>
         <a class="proof-link" href="#evidence"><svg aria-hidden="true"><use href="#terminal"/></svg><span><b>1주차 랩 자동 재구축 성공</b> <small>2차 7분 17초 · 3차 내부망 격리 확인</small></span><strong>증빙 3장 보기<svg aria-hidden="true"><use href="#arrow"/></svg></strong></a>
         <div class="proof-links">
@@ -226,13 +226,13 @@
         <div id="weeks" aria-live="polite">
           <article data-stage="0">
             <div><strong>01주차</strong> <span>12.07 – 12.13</span></div>
-            <div><h3>실습 랩과 포트폴리오</h3><p>두 Ubuntu VM을 비교하고, 새 VM에서 설치부터 테스트까지 자동으로 진행했습니다.</p><small class="output-label">확인한 산출물 · 구성도 · 실습 증빙</small></div>
+            <div><h3>실습 랩과 포트폴리오</h3><p>두 Ubuntu VM을 비교하고 새 VM에서 설치와 테스트를 자동화했습니다. 12월 14일에는 AI 코드의 오류 두 건을 직접 재현했습니다.</p><small class="output-label">확인한 산출물 · 구성도 · 실습 증빙 · 관찰 기록 2건</small></div>
             <a class="inline-link" href="#evidence">증빙 보기<svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </article>
           <article data-stage="1">
             <div><strong>02주차</strong> <span>12.14 – 12.20</span></div>
             <div><h3>웹앱 기본 기능</h3><p>가입부터 로그인까지 사용자 흐름을 만들고 정상 요청의 기준을 정합니다.</p><small class="output-label">예정 산출물 · 로그인 동작 확인표</small></div>
-            <span class="future">다음 주</span>
+            <span class="future">다음 단계</span>
           </article>
           <article data-stage="1">
             <div><strong>03주차</strong> <span>12.21 – 12.27</span></div>
@@ -298,14 +298,14 @@
         </div>
         <div class="review-block">
           <h3>1주차 점검 이력</h3>
-          <p>2026.12.13 · 개인 PC에서 확인한 범위</p>
+          <p>2026.12.13 자동 검사 · 12.14 개인 PC에서 직접 재검증</p>
           <ul>
             <li><svg aria-hidden="true"><use href="#tick"/></svg><a href="#lab">두 환경의 Ubuntu 부팅과 격리 구성</a></li>
             <li><svg aria-hidden="true"><use href="#tick"/></svg><a href="#docker">웹 응답과 포트 공개 여부 대조</a></li>
             <li><svg aria-hidden="true"><use href="#tick"/></svg><a href="#evidence">빈 디스크로 실습 랩 재구축</a></li>
             <li><svg aria-hidden="true"><use href="#tick"/></svg><a href="#logs">AI 오류 두 건 자동 재현</a></li>
             <li><svg aria-hidden="true"><use href="#tick"/></svg><a href="#about">실습 저장소와 공개 사이트 분리</a></li>
-            <li class="to-do"><svg aria-hidden="true"><use href="#clock"/></svg><a href="#logs">본인 재현과 관찰 기록 대기</a></li>
+            <li><svg aria-hidden="true"><use href="#tick"/></svg><a href="#observation">두 오류 직접 재현 및 관찰 기록 완료</a></li>
           </ul>
         </div>
         <details class="weekly" id="workflow" open>
@@ -437,8 +437,24 @@ sudo docker compose up --no-build --pull never --exit-code-from check</code></pr
     <section id="logs" aria-labelledby="logs-title">
       <div class="wrap content">
         <div class="kicker"><span>06</span>AI Logs</div>
-        <div class="title-row"><h2 id="logs-title">AI가 놓친 두 가지 조건</h2><div class="date"><svg aria-hidden="true"><use href="#date"/></svg>2026.12.13 · 1주차</div></div>
-        <p class="lead">OpenAI Codex가 만든 초안과 수정본에 같은 입력을 넣어 비교했습니다. 두 건 모두 Codex가 별도 세션에 검증을 요청해 자동 검사로 확인했습니다. 제 직접 검증은 아직 진행 전입니다.</p>
+        <div class="title-row"><h2 id="logs-title">AI가 놓친 두 가지 조건</h2><div class="date"><svg aria-hidden="true"><use href="#date"/></svg>2026.12.14 · 1주차 후속 검증</div></div>
+        <p class="lead">12월 13일에 OpenAI Codex가 자동 검사로 발견한 두 오류를 다음 날 제 PC에서 다시 확인했습니다. 같은 입력을 초안과 수정본에 넣고 판정이 달라지는 지점을 비교했습니다.</p>
+        <div class="checkpoint" id="observation" aria-labelledby="observed-title">
+          <p class="round-tag">2026.12.14　/　지형주</p>
+          <h3 id="observed-title">직접 재현한 AI 오류 2건</h3>
+          <p>Windows에서 <code>python -B verify_week1.py</code>를 실행해 두 사례를 재현했습니다. 단위 테스트 7개가 모두 통과했고, 관찰한 결과를 AI의 도움을 받아 정리했습니다.</p>
+          <ol>
+            <li><strong>01　같은 3바이트, 다른 판정</strong>
+              <b class="tag">정상 응답 0 → 0　·　끊긴 응답 0 → 1</b>
+              두 응답 모두 HTTP 200이었고 본문도 줄바꿈을 포함해 3바이트였습니다. 초안은 둘 다 통과시켰습니다(0). 수정본은 서버가 8바이트를 예고하고 3바이트만 보낸 경우를 거부했습니다(1). 다음부터는 정상 응답과 함께 전송이 도중에 끊긴 경우도 검사하겠습니다.
+            </li>
+            <li><strong>02　실행 조건은 연결 전에 확인</strong>
+              <b class="tag">모의 호출 1회 → 0회　·　종료 코드 2</b>
+              랩 설정을 빼자 초안은 연결 함수를 한 번 호출했습니다. 수정본은 <code>LAB_CHECK</code>를 먼저 확인하고 연결 전에 멈췄습니다. 잘못된 환경에서 실행할 때는 종료 여부와 함께 연결을 시도했는지도 확인해야 합니다. 이번에는 모의 함수를 사용해 실제 통신은 없었습니다.
+            </li>
+          </ol>
+          <a class="inline-link" href="#isolation">실제 내부망 검사와 비교하기 <svg aria-hidden="true"><use href="#right"/></svg></a>
+        </div>
         <div class="trial">
           <div><h3>같은 응답을 두 점검기는 어떻게 판단할까?</h3><p>테스트에 쓴 입력을 선택해 두 판정 규칙을 비교해 보세요. 브라우저 안에서 계산하는 예시입니다.</p></div>
           <div class="examples" role="group" aria-label="비교할 입력">
@@ -490,17 +506,7 @@ sudo docker compose up --no-build --pull never --exit-code-from check</code></pr
             </details>
           </article>
         </div>
-        <div class="checkpoint" id="observation">
-          <p class="round-tag">REVIEW / 01–02</p>
-          <h3>자동 검사와 직접 검증을 구분합니다</h3>
-          <p>Windows와 새 Ubuntu VM에서 자동 검사를 통과했습니다. 아래 두 질문은 직접 재현할 때 확인하고 기록할 항목입니다.</p>
-          <ol>
-            <li><strong>정상 응답과 끊긴 응답</strong>　같은 본문을 받았는데 왜 한쪽만 거부해야 할까요? 상태 코드, 길이 헤더, 수신 길이를 대조합니다.</li>
-            <li><strong>실행 조건과 네트워크 격리</strong>　모의 호출 0회가 뜻하는 범위는 어디까지일까요? 프로그램이 멈춘 지점과 실제 네트워크 검사 결과를 구분합니다.</li>
-          </ol>
-          <a class="inline-link" href="#isolation">실제 내부망 검사와 비교하기 <svg aria-hidden="true"><use href="#right"/></svg></a>
-        </div>
-        <p class="proof"><svg aria-hidden="true"><use href="#tick"/></svg><span><b>단위 테스트 7개 통과 · 반례 2건 자동 확인</b> 실제 검증 요청 전문과 비교 코드는 비공개 저장소에 보관합니다. <a href="#evidence">Ubuntu에서 실행한 화면 보기</a></span></p>
+        <p class="proof"><svg aria-hidden="true"><use href="#tick"/></svg><span><b>오류 2건 직접 재현 · 단위 테스트 7개 통과</b> 실제 검증 요청 전문과 비교 코드는 비공개 저장소에 보관합니다. <a href="#evidence">12월 13일 Ubuntu 자동 검사 화면 보기</a></span></p>
       </div>
     </section>
 

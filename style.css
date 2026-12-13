@@ -695,12 +695,12 @@ pre {margin:0;white-space:pre-wrap;font-size:14px;line-height:1.8;min-width:0}
 .pitch-row {display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:22px}
 #vision .pitch-row .inline-link {margin:0}
 #vision .pitch-row .btn {flex:none}
-.checkpoint {border:1px solid var(--border);border-radius:14px;background:var(--panel);padding:23px 26px;margin-top:24px}
-.checkpoint ol {padding-left:22px;margin:12px 0 0}
-.checkpoint li+li {margin-top:5px}
-.checkpoint strong {color:var(--title);font-weight:600}
+.checkpoint {border:1px solid var(--active);border-radius:14px;background:var(--panel);padding:23px 26px;margin:0 0 22px}
+.checkpoint ol {display:grid;grid-template-columns:1fr 1fr;gap:22px 36px;list-style:none;padding:20px 0 0;margin:19px 0 0;border-top:1px solid var(--border)}
+.checkpoint strong {display:block;font-size:17px;line-height:1.5;color:var(--title);font-weight:650}
 .checkpoint code {font:500 .93em/1.6 var(--mono);color:var(--title);overflow-wrap:anywhere}
-.checkpoint .tag {color:var(--mint);font-weight:650}
+.checkpoint .tag {display:block;margin:5px 0 9px;color:var(--mint);font-weight:650;font-variant-numeric:tabular-nums}
+@media(max-width:780px){.checkpoint ol{grid-template-columns:1fr}.checkpoint .tag{font-size:14px}}
 #isolation,#replay,#observation {scroll-margin-top:16px}
 @media(max-width:1030px){
   .proof-story {gap:24px}
