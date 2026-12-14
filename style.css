@@ -730,3 +730,28 @@ pre {margin:0;white-space:pre-wrap;font-size:14px;line-height:1.8;min-width:0}
   .test-flow {grid-template-columns:1fr}
   .test-flow li {display:flex;justify-content:space-between;padding:6px 12px}
 }
+#week02 .w2-proof {margin-top:0;padding-top:0;border-top:0}
+#week02 .enlarge {aspect-ratio:1270 / 844}
+#week02 .enlarge img {width:100%}
+#week02-board .enlarge {aspect-ratio:1080/755}
+#week02-board {scroll-margin-top:16px}
+.w2-checks {margin-top:36px;padding-top:32px;border-top:1px solid var(--border)}
+.w2-checks .round-tag {font:600 13px/1.5 var(--mono);color:var(--mint);letter-spacing:.05em}
+.w2-checks h3,.w2-logs {font-size:clamp(21px,2vw,25px);letter-spacing:-.04em;margin:6px 0 10px}
+.w2-checks p {color:var(--copy);font-size:15px;line-height:1.7}
+.w2-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0}
+.w2-grid article {border:1px solid var(--border);border-radius:14px;padding:22px;background:var(--panel)}
+.w2-grid h4 {display:flex;align-items:center;gap:9px;font-size:16px;margin:0}
+.w2-grid svg {color:var(--mint);width:18px;height:18px}
+.w2-grid strong {display:block;font-size:clamp(20px,2vw,25px);margin:7px 0 10px;letter-spacing:-.025em;color:var(--mint);font-variant-numeric:tabular-nums}
+.w2-grid p,.w2-checks .w2-scope {font-size:14px}
+.w2-checks .w2-scope {border-left:3px solid var(--soft);padding-left:13px}
+.w2-logs {margin-top:38px;scroll-margin-top:20px}
+.w2-logs+.rerun {margin-top:16px}
+@media(max-width:860px){.w2-grid{grid-template-columns:1fr;gap:12px}.w2-grid article{padding:18px}.w2-grid strong{margin:4px 0 6px}}
+.w2-pair {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.w2-pair div {padding:14px 18px;border-radius:10px;border:1px solid var(--border);background:var(--page);font-size:14px}
+.w2-pair strong {display:block;font-size:20px;color:var(--title)}
+.w2-pair div+div {background:var(--tint);border-color:var(--active)}
+.w2-pair div+div strong {color:var(--mint)}
+@media(max-width:500px){.w2-pair{grid-template-columns:1fr;gap:8px}.w2-pair div{padding:12px 15px}.w2-pair strong{font-size:18px}}

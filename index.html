@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <meta name="description" content="지형주의 Blue Team Quest. Ubuntu 실습 랩 구축 과정과 AI 코드의 오류 두 건을 직접 재현하고 수정 전후를 비교한 결과를 소개합니다.">
+  <meta name="description" content="지형주의 Blue Team Quest. Ubuntu 실습 랩 구축부터 로그인과 게시판의 방어 검사까지, AI와 함께 발견한 오류를 고치고 확인한 과정을 기록합니다.">
   <meta name="referrer" content="no-referrer">
   <title>지형주 | Blue Team Quest · 보안 포트폴리오</title>
   <link rel="icon" href="assets/shield.svg" type="image/svg+xml">
   <link rel="preload" href="assets/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
   <script src="portfolio.js?v=4" defer></script>
 </head>
 <body>
@@ -74,7 +74,7 @@
           <h1 id="intro-title">안녕하세요,<br><span>지형주</span>입니다<span class="period">.</span></h1>
           <p>인프라보안 15기에서 보안관제를 공부합니다.<br>같은 오류를 다시 만들고, 수정 전후를 비교합니다.<br class="wide"> 목표는 고객의 로그인 문제를 더 빨리 발견하는 것입니다.</p>
           <div class="ctas">
-            <a class="btn primary" href="#evidence">실습 증빙 보기<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="btn primary" href="#week02">2주차 실습 보기<svg aria-hidden="true"><use href="#arrow"/></svg></a>
             <a class="btn secondary" href="#logs"><svg aria-hidden="true"><use href="#book"/></svg>문제 해결 로그</a>
           </div>
         </div>
@@ -90,7 +90,7 @@
       <div class="wrap content" id="dashboard">
         <div class="kicker"><span>01</span>Dashboard</div>
         <div class="title-row">
-          <div class="title"><h2 id="project-title">Blue Team Quest</h2><span class="status"><i></i>1주차 검증 완료</span></div>
+          <div class="title"><h2 id="project-title">Blue Team Quest</h2><span class="status"><i></i>2주차 진행 중</span></div>
           <div class="date"><svg aria-hidden="true"><use href="#date"/></svg>2026.12.07 <span>—</span> 2027.03.05 <em></em> 13주</div>
         </div>
         <div class="stats">
@@ -105,7 +105,7 @@
           <a href="#isolation"><svg aria-hidden="true"><use href="#shieldcheck"/></svg>두 내부망 비교</a>
           <a href="briefing.html"><svg aria-hidden="true"><use href="#chart"/></svg>투자자 발표 5장</a>
         </div>
-        <div class="next-line"><span><svg aria-hidden="true"><use href="#right"/></svg>다음 목표</span>웹앱의 로그인 기능을 만들고, 정상 요청이 어떤 기록을 남기는지 확인합니다.</div>
+        <a class="proof-link" href="#week02"><svg aria-hidden="true"><use href="#app"/></svg><span><b>2주차 로그인과 게시판</b> <small>자동 테스트 18개 통과 · 방어 검사 3건 · AI 오류 수정 2건</small></span><strong>실습 기록 보기<svg aria-hidden="true"><use href="#arrow"/></svg></strong></a>
       </div>
     </section>
 
@@ -207,6 +207,90 @@
       </div>
     </section>
 
+    <section id="week02" aria-labelledby="w2-title">
+      <div class="wrap content">
+        <div class="kicker"><span>2주차</span>Web Application</div>
+        <div class="title-row">
+          <h2 id="w2-title">로그인에 실패하면 무엇이 남을까?</h2>
+          <div class="date">2026.12.14 · 자동 검증</div>
+        </div>
+        <p class="lead">실습 계정에서 한 번 로그인에 실패한 뒤 다시 로그인해 글을 남겼습니다. 비밀번호와 글 내용을 기록하지 않고도 어떤 요청이 실패했고 언제 성공했는지 확인했습니다.</p>
+        <div class="proof-story w2-proof">
+          <div>
+            <p class="round-tag">01 / 실제 웹앱 · WINDOWS</p>
+            <h3>한 계정에서 확인한 세 가지 응답</h3>
+            <ol class="test-flow" aria-label="웹앱 자동 검사 순서">
+              <li class="away">로그인 실패<b>HTTP 401</b></li><li>로그인 성공<b>HTTP 200</b></li><li>게시글 등록<b>HTTP 201</b></li>
+            </ol>
+            <p>Python으로 로그인과 게시판을 만들고 SQLite에 글을 저장했습니다. 요청 기록에는 시각과 요청 종류, 처리 결과를 남겼습니다. 로그아웃하면 글이 보이지 않고, 다시 로그인하면 작성한 글이 남아 있었습니다.</p>
+            <p class="fine">자동 테스트 18개가 모두 통과했습니다. 웹앱 9개, 별빛 게시판 5개, 모의 판정 4개입니다. 비밀번호, 세션 값, 글 본문과 플래그가 이벤트 기록에 포함되지 않는지도 검사했습니다.</p>
+          </div>
+          <figure>
+            <button class="enlarge" type="button" aria-haspopup="dialog" aria-label="2주차 로컬 로그인 화면 확대">
+              <img src="week02-login.png" width="1270" height="844" alt="입력란이 비어 있는 2주차 웹앱의 임시 비밀번호 입력 화면">
+              <span><svg aria-hidden="true"><use href="#link"/></svg>확대</span>
+            </button>
+            <figcaption><b>개인 PC의 로그인 화면</b> · 웹앱은 이 PC에서만 실행합니다.</figcaption>
+          </figure>
+        </div>
+        <div class="w2-checks" id="week02-defense">
+          <p class="round-tag">02 / 방어 검사 · 3건 통과</p>
+          <h3>정상 기능도 함께 확인했습니다</h3>
+          <p>18개 테스트와 별도로, 임시 서버와 새 데이터베이스에서 세 가지 보호 기능을 검사했습니다.</p>
+          <div class="w2-grid">
+            <article>
+              <h4><svg aria-hidden="true"><use href="#lock"/></svg>로그인 시도 제한</h4>
+              <strong>429 → 200</strong>
+              <p>최근 실패 시각 5건을 미리 설정하자 올바른 로그인도 잠시 제한됐습니다. 실패 시각을 제한 기간 밖으로 옮기자 같은 계정으로 로그인할 수 있었습니다.</p>
+            </article>
+            <article>
+              <h4><svg aria-hidden="true"><use href="#book"/></svg>저장형 XSS 예방</h4>
+              <strong>HTML 요소 0개</strong>
+              <p>서식 기호가 든 무해한 글을 저장했습니다. 브라우저를 새로고침해도 본문은 원문과 일치했고, 기호가 HTML 요소로 바뀌지 않았습니다.</p>
+            </article>
+            <article>
+              <h4><svg aria-hidden="true"><use href="#shieldcheck"/></svg>디렉터리 노출 방지</h4>
+              <strong>파일 200 · 폴더 404</strong>
+              <p>공개한 스타일 파일은 정상적으로 열렸습니다. 같은 파일을 보관하는 폴더를 요청했을 때는 파일 목록이 표시되지 않았습니다.</p>
+            </article>
+          </div>
+          <p class="w2-scope">실습용 플래그 3개와 값을 대조할 도구를 별도로 준비했습니다. 권장 취약점 3개 구현과 해당 플래그 획득은 아직 완료하지 않았습니다.</p>
+        </div>
+        <div class="proof-story" id="week02-board">
+          <div>
+            <p class="round-tag">03 / 보충 실습 · 별빛 게시판</p>
+            <h3>같은 입력을 두 모드에서 비교했습니다</h3>
+            <p>별빛 게시판은 중복 투표, 타일 개수 초과, 확인 절차 누락을 다루는 별도 연습입니다. 두 모드에 같은 순서로 입력하자 취약 모드에서만 세 가지 규칙 위반이 발생했습니다.</p>
+            <div class="w2-pair"><div>취약 모드<strong>별 2개 · 타일 6칸</strong>도장 없이 전시</div><div>안전 모드<strong>별 1개 · 타일 3칸</strong>전시 보류</div></div>
+            <p class="fine">안전 모드에서 가능한 카드별 8회 입력 순서를 모두 검사했습니다. 총 6,818개 순서에서 규칙 위반은 없었습니다. 이 결과는 세 카드의 규칙에 한정됩니다.</p>
+          </div>
+          <figure>
+            <button class="enlarge" type="button" aria-haspopup="dialog" aria-label="별빛 게시판 전후 비교 확대">
+              <img src="week02-board.png" width="1080" height="755" alt="다섯 칸 모자이크에서 취약 모드는 6칸까지 허용했고 안전 모드는 3칸에서 다음 묶음을 거부했다.">
+              <span><svg aria-hidden="true"><use href="#link"/></svg>확대</span>
+            </button>
+            <figcaption><b>별빛 게시판의 두 모드</b> · 자동 검증 화면에서 플래그 문자열을 가렸습니다.</figcaption>
+          </figure>
+        </div>
+        <h3 class="w2-logs" id="week02-logs">2주차 문제 해결 기록</h3>
+        <details class="rerun">
+          <summary><svg aria-hidden="true"><use href="#notebook"/></svg><span class="subject">AI 오류 01 · 새싹 이모지 300개가 250개에서 잘렸다</span><svg aria-hidden="true"><use href="#chev"/></svg></summary>
+          <div class="run-body">
+            <p>초안은 브라우저의 기본 길이 제한을 500으로 설정했습니다. 새싹 하나를 두 단위로 세면서 250개만 들어가도 화면은 500자를 표시했습니다.</p>
+            <p>화면과 서버 모두 유니코드 코드 포인트 단위로 세도록 바꿨습니다. 같은 입력을 다시 넣자 <b>300개가 모두 남고 300 / 500으로 표시</b>됐습니다. 500자와 501자도 나눠 확인했습니다.</p>
+          </div>
+        </details>
+        <details class="rerun">
+          <summary><svg aria-hidden="true"><use href="#notebook"/></svg><span class="subject">AI 오류 02 · 첫 글을 저장하다 다음 초안이 사라졌다</span><svg aria-hidden="true"><use href="#chev"/></svg></summary>
+          <div class="run-body">
+            <p>저장 응답을 0.5초 늦춘 뒤 다음 글을 쓰자, 늦게 도착한 성공 응답이 새 초안까지 지웠습니다. 초안 코드는 입력창의 내용이 바뀌었는지 확인하지 않았습니다.</p>
+            <p>입력할 때마다 수정 번호를 올리고 제출 시점과 번호가 같을 때만 입력창을 비웠습니다. 같은 지연을 적용해 <b>첫 글 저장과 다음 초안 보존</b>을 함께 확인했습니다.</p>
+          </div>
+        </details>
+        <p class="footnote">두 건은 Codex가 브라우저 자동 검사로 발견하고 재검증했습니다. 다음 단계는 같은 결과를 직접 확인하고 관찰 내용을 기록하는 일입니다.</p>
+      </div>
+    </section>
+
     <section id="roadmap" aria-labelledby="roadmap-title">
       <div class="wrap content">
         <div class="kicker"><span>03</span>Roadmap</div>
@@ -231,8 +315,8 @@
           </article>
           <article data-stage="1">
             <div><strong>02주차</strong> <span>12.14 – 12.20</span></div>
-            <div><h3>웹앱 기본 기능</h3><p>가입부터 로그인까지 사용자 흐름을 만들고 정상 요청의 기준을 정합니다.</p><small class="output-label">예정 산출물 · 로그인 동작 확인표</small></div>
-            <span class="future">다음 단계</span>
+            <div><h3>로그인과 게시판</h3><p>요청과 로그인 실패 기록을 확인하고 로그인 제한, 게시글 표시, 디렉터리 목록 보호를 검사했습니다.</p><small class="output-label">진행 중 · 자동 테스트 18개 통과 · 직접 검증 예정</small></div>
+            <a class="inline-link" href="#week02">실습 기록<svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </article>
           <article data-stage="1">
             <div><strong>03주차</strong> <span>12.21 – 12.27</span></div>
@@ -438,6 +522,7 @@ sudo docker compose up --no-build --pull never --exit-code-from check</code></pr
       <div class="wrap content">
         <div class="kicker"><span>06</span>AI Logs</div>
         <div class="title-row"><h2 id="logs-title">AI가 놓친 두 가지 조건</h2><div class="date"><svg aria-hidden="true"><use href="#date"/></svg>2026.12.14 · 1주차 후속 검증</div></div>
+        <a class="proof-link" href="#week02-logs"><svg aria-hidden="true"><use href="#notebook"/></svg><span><b>2주차 문제 해결 기록</b> <small>글자 수 계산과 저장 중 초안 보존</small></span><strong>2건 보기<svg aria-hidden="true"><use href="#right"/></svg></strong></a>
         <p class="lead">12월 13일에 OpenAI Codex가 자동 검사로 발견한 두 오류를 다음 날 제 PC에서 다시 확인했습니다. 같은 입력을 초안과 수정본에 넣고 판정이 달라지는 지점을 비교했습니다.</p>
         <div class="checkpoint" id="observation" aria-labelledby="observed-title">
           <p class="round-tag">2026.12.14　/　지형주</p>
