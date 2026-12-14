@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="지형주의 Blue Team Quest 투자 브리핑. 실습 랩 재구축과 AI 코드 검증 결과를 바탕으로 로그인 탐지 실험을 제안합니다.">
+  <meta name="description" content="지형주의 Blue Team Quest 투자 브리핑. 실습 랩 재구축과 점검 프로그램 검증 결과를 바탕으로 로그인 탐지 실험을 제안합니다.">
   <title>고객의 로그인을 지키는 보안 투자 | 지형주</title>
   <link rel="icon" href="assets/shield.svg" type="image/svg+xml">
   <style>
@@ -158,7 +158,7 @@
         <a class="num" href="#intro" aria-label="1장 고객의 로그인">01</a>
         <a class="num" href="#rebuild" aria-label="2장 실습 랩 자동화">02</a>
         <a class="num" href="#web" aria-label="3장 웹 응답 검증">03</a>
-        <a class="num" href="#tests" aria-label="4장 AI 오류 검증">04</a>
+        <a class="num" href="#tests" aria-label="4장 오류 재현과 수정">04</a>
         <a class="num" href="#decision" aria-label="5장 투자 제안">05</a>
       </nav>
       <a class="back" href="index.html#vision">포트폴리오로 돌아가기 ↗</a>
@@ -210,7 +210,7 @@
           </a>
         </figure>
       </div>
-      <footer><span class="folio">03 / 05</span><div class="links"><a href="#rebuild">↑ 이전</a><a href="#tests">AI 오류 검증 ↓</a></div></footer>
+      <footer><span class="folio">03 / 05</span><div class="links"><a href="#rebuild">↑ 이전</a><a href="#tests">오류 재현과 수정 ↓</a></div></footer>
     </section>
 
     <section id="tests" aria-labelledby="tests-title">
@@ -218,12 +218,12 @@
         <div>
           <p class="key">04 · VERIFICATION</p>
           <h2 id="tests-title">정상처럼 보이는 실패를<br> <span>어떻게 찾았을까?</span></h2>
-          <p class="lead">12월 14일에 제 PC에서 두 오류를 직접 재현하고 수정 전후를 비교했습니다. 단위 테스트 7개가 모두 통과했습니다.</p>
+          <p class="lead">12월 14일 Windows에서 오류 두 건을 재현하고 수정 전후를 비교했습니다. 단위 테스트 7개가 모두 통과했습니다.</p>
           <div class="findings">
             <div><b>끊긴 응답을 정상으로 판정</b><p>8바이트 중 3바이트만 도착하면 이제 거부합니다.</p></div>
             <div><b>랩 밖에서 연결을 시도</b><p>실행 조건을 검사하자 모의 호출이 1회에서 0회로 줄었습니다.</p></div>
           </div>
-          <p class="note">콘솔 화면은 12월 13일 Ubuntu 자동 검사 결과입니다. <a href="index.html#observation" style="white-space:nowrap"><u>직접 검증 기록 보기</u></a></p>
+          <p class="note">콘솔 화면은 12월 13일 Ubuntu 자동 검사 결과입니다. <a href="index.html#observation" style="white-space:nowrap"><u>검증 기록 보기</u></a></p>
         </div>
         <figure>
           <a href="week01-tests.png" target="_blank" rel="noopener">
