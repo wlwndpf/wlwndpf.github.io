@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="지형주의 Blue Team Quest 2주차 실습. VirtualBox와 VMware에서 여섯 사례를 두 번 비교하고 수정 결과를 확인했습니다.">
+  <link rel="icon" href="assets/shield.svg" type="image/svg+xml">
+  <title>레드팀과 블루팀의 교차 검증 | 지형주 · Blue Team Quest</title>
+  <style>
+    @font-face{font-family:Pretendard;src:url("assets/PretendardVariable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+    .return{display:inline-block;font-size:14px;color:var(--teal);font-weight:650;text-underline-offset:4px;padding:4px 0;margin-bottom:14px}
+    .return:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+    .trace p{margin:9px 0;line-height:1.72}
+    .trace code{color:var(--blue)}
+    @media print{.return{display:none}}
+    :root {
+      --ink:#152b42; --muted:#485e71; --line:#d5dfe7; --paper:#fff;
+      --red:#a63341; --rose:#fff2f1; --blue:#175895; --ice:#ecf5ff;
+      --teal:#096457; --light:#f3f6f9;
+      font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+      color:var(--ink); background:var(--light); font-variant-numeric:tabular-nums;
+    }
+    * { box-sizing:border-box }
+    body,h1,h2,h3,p,dl,dt,dd,figure { margin:0 }
+    body { font-size:15px; line-height:1.55; letter-spacing:-.018em; word-break:keep-all; overflow-wrap:anywhere }
+    main { width:min(1160px,94%); margin:0 auto; padding:28px 0 46px }
+    h1,h2,h3 { line-height:1.3; letter-spacing:-.045em }
+    h1 { font-size:clamp(26px,3.2vw,37px); margin:9px 0 6px }
+    h2 { font-size:21px }
+    h3 { font-size:16px }
+    code,pre { font: .95em/1.55 Consolas,"SFMono-Regular","Liberation Mono",monospace; letter-spacing:0; overflow-wrap:anywhere }
+    .eyebrow { display:flex; align-items:center; gap:9px; color:var(--teal); font-size:14px; font-weight:700 }
+    .eyebrow::after { content:""; flex:1; border-top:1px solid var(--line); margin-left:6px }
+    .intro { color:var(--muted) }
+    .pair { margin-top:18px; display:grid; grid-template-columns:minmax(0,1fr) minmax(220px,26%) minmax(0,1fr); border:1px solid #cbd8e3; border-radius:14px; overflow:hidden; background:white; break-inside:avoid }
+    .team { display:flex; gap:14px; align-items:center; min-width:0; padding:22px 20px }
+    .red { --accent:var(--red); background:linear-gradient(105deg,var(--rose),#fffafa) }
+    .blue { --accent:var(--blue); background:linear-gradient(-105deg,var(--ice),#f9fcff) }
+    .terminal { width:52px; height:52px; flex:none; display:grid; place-items:center; color:var(--accent); background:#ffffffcb; border-radius:12px; border:1px solid #14294414 }
+    .terminal svg { width:34px; height:34px }
+    .team h2 { font-size:19px; letter-spacing:-.03em; display:flex; gap:4px 8px; flex-wrap:wrap; align-items:baseline }
+    .role { color:var(--accent) }
+    .platform { font:650 16px/1.4 "Segoe UI",sans-serif; letter-spacing:-.015em }
+    .platform::after { content:" ·"; color:#768598 }
+    .team p { font-size:14px; margin:5px 0 4px }
+    .os { font:500 13px/1.35 "Segoe UI",sans-serif; color:var(--muted); letter-spacing:0 }
+    .link { border-inline:1px solid var(--line); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:14px 19px; gap:7px; min-width:0 }
+    .flow { width:100%; display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700 }
+    .send { color:var(--red) }
+    .receive { color:var(--blue) }
+    .path { display:block; flex:1; min-width:18px; height:2px; background:currentColor; position:relative; border-radius:1px }
+    .path::after { content:""; position:absolute; right:1px; top:-3px; width:6px; height:6px; border-right:2px solid; border-top:2px solid; transform:rotate(45deg) }
+    .receive .path { transform:rotate(180deg) }
+    .medium { font-size:14px; text-align:center; font-weight:700; letter-spacing:-.02em }
+    .transport { text-align:center; font-size:13px; color:var(--muted) }
+    .section-head { margin:22px 0 10px; display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:5px 14px }
+    .section-head p { color:var(--muted); font-size:14px }
+    .sheet { border:1px solid #cbd8e3; border-radius:12px; overflow:hidden; background:white }
+    table { width:100%; border-spacing:0; border-collapse:separate; text-align:left; table-layout:fixed; font-size:14px }
+    th,td { padding:11px 14px; vertical-align:middle; line-height:1.5; overflow-wrap:anywhere }
+    th { background:#20374e; color:white; font-weight:650; letter-spacing:0 }
+    td { border-top:1px solid #dee6ed }
+    tbody tr:first-child td { border-top:0 }
+    tbody tr:nth-child(even) { background:#f7f9fb }
+    tr { break-inside:avoid }
+    .results td:first-child { font-weight:700 }
+    .results th:nth-child(2),.results th:nth-child(5) { box-shadow:inset 0 3px #ec8791 }
+    .results th:nth-child(3),.results th:nth-child(4) { box-shadow:inset 0 3px #7eb9ef }
+    .results td:nth-child(3) { color:var(--blue); font-weight:650 }
+    .results td:nth-child(5) { font-weight:650 }
+    .criteria { margin-top:21px }
+    .criteria h2 { font-size:17px; margin-bottom:10px }
+    .criteria dl { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px 24px }
+    .criteria dl>div { padding-top:9px; border-top:2px solid #b7c9d8; break-inside:avoid }
+    .criteria dt { font-size:15px; font-weight:700; margin-bottom:5px }
+    .criteria dd { font-size:13px; color:var(--muted); display:grid; grid-template-columns:auto 1fr; gap:9px; margin-top:4px }
+    .criteria dd strong { color:var(--red) }
+    .criteria dd:last-child strong { color:var(--teal) }
+    .trace { font-size:14px; margin-top:22px; color:var(--muted); min-width:0 }
+    .trace h2,.trace h3 { color:var(--ink); font-size:18px; margin:14px 0 9px }
+    .trace details { border:1px solid var(--line); background:white; border-radius:10px; padding:14px 17px; margin:9px 0 }
+    .trace summary { color:var(--ink); font-weight:700; cursor:pointer }
+    .trace details[open] summary { margin-bottom:10px }
+    .trace pre { white-space:pre-wrap; word-break:break-all; font-size:13px; margin:8px 0 }
+    .trace ol { padding-left:1.75em }
+    .trace li { margin:.4em 0 }
+    .trace li::marker { color:var(--ink); font-weight:700 }
+    .trace table { background:white; margin:10px 0; border:1px solid var(--line) }
+    .trace th,.trace td { padding:8px 10px; vertical-align:top }
+    .trace th { color:var(--ink); background:#e5ecf2 }
+    @media(max-width:1060px) {
+      .team { padding:16px 13px; gap:10px }
+      .terminal { width:42px; height:42px }
+      .terminal svg { width:28px; height:28px }
+      .link { padding:12px 14px }
+      .pair { grid-template-columns:minmax(0,1fr) minmax(175px,23%) minmax(0,1fr) }
+      .platform { font-size:15px }
+      .team h2 { font-size:17px }
+      th,td { padding:10px 11px }
+    }
+    @media(max-width:890px) {
+      .terminal { display:none }
+      .team h2 { display:block }
+      .platform { display:block; margin-bottom:2px; font-size:14px }
+      .platform::after { content:none }
+      .team { align-items:flex-start }
+      .criteria dl { column-gap:14px }
+      th,td { padding:10px 8px }
+    }
+    @media screen and (max-width:720px) {
+      main { width:calc(100% - 28px); padding:18px 0 32px }
+      .intro { font-size:14px }
+      .section-head { margin:18px 0 9px }
+      .section-head h2 { font-size:19px }
+      .pair { grid-template-columns:1fr; margin-top:14px }
+      .team { padding:12px 15px; align-items:center; gap:12px }
+      .team p { margin:3px 0 2px }
+      .terminal { display:grid }
+      .team h2 { display:flex; font-size:17px }
+      .platform { font-size:15px; margin:0 }
+      .platform::after { content:" ·" }
+      .link { display:grid; grid-template-columns:minmax(0,1fr) minmax(80px,1.2fr) minmax(0,1fr); grid-template-rows:auto auto; border-inline:0; border-block:1px solid var(--line); padding:10px; gap:0 9px }
+      .flow { flex-direction:column; gap:5px; grid-row:1/3; text-align:center; height:100%; font-size:12px }
+      .send { grid-column:1 }
+      .receive { grid-column:3 }
+      .path { width:2px; height:auto; min-height:22px; min-width:0 }
+      .path::after { top:auto; bottom:1px; right:-3px; transform:rotate(135deg) }
+      .medium,.transport { grid-column:2; font-size:13px }
+      .medium { grid-row:1; align-self:end }
+      .transport { grid-row:2; align-self:start; font-size:12px }
+      .sheet { border:0; border-radius:0; overflow:visible; background:none }
+      .results,.results tbody,.results tr { display:block; width:100% }
+      .results colgroup { display:none }
+      .results thead { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; white-space:nowrap }
+      .results tbody tr { margin-bottom:12px; background:white; border:1px solid #cbd8e3; border-radius:10px; overflow:hidden }
+      .results tbody td { display:grid; grid-template-columns:92px minmax(0,1fr); align-items:baseline; gap:8px; text-align:left; padding:8px 12px; border-top:1px solid #e4ebf0 }
+      .results tbody td:first-child { border:0; background:#e6eef5; font-size:15px }
+      .results td::before { font-weight:650; font-size:13px; letter-spacing:-.02em; color:var(--muted) }
+      .results td:nth-child(1)::before { content:"시험 항목" }
+      .results td:nth-child(2)::before { content:"레드팀 관측"; color:var(--red) }
+      .results td:nth-child(3)::before { content:"블루팀 판정"; color:var(--blue) }
+      .results td:nth-child(4)::before { content:"수정본 결과"; color:var(--blue) }
+      .results td:nth-child(5)::before { content:"레드팀 확인"; color:var(--red) }
+      .criteria dl { grid-template-columns:1fr }
+      .criteria { margin-top:15px }
+      .trace table,.trace pre { font-size:12px }
+      .trace details { padding:10px }
+      .trace th,.trace td { padding:6px 4px }
+    }
+    @page { size:A4 portrait; margin:12mm }
+    @media print {
+      * { print-color-adjust:exact; -webkit-print-color-adjust:exact }
+      :root { background:white }
+      main { width:100%; padding:0 }
+      body { font-size:10pt }
+      h1 { font-size:20pt }
+      .pair { margin-top:12px }
+      .terminal { display:none }
+      .team { padding:11px }
+      .team p,.team .os,.intro,.transport,.section-head p { font-size:9pt }
+      .pair,.sheet { border-radius:5px }
+      .team h2 { display:block; font-size:12pt }
+      .platform { display:block; font-size:10pt }
+      .platform::after { content:none }
+      .link { padding:10px; gap:5px }
+      .medium,.flow { font-size:9pt }
+      .criteria,.section-head,.trace { margin-top:13px }
+      .section-head h2 { font-size:13pt }
+      .criteria dl { gap:12px }
+      .criteria dt,.trace h2,.trace h3 { font-size:10pt }
+      .criteria dd,.trace pre,.trace,.trace table { font-size:8.5pt }
+      th,td,.trace th,.trace td { font-size:9pt; padding:7px 6px }
+      .sheet,.criteria,.pair { break-inside:avoid }
+      .section-head,h2,h3,.trace summary { break-after:avoid }
+      .trace details::details-content { content-visibility:visible; display:block }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <a class="return" href="./#week02-teams">← 지형주 · Blue Team Quest 포트폴리오</a>
+  <header>
+    <div class="eyebrow">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true">
+        <path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4 4-4-4 4-4"/>
+      </svg>
+      오프라인 실습
+    </div>
+    <h1>2주 차 · 레드팀과 블루팀의 교차 검증</h1>
+    <p class="intro">두 번의 실험에서 매번 결함 3건을 모두 찾아냈고, 정상 동작 3건도 그대로 통과했습니다. 실제 서비스와 분리한 교육용 예제입니다.</p>
+  </header>
+  <figure class="pair" aria-label="레드팀은 관측값을 보내고 블루팀은 판정과 수정본 결과를 돌려줍니다.">
+    <section class="team red">
+      <div class="terminal" aria-hidden="true">
+        <svg viewBox="0 0 36 36" stroke="currentColor" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+          <rect x="3" y="5" width="30" height="22" rx="3"/><path d="M13 31h10m-5-4v4M10 12l4 4-4 4m8 0h7"/>
+        </svg>
+      </div>
+      <div>
+        <h2><span class="platform">VirtualBox</span> <span class="role">레드팀</span></h2>
+        <p>결함판을 실행하고 돌아온 결과를 대조합니다.</p>
+        <div class="os">Ubuntu 24.04</div>
+      </div>
+    </section>
+    <div class="link">
+      <div class="flow send"><span>관측값 전송</span><i class="path" aria-hidden="true"></i></div>
+      <div class="medium">가상 직렬선</div>
+      <div class="transport">외부 네트워크 없이 연결</div>
+      <div class="flow receive"><i class="path" aria-hidden="true"></i><span>판정과 결과 반환</span></div>
+    </div>
+    <section class="team blue">
+      <div class="terminal" aria-hidden="true">
+        <svg viewBox="0 0 36 36" stroke="currentColor" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+          <rect x="3" y="5" width="30" height="22" rx="3"/><path d="M13 31h10m-5-4v4M11 16l5 5 9-10"/>
+        </svg>
+      </div>
+      <div>
+        <h2><span class="platform">VMware Workstation</span> <span class="role">블루팀</span></h2>
+        <p>기준과 대조한 뒤 판정과 수정본 결과를 돌려줍니다.</p>
+        <div class="os">Ubuntu 24.04</div>
+      </div>
+    </section>
+  </figure>
+  <section aria-labelledby="results-heading">
+    <div class="section-head">
+      <h2 id="results-heading">사례별 교환 결과</h2>
+      <p>결함 사례 3개와 정상 대조 사례 3개를 비교합니다.</p>
+    </div>
+    <div class="sheet">
+      <table class="results" aria-labelledby="results-heading">
+        <colgroup><col style="width:19%"><col style="width:24%"><col style="width:17%"><col style="width:24%"><col style="width:16%"></colgroup>
+        <thead>
+          <tr><th scope="col">시험 항목</th><th scope="col">레드팀 관측</th><th scope="col">블루팀 판정</th><th scope="col">수정본 결과</th><th scope="col">레드팀 확인</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>입장권 5장 한도</td><td>6장 발급</td><td>결함 감지</td><td>5장 발급</td><td>수정 확인</td></tr>
+<tr><td>저장 글의 서식</td><td>서식 요소 1개</td><td>결함 감지</td><td>서식 요소 0개</td><td>수정 확인</td></tr>
+<tr><td>비공개 카드 이름</td><td>2개 노출</td><td>결함 감지</td><td>노출 없음</td><td>수정 확인</td></tr>
+<tr><td>다음 회차 첫 표</td><td>발급 성공</td><td>정상</td><td>발급 성공</td><td>정상 유지</td></tr>
+<tr><td>일반 예문</td><td>원문 보존</td><td>정상</td><td>원문 보존</td><td>정상 유지</td></tr>
+<tr><td>공개 카드</td><td>목록에 표시</td><td>정상</td><td>목록에 표시</td><td>정상 유지</td></tr>
+
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="criteria" aria-labelledby="criteria-heading">
+    <h2 id="criteria-heading">판정 기준</h2>
+    <dl>
+      <div>
+        <dt>종이 입장권</dt>
+        <dd><strong>결함</strong><span>한도가 5장인 회차에 6장이 발급됩니다.</span></dd>
+        <dd><strong>정상</strong><span>다음 회차에는 첫 표를 발급할 수 있어야 합니다.</span></dd>
+      </div>
+      <div>
+        <dt>SQLite에 저장한 예문</dt>
+        <dd><strong>결함</strong><span>문자로 남아야 할 부분이 <code>b</code> 요소 1개로 해석됩니다.</span></dd>
+        <dd><strong>정상</strong><span>일반 예문도 저장한 원문과 같아야 합니다.</span></dd>
+      </div>
+      <div>
+        <dt>출품 카드 목록</dt>
+        <dd><strong>결함</strong><span>표시되면 안 되는 비공개 카드 이름 2개가 보입니다.</span></dd>
+        <dd><strong>정상</strong><span>비공개 이름을 모두 숨겨도 공개 카드는 보여야 합니다.</span></dd>
+      </div>
+    </dl>
+  </section>
+  <section class="trace" aria-labelledby="notes-heading">
+    <h2 id="notes-heading">같은 입력으로 두 번 확인한 결과</h2>
+    <p>2026년 12월 14일, 레드팀이 보낸 관측값을 블루팀이 판정했습니다. 블루팀은 수정판을 실행해 결과를 보냈고 레드팀이 이를 대조한 뒤 확인 응답을 돌려줬습니다. 두 VM을 다시 시작한 뒤에도 여섯 결과가 모두 같았습니다.</p>
+    <details open>
+      <summary>수정한 규칙 세 가지</summary>
+      <ol>
+        <li>발급한 표가 이미 5장이면 다음 요청부터 거절하도록 경계 조건을 고쳤습니다. 다음 회차에는 다시 첫 표를 받을 수 있습니다.</li>
+        <li>SQLite에 저장했다가 다시 읽은 <code>오늘은 &lt;b&gt;봄&lt;/b&gt; &amp; 여름</code>을 비교했습니다. 수정 전에는 ‘봄’에 굵은 서식이 적용됐고 수정 후에는 꺾쇠까지 글자로 남았습니다.</li>
+        <li>폴더에 있는 카드 이름을 전부 표시하던 부분을 바꿔 공개하기로 정한 이름만 표시했습니다. 비공개 카드를 추가해도 공개 목록은 1개로 유지됐습니다.</li>
+      </ol>
+    </details>
+    <details>
+      <summary>기존 웹앱도 함께 확인한 방법</summary>
+      <p>비교용 Ubuntu VM 두 대에서 기존 웹앱의 자동 테스트 34개가 각각 통과했습니다. 두 환경에서 저장한 예문을 Windows의 Chrome과 Edge에 오프라인으로 다시 표시했습니다. 처음과 새로고침 뒤 모두 5개씩 원문이 보존됐습니다.</p>
+      <p>이 페이지의 팀 실습은 고정된 예제의 관측값을 교환한 기록입니다. 실제 계정 공격, 저장형 XSS 실행, 외부 서버의 파일 노출 여부는 검증하지 않았습니다.</p>
+    </details>
+    <a class="return" href="./#week02">← 2주차 로그인과 게시판 실습으로 돌아가기</a>
+  </section>
+</main>
+</body>
+</html>

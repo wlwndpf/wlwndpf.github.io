@@ -95,7 +95,7 @@
         </div>
         <div class="stats">
           <a href="#roadmap"><div class="stat-top"><svg aria-hidden="true"><use href="#radar"/></svg>완료한 주차<svg aria-hidden="true"><use href="#link"/></svg></div><strong>01<small> / 13</small></strong><span class="ring" aria-hidden="true"></span><p>실습 랩 구축</p></a>
-          <a href="#vms"><div class="stat-top"><svg aria-hidden="true"><use href="#stack"/></svg>가상머신<svg aria-hidden="true"><use href="#link"/></svg></div><strong>12<small>대</small></strong><p>Linux 6대 부팅 확인</p></a>
+          <a href="#vms"><div class="stat-top"><svg aria-hidden="true"><use href="#stack"/></svg>1주차 가상머신<svg aria-hidden="true"><use href="#link"/></svg></div><strong>12<small>대</small></strong><p>Linux 6대 부팅 확인</p></a>
           <a href="#docker"><div class="stat-top"><svg aria-hidden="true"><use href="#cube"/></svg>Docker 검증<svg aria-hidden="true"><use href="#link"/></svg></div><strong>2<small> / 2</small></strong><p>두 환경 모두 HTTP 200</p></a>
           <a href="#observation"><div class="stat-top"><svg aria-hidden="true"><use href="#notebook"/></svg>AI 오류 직접 검증<svg aria-hidden="true"><use href="#link"/></svg></div><strong>02<small>건</small></strong><p>수정 전후 비교 완료</p></a>
         </div>
@@ -106,6 +106,10 @@
           <a href="briefing.html"><svg aria-hidden="true"><use href="#chart"/></svg>투자자 발표 5장</a>
         </div>
         <a class="proof-link" href="#week02"><svg aria-hidden="true"><use href="#app"/></svg><span><b>2주차 로그인과 게시판</b> <small>자동 테스트 34개 통과 · 원리 실습 3종 · 카드 5종 비교</small></span><strong>실습 기록 보기<svg aria-hidden="true"><use href="#arrow"/></svg></strong></a>
+        <div class="proof-links">
+          <a href="#week02-teams"><svg aria-hidden="true"><use href="#flow"/></svg>레드팀·블루팀 교차 검증</a>
+          <a href="week02-teams.html"><svg aria-hidden="true"><use href="#right"/></svg>실습 6건의 수정 전후 비교</a>
+        </div>
       </div>
     </section>
 
@@ -314,6 +318,30 @@
             <figcaption><b>별빛 게시판의 두 모드</b> · 자동 검증 화면에서 플래그 문자열을 가렸습니다.</figcaption>
           </figure>
         </div>
+        <div class="w2-checks" id="week02-teams" role="region" aria-labelledby="w2-teams-title">
+          <p class="round-tag">05 / 레드팀과 블루팀 · Ubuntu 24.04</p>
+          <h3 id="w2-teams-title">한 장 더 발급된 입장권을 찾아낼 수 있을까?</h3>
+          <p>한 회차에 다섯 장만 발급해야 하는데 여섯 번째 요청도 통과했습니다. VirtualBox의 레드팀이 이 결과를 보내자 VMware의 블루팀은 한도 초과로 판정했습니다. 수정 후에는 여섯 번째 발급이 거절됐고 다음 회차의 첫 표는 정상 발급됐습니다.</p>
+          <div class="w2-grid">
+            <article>
+              <h4><svg aria-hidden="true"><use href="#stack"/></svg>레드팀 · VirtualBox</h4>
+              <strong>6개 사례 전송</strong>
+              <p>입장권 발급, 저장한 글의 서식, 카드 목록에서 결함과 정상 동작을 한 쌍씩 관찰했습니다.</p>
+            </article>
+            <article>
+              <h4><svg aria-hidden="true"><use href="#shieldcheck"/></svg>블루팀 · VMware</h4>
+              <strong>결함 3건 감지</strong>
+              <p>정상 사례 3건도 모두 정확히 구별했습니다. 같은 입력으로 수정판을 실행하고 결과를 돌려보냈습니다.</p>
+            </article>
+            <article>
+              <h4><svg aria-hidden="true"><use href="#tick"/></svg>두 팀의 기록 대조</h4>
+              <strong>두 번 모두 일치</strong>
+              <p>두 VM을 다시 부팅해 한 번 더 실행했습니다. 실행 번호는 달라졌고 관측값과 판정, 수정 결과는 같았습니다.</p>
+            </article>
+          </div>
+          <p class="w2-scope">외부 네트워크를 끄고 두 가상머신을 가상 직렬선으로 연결했습니다. 이 결과는 고정된 교육용 예제 여섯 개에 한정됩니다.</p>
+          <a class="proof-link" href="week02-teams.html"><svg aria-hidden="true"><use href="#flow"/></svg><span><b>레드팀과 블루팀의 교차 검증</b> <small>두 팀이 주고받은 결과와 수정 전후 비교</small></span><strong>6개 사례 보기<svg aria-hidden="true"><use href="#right"/></svg></strong></a>
+        </div>
         <h3 class="w2-logs" id="week02-logs">2주차 문제 해결 기록</h3>
         <details class="rerun">
           <summary><svg aria-hidden="true"><use href="#notebook"/></svg><span class="subject">AI 오류 01 · 새싹 이모지 300개가 250개에서 잘렸다</span><svg aria-hidden="true"><use href="#chev"/></svg></summary>
@@ -483,7 +511,7 @@
           </div>
           <p class="lab-note">규칙과 모델이 찾은 경보를 한곳에서 비교하고, 담당자 확인을 거쳐 조치한 과정을 기록할 계획입니다.</p>
         </figure>
-        <div class="subhead" id="vms"><h3>가상머신 12대 구성 현황</h3><span>2026.12.13 기준</span></div>
+        <div class="subhead" id="vms"><h3>1주차 가상머신 12대 구성 현황</h3><span>2026.12.13 기준</span></div>
         <p class="hint">가상화 프로그램마다 독립된 가상 디스크로 6대씩 등록했습니다. Linux 6대는 부팅을 확인했고 Windows 6대는 설치를 준비했습니다.</p>
         <table>
           <caption class="sr-only">가상화 프로그램별 운영체제 점검 결과</caption>
@@ -498,6 +526,8 @@
           </tbody>
         </table>
         <p class="footnote">Windows는 에디션 선택과 사용권 동의가 남아 있습니다. VMware의 Windows 11은 가상 TPM 설정도 필요합니다.</p>
+        <p class="hint">12월 14일에는 위 12대와 별도로 Ubuntu 실습 VM 4대를 만들었습니다. 두 대는 환경별 비교에, 두 대는 팀 간 검증에 사용했습니다.</p>
+        <a class="inline-link" href="#week02-teams">2주차 팀 실습 보기<svg aria-hidden="true"><use href="#arrow"/></svg></a>
         <div id="rules" class="rules">
           <h3><svg aria-hidden="true"><use href="#lock"/></svg>실습과 공개의 경계</h3>
           <p><b>실습은 내 PC 안에서만 합니다.</b> 다른 사람의 장비나 학교망, 외부 사이트는 대상에서 제외합니다. 실습용 웹앱은 인터넷에 열지 않습니다.</p>
@@ -648,10 +678,10 @@ sudo docker compose up --no-build --pull never --exit-code-from check</code></pr
         </div>
         <div id="skills">
           <h3>사용한 도구와 선택한 이유</h3>
-          <div class="skill"><svg aria-hidden="true"><use href="#stack"/></svg><div><b>VMware · VirtualBox</b><span>환경별 결과 비교</span><p>같은 구성의 Ubuntu를 각각 만들었습니다. 웹 점검 결과가 가상화 프로그램에 따라 달라지는지 비교할 수 있습니다.</p></div></div>
+          <div class="skill"><svg aria-hidden="true"><use href="#stack"/></svg><div><b>VMware · VirtualBox</b><span>환경별 결과 비교</span><p>각 환경에서 Ubuntu를 실행해 웹 점검 결과를 비교했습니다. 팀 실습에서는 가상 직렬선으로 관측값과 판정을 주고받았습니다.</p></div></div>
           <div class="skill"><svg aria-hidden="true"><use href="#cube"/></svg><div><b>Ubuntu · Docker Compose</b><span>서비스 재실행</span><p>웹서버와 점검 프로그램을 별도 컨테이너로 두고, 서버가 준비되면 점검을 시작하도록 순서를 정했습니다.</p></div></div>
           <div class="skill"><svg aria-hidden="true"><use href="#app"/></svg><div><b>Python · unittest</b><span>테스트 자동화</span><p>응답을 메모리에서 만들고 연결 함수를 모의 객체로 바꿔, 실패 조건을 외부 통신 없이 반복해서 검사했습니다.</p></div></div>
-          <div class="skill"><svg aria-hidden="true"><use href="#github"/></svg><div><b>GitHub · GitHub Pages</b><span>실습과 공개 자료 분리</span><p>실습 코드와 검증 기록은 비공개로 관리합니다. 공개 사이트는 HTML, CSS, JavaScript로 만들어 별도 서버를 운영하지 않고 배포합니다.</p></div></div>
+          <div class="skill"><svg aria-hidden="true"><use href="#github"/></svg><div><b>GitHub · GitHub Pages</b><span>실습과 공개 자료 분리</span><p>Git으로 소스 변경을 기록하고 Markdown과 Mermaid로 실습 과정과 통신 순서를 정리했습니다. 공개 사이트에는 HTML과 CSS로 결과를 요약했습니다.</p></div></div>
         </div>
       </div>
     </section>
