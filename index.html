@@ -9,7 +9,7 @@
   <title>지형주 | Blue Team Quest · 보안 포트폴리오</title>
   <link rel="icon" href="assets/shield.svg" type="image/svg+xml">
   <link rel="preload" href="assets/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
   <script src="portfolio.js?v=4" defer></script>
 </head>
 <body>
@@ -105,7 +105,7 @@
           <a href="#isolation"><svg aria-hidden="true"><use href="#shieldcheck"/></svg>두 내부망 비교</a>
           <a href="briefing.html"><svg aria-hidden="true"><use href="#chart"/></svg>투자자 발표 5장</a>
         </div>
-        <a class="proof-link" href="#week02"><svg aria-hidden="true"><use href="#app"/></svg><span><b>2주차 로그인과 게시판</b> <small>자동 테스트 18개 통과 · 방어 검사 3건 · AI 오류 수정 2건</small></span><strong>실습 기록 보기<svg aria-hidden="true"><use href="#arrow"/></svg></strong></a>
+        <a class="proof-link" href="#week02"><svg aria-hidden="true"><use href="#app"/></svg><span><b>2주차 로그인과 게시판</b> <small>자동 테스트 34개 통과 · 원리 실습 3종 · 카드 5종 비교</small></span><strong>실습 기록 보기<svg aria-hidden="true"><use href="#arrow"/></svg></strong></a>
       </div>
     </section>
 
@@ -214,7 +214,7 @@
           <h2 id="w2-title">로그인에 실패하면 무엇이 남을까?</h2>
           <div class="date">2026.12.14 · 자동 검증</div>
         </div>
-        <p class="lead">실습 계정에서 한 번 로그인에 실패한 뒤 다시 로그인해 글을 남겼습니다. 비밀번호와 글 내용을 기록하지 않고도 어떤 요청이 실패했고 언제 성공했는지 확인했습니다.</p>
+        <p class="lead">브라우저 자동 검사에서 로그인 실패와 성공, 글 등록을 차례로 확인했습니다. 요청 기록에 비밀번호나 글 내용을 남기지 않고도 실패와 성공을 구분할 수 있었습니다.</p>
         <div class="proof-story w2-proof">
           <div>
             <p class="round-tag">01 / 실제 웹앱 · WINDOWS</p>
@@ -223,7 +223,7 @@
               <li class="away">로그인 실패<b>HTTP 401</b></li><li>로그인 성공<b>HTTP 200</b></li><li>게시글 등록<b>HTTP 201</b></li>
             </ol>
             <p>Python으로 로그인과 게시판을 만들고 SQLite에 글을 저장했습니다. 요청 기록에는 시각과 요청 종류, 처리 결과를 남겼습니다. 로그아웃하면 글이 보이지 않고, 다시 로그인하면 작성한 글이 남아 있었습니다.</p>
-            <p class="fine">자동 테스트 18개가 모두 통과했습니다. 웹앱 9개, 별빛 게시판 5개, 모의 판정 4개입니다. 비밀번호, 세션 값, 글 본문과 플래그가 이벤트 기록에 포함되지 않는지도 검사했습니다.</p>
+            <p class="fine">자동 테스트 34개가 모두 통과했습니다. 웹앱 13개, 교육용 모형 8개, 별빛 게시판 9개, 모의 판정 4개입니다. 비밀번호, 세션 값, 글 본문과 플래그가 이벤트 기록에 포함되지 않는지도 검사했습니다.</p>
           </div>
           <figure>
             <button class="enlarge" type="button" aria-haspopup="dialog" aria-label="2주차 로컬 로그인 화면 확대">
@@ -236,7 +236,7 @@
         <div class="w2-checks" id="week02-defense">
           <p class="round-tag">02 / 방어 검사 · 3건 통과</p>
           <h3>정상 기능도 함께 확인했습니다</h3>
-          <p>18개 테스트와 별도로, 임시 서버와 새 데이터베이스에서 세 가지 보호 기능을 검사했습니다.</p>
+          <p>34개 테스트와 별도로, 임시 서버와 새 데이터베이스에서 세 가지 보호 기능을 검사했습니다.</p>
           <div class="w2-grid">
             <article>
               <h4><svg aria-hidden="true"><use href="#lock"/></svg>로그인 시도 제한</h4>
@@ -254,19 +254,61 @@
               <p>공개한 스타일 파일은 정상적으로 열렸습니다. 같은 파일을 보관하는 폴더를 요청했을 때는 파일 목록이 표시되지 않았습니다.</p>
             </article>
           </div>
-          <p class="w2-scope">실습용 플래그 3개와 값을 대조할 도구를 별도로 준비했습니다. 권장 취약점 3개 구현과 해당 플래그 획득은 아직 완료하지 않았습니다.</p>
+          <p class="w2-scope">실제 웹앱의 보호 기능은 유지했습니다. 아래에서는 교육용 모형으로 세 가지 규칙을 바꿔 보고 결과를 비교했습니다.</p>
+        </div>
+        <div class="w2-checks" id="week02-models" role="region" aria-labelledby="w2-models-title">
+          <p class="round-tag">03 / 교육용 모형 · 세 가지 규칙</p>
+          <h3 id="w2-models-title">어떤 입력에서 두 모드의 결과가 달라질까?</h3>
+          <p>정상 사례에서는 두 모드의 결과가 같았습니다. 아래 경계 사례에서는 규칙이 깨질 때만 플래그가 나타났습니다. 결함 모드에서 <strong>3개</strong>, 안전 모드에서 <strong>0개</strong>를 확인했습니다.</p>
+          <div class="model-list">
+            <article>
+              <div>
+                <h4><span>A</span>로그인 시도 제한</h4>
+                <p>가상 시계에서 첫 실패를 60초 전에서 59초 전으로 옮기자 최근 실패가 4회에서 5회로 늘었습니다. 안전 모드는 5회부터 발급을 멈춥니다.</p>
+              </div>
+              <dl>
+                <div><dt>결함 모드</dt><dd>입장권 발급</dd></div>
+                <div><dt>안전 모드</dt><dd>발급 보류</dd></div>
+              </dl>
+            </article>
+            <article>
+              <div>
+                <h4><span>B</span>저장한 글 표시</h4>
+                <p>‘우리 반 소식’에 ‘[별]’을 넣고 저장한 뒤 다시 읽었습니다. 결함 모드는 표시할 때 문자를 바꾸고 안전 모드는 원문을 보존합니다.</p>
+              </div>
+              <dl>
+                <div><dt>결함 모드</dt><dd>우리 반 ★ 소식</dd></div>
+                <div><dt>안전 모드</dt><dd>우리 반 [별] 소식</dd></div>
+              </dl>
+            </article>
+            <article>
+              <div>
+                <h4><span>C</span>파일 목록 공개 범위</h4>
+                <p>공개 파일 두 개가 있는 가상 폴더에 비공개 파일 ‘초안.txt’를 추가했습니다. 안전 모드는 파일별 공개 여부를 확인합니다.</p>
+              </div>
+              <dl>
+                <div><dt>결함 모드</dt><dd>소식.txt · 일정.txt · 초안.txt</dd></div>
+                <div><dt>안전 모드</dt><dd>소식.txt · 일정.txt</dd></div>
+              </dl>
+            </article>
+          </div>
+          <details class="model-proof">
+            <summary>실습 화면 보기 · 교실 노트의 저장 결과</summary>
+            <img src="week02-models.png" alt="교실 노트 표시 결과를 비교한 화면. 결함 모드에서는 별 모양이 보이고 안전 모드에는 입력한 대괄호와 글자가 유지됩니다." width="1080" height="688">
+          </details>
+          <p class="w2-scope">가상 시각과 교실 노트, 가상 파일 목록을 사용했습니다. 별 기호 변환은 스크립트를 실행하지 않으므로 저장형 XSS를 입증하지 않습니다. 아래 별빛 게시판 다섯 카드의 결과는 따로 집계했습니다.</p>
         </div>
         <div class="proof-story" id="week02-board">
           <div>
-            <p class="round-tag">03 / 보충 실습 · 별빛 게시판</p>
-            <h3>같은 입력을 두 모드에서 비교했습니다</h3>
-            <p>별빛 게시판은 중복 투표, 타일 개수 초과, 확인 절차 누락을 다루는 별도 연습입니다. 두 모드에 같은 순서로 입력하자 취약 모드에서만 세 가지 규칙 위반이 발생했습니다.</p>
-            <div class="w2-pair"><div>취약 모드<strong>별 2개 · 타일 6칸</strong>도장 없이 전시</div><div>안전 모드<strong>별 1개 · 타일 3칸</strong>전시 보류</div></div>
-            <p class="fine">안전 모드에서 가능한 카드별 8회 입력 순서를 모두 검사했습니다. 총 6,818개 순서에서 규칙 위반은 없었습니다. 이 결과는 세 카드의 규칙에 한정됩니다.</p>
+            <p class="round-tag">04 / 별빛 게시판 · 카드 5종</p>
+            <h3>그림 목록에 왜 한 작품이 더 보일까?</h3>
+            <p>그림 목록은 두 모드 모두 열렸지만 취약 모드에는 비공개 작품의 제목까지 보였습니다. 이 예시처럼 공개 범위, 중복 투표, 칸 수, 전시 승인, 퀴즈 기회를 같은 입력으로 비교했습니다.</p>
+            <div class="w2-pair"><div>취약 모드<strong>그림 3개 표시</strong>다섯 카드에서 플래그 5개</div><div>안전 모드<strong>공개 그림 2개</strong>다섯 카드에서 플래그 0개</div></div>
+            <p class="fine">안전 모드에서 카드별로 8회씩 입력하는 모든 순서 7,330개를 검사했고 규칙 위반은 없었습니다. 이 플래그는 로그인 세션 안의 교육용 카드에서만 발급됩니다.</p>
           </div>
           <figure>
             <button class="enlarge" type="button" aria-haspopup="dialog" aria-label="별빛 게시판 전후 비교 확대">
-              <img src="week02-board.png" width="1080" height="755" alt="다섯 칸 모자이크에서 취약 모드는 6칸까지 허용했고 안전 모드는 3칸에서 다음 묶음을 거부했다.">
+              <img src="week02-board.png" width="1080" height="774" alt="다섯 카드 비교 완료. 취약 모드에서만 비공개 그림 비밀 정원의 이름이 목록에 보인다.">
               <span><svg aria-hidden="true"><use href="#link"/></svg>확대</span>
             </button>
             <figcaption><b>별빛 게시판의 두 모드</b> · 자동 검증 화면에서 플래그 문자열을 가렸습니다.</figcaption>
@@ -287,7 +329,7 @@
             <p>입력할 때마다 수정 번호를 올리고 제출 시점과 번호가 같을 때만 입력창을 비웠습니다. 같은 지연을 적용해 <b>첫 글 저장과 다음 초안 보존</b>을 함께 확인했습니다.</p>
           </div>
         </details>
-        <p class="footnote">두 건은 Codex가 브라우저 자동 검사로 발견하고 재검증했습니다. 다음 단계는 같은 결과를 직접 확인하고 관찰 내용을 기록하는 일입니다.</p>
+        <p class="footnote">Codex의 브라우저 자동 검사에서 새싹 300개가 모두 남았고 4초 지연 연습에서도 다음 초안이 보존됐습니다. 학습자가 직접 확인한 결과는 아직 기록하지 않았습니다.</p>
       </div>
     </section>
 
@@ -315,7 +357,7 @@
           </article>
           <article data-stage="1">
             <div><strong>02주차</strong> <span>12.14 – 12.20</span></div>
-            <div><h3>로그인과 게시판</h3><p>요청과 로그인 실패 기록을 확인하고 로그인 제한, 게시글 표시, 디렉터리 목록 보호를 검사했습니다.</p><small class="output-label">진행 중 · 자동 테스트 18개 통과 · 직접 검증 예정</small></div>
+            <div><h3>로그인과 게시판</h3><p>요청과 로그인 실패 기록을 확인하고 로그인 제한, 게시글 표시, 디렉터리 목록 보호를 검사했습니다.</p><small class="output-label">진행 중 · 자동 테스트 34개 통과 · 직접 검증 예정</small></div>
             <a class="inline-link" href="#week02">실습 기록<svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </article>
           <article data-stage="1">

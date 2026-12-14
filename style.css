@@ -733,7 +733,7 @@ pre {margin:0;white-space:pre-wrap;font-size:14px;line-height:1.8;min-width:0}
 #week02 .w2-proof {margin-top:0;padding-top:0;border-top:0}
 #week02 .enlarge {aspect-ratio:1270 / 844}
 #week02 .enlarge img {width:100%}
-#week02-board .enlarge {aspect-ratio:1080/755}
+#week02-board .enlarge {aspect-ratio:1080/774}
 #week02-board {scroll-margin-top:16px}
 .w2-checks {margin-top:36px;padding-top:32px;border-top:1px solid var(--border)}
 .w2-checks .round-tag {font:600 13px/1.5 var(--mono);color:var(--mint);letter-spacing:.05em}
@@ -755,3 +755,32 @@ pre {margin:0;white-space:pre-wrap;font-size:14px;line-height:1.8;min-width:0}
 .w2-pair div+div {background:var(--tint);border-color:var(--active)}
 .w2-pair div+div strong {color:var(--mint)}
 @media(max-width:500px){.w2-pair{grid-template-columns:1fr;gap:8px}.w2-pair div{padding:12px 15px}.w2-pair strong{font-size:18px}}
+
+/* Week 02 · 모형별 비교 */
+#week02-models {scroll-margin-top:16px}
+#week02-models strong {font-weight:680;color:var(--title)}
+#week02-models .model-list {margin:20px 0;border:1px solid var(--border);border-radius:14px;background:var(--panel)}
+#week02-models article {display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:clamp(18px,3vw,38px);padding:20px 22px}
+#week02-models article+article {border-top:1px solid var(--border)}
+#week02-models h4 {display:flex;align-items:center;gap:10px;margin:0 0 5px;font-size:17px}
+#week02-models h4 span {color:var(--mint);font:650 15px var(--mono)}
+#week02-models article p {font-size:14px}
+#week02-models dl {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+#week02-models dl div {border:1px solid var(--border);border-radius:10px;padding:12px 15px;background:var(--page)}
+#week02-models dl div+div {background:var(--tint);border-color:var(--active)}
+#week02-models dt {font-size:13px;color:var(--copy)}
+#week02-models dd {margin:3px 0 0;font-size:16px;font-weight:660;line-height:1.45;overflow-wrap:anywhere}
+#week02-models dl div+div dd {color:var(--mint)}
+@media (max-width:860px) {
+  #week02-models article {grid-template-columns:minmax(0,1fr);gap:12px;padding:17px}
+  #week02-models dl div {padding:10px 12px}
+}
+@media (max-width:480px) {
+  #week02-models dl {grid-template-columns:minmax(0,1fr);gap:6px}
+  #week02-models dl div {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:12px}
+  #week02-models dd {margin:0;font-size:15px}
+}
+
+#week02-models .model-proof {margin:12px 0 22px}
+#week02-models .model-proof summary {color:var(--mint);cursor:pointer;font-weight:650;padding:6px 0}
+#week02-models .model-proof img {display:block;width:100%;height:auto;margin-top:14px;border-radius:12px;border:1px solid var(--border)}
