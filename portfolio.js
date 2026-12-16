@@ -71,7 +71,7 @@ document.querySelectorAll("details").forEach(item => item.addEventListener("togg
 const buttons = [...document.querySelectorAll("[data-phase]")];
 const rows = document.querySelectorAll("[data-stage]");
 const allWeeks = document.querySelector("#all-weeks");
-let phase = "0";
+let phase = buttons.find(button => button.getAttribute("aria-pressed") === "true")?.dataset.phase ?? "0";
 function selectPhase(showAll) {
   buttons.forEach(button => {
     button.setAttribute("aria-pressed", String(!showAll && button.dataset.phase === phase));
@@ -185,3 +185,28 @@ function compareSample(choice) {
     : "초안은 읽은 본문만 보았습니다. 수정본은 길이 헤더와 실제 본문을 함께 확인합니다.";
 }
 examples.forEach(button => button.addEventListener("click", () => compareSample(button)));
+
+// 공개된 실습 결과만 전환한다. 계정, 저장소, 네트워크를 사용하지 않는다.
+(() => {
+  const viewer = document.getElementById('week02-session');
+  if (!viewer) return;
+  const entries = [...viewer.querySelectorAll('[data-step]')];
+  const details = [...viewer.querySelectorAll('.ws-detail')];
+  const choose = i => {
+    entries.forEach((el,k)=>el.setAttribute('aria-pressed',String(k===i)));
+    details.forEach((el,k)=>el.hidden=k!==i);
+  };
+  entries.forEach((item,i)=>{
+    item.addEventListener('click',()=>choose(i));
+    item.addEventListener('keydown',e=>{
+      const move = {ArrowRight:1,ArrowLeft:-1,Home:-i,End:entries.length-i-1}[e.key];
+      if (move===undefined) return;
+      e.preventDefault();
+      const index=(i+move+entries.length)%entries.length;
+      entries[index].focus();
+      choose(index);
+    });
+  });
+  choose(7);
+  viewer.querySelector('.ws-steps').hidden=false;
+})();
