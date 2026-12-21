@@ -48,6 +48,7 @@ details p{margin:0 0 16px 60px;color:#375262;max-width:790px}
 .note{margin-top:16px;padding:15px 18px;font-size:15px;background:#f4f7fa;border-radius:9px}
 @media(max-width:700px){main{padding:14px 0 24px}header,section{padding:22px 19px;border-radius:14px}h1{font-size:30px}h2{font-size:22px}header p,.desc,body{font-size:15px}.meta,nav,footer{font-size:13px;gap:5px}nav{margin-bottom:13px}.meter{gap:8px}.meter div{display:block}.meter b{font-size:24px}.meter span{display:block;font-size:13px;margin-top:5px}.labels,fieldset{display:grid;grid-template-columns:1fr 1fr}.labels{font-size:13px}article{padding:18px 15px}h3{font-size:18px}details p{margin-left:0}summary{font-size:16px;gap:9px}.title{gap:6px}}
 @media print{nav,footer,label{display:none}article{display:block}section,article,details{break-inside:avoid}header{color:var(--ink);background:white}header p,.meter span,.meter b,.meta b,.meta{color:var(--ink)}}
+summary code{flex-shrink:0;white-space:nowrap}
 @media(max-width:700px){.meter{align-items:start}}
 </style>
 </head>
@@ -105,6 +106,17 @@ details p{margin:0 0 16px 60px;color:#375262;max-width:790px}
 <details style="--c:var(--green)"><summary><code>404</code>공개 파일과 폴더 목록의 차이</summary><p>공개한 CSS는 200으로 원본과 같은 파일을 반환했습니다. UI 폴더에는 404와 일반 안내가 표시됐고 파일 이름은 없었습니다. 이 시험에서는 설계한 공개 범위와 일치했습니다.</p></details>
 <details style="--c:var(--purple)"><summary><code>503</code>모의 DB 예외 후 조회 복구</summary><p>첫 조회 응답에서 내부 오류 메시지가 보이지 않았고, 모의 예외를 제거한 뒤 다음 조회가 성공했습니다. 장기 장애나 실제 데이터 복구는 시험하지 않았습니다.</p></details>
 <div class="note"><strong>점검 범위</strong>　2주차 웹앱을 PC의 임시 환경에서 자동 검사했습니다. <a href="https://top10.owasp.org/2025/" rel="noreferrer">OWASP Top 10:2025</a> 분류별로 확인한 내용과 남은 범위를 따로 기록했습니다. 이 페이지에는 방어 기능의 관찰 결과와 집계만 공개합니다.</div>
+</section>
+<section id="vm">
+<div class="title"><h2><small>04</small>두 VM의 응답과 기록 시각 비교</h2><span>VMware · VirtualBox</span></div>
+<p class="desc">위 Windows 검사와 별도로 Ubuntu 24.04.5에서 같은 방어 검사를 두 번씩 실행했습니다. 각 VM은 자기 내부에서만 통신했고 별도 하드디스크 없이 부팅했습니다. 네 번 모두 같은 결과를 얻었습니다.</p>
+<div class="note"><strong>별도 집계</strong>　각 VM에서 HTTP 요청 14건, 로그인 처리 이벤트 4건, 게시글 저장 이벤트 2건이 남았습니다. 두 VM을 합쳐 총 40행입니다. 게시글 저장은 앱 내부에서 직접 검사해 HTTP 요청 수에 넣지 않았습니다.</div>
+<details open style="--c:var(--green)"><summary><code>4/4</code>두 환경에서 같은 결과를 확인한 항목</summary>
+<p>한 차례에 HTTP 요청 7건을 확인했습니다. 초기 조회는 200, 이력을 미리 설정한 로그인 제한과 해제는 429 → 200, 모의 DB 예외와 다음 조회는 503 → 200이었습니다. 공개 CSS는 200, UI 폴더는 파일명 없이 404를 반환했습니다.</p>
+<p>한글·이모지·줄바꿈을 포함한 게시글은 매번 SQLite에 한 행만 저장됐습니다. 저장 원문은 일치했고 처리 이벤트에 본문은 남지 않았습니다.</p></details>
+<details open style="--c:var(--gold)"><summary><code>UTC</code>로그 시각을 대조한 방법</summary>
+<p>VirtualBox의 기록 시각은 호스트에서 로그를 수집한 시간 안에 있었습니다. VMware의 UTC 표시는 그보다 약 9시간 앞섰습니다. 같은 시각 기준을 쓴다고 가정하면 처리 순서를 잘못 해석할 수 있었습니다.</p>
+<p>원본을 그대로 보존하고 수집 구간에 맞는 추정 시각을 다른 열에 표시했습니다. 판정에는 각 VM의 회차와 요청 순서를 사용했습니다. 시계 설정의 원인은 확인하지 못했습니다.</p></details>
 </section>
 <footer><span>지형주 · 인프라보안 15기</span><a href="index.html#week03">포트폴리오로 돌아가기 ↑</a></footer>
 </main></body></html>
