@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="지형주의 3주차 개인 보안관제 실습. 웹앱에서 기록한 HTTP 요청 105건을 네 가지 직무 관점에서 분석했습니다.">
+<link rel="icon" href="assets/shield.svg" type="image/svg+xml">
+<title>응답 6건으로 읽는 보안관제 | 지형주 · Blue Team Quest</title>
+<style>
+@font-face{font-family:Pretendard;src:url("assets/PretendardVariable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#142b41;--muted:#4e6573;--light:#f2f6f8;--line:#d8e2e8;--green:#076557;--blue:#215ca3;--gold:#915914;--purple:#62419b;--mono:Consolas,monospace}
+*{box-sizing:border-box}body{color:var(--ink);background:var(--light);margin:0;font:450 16px/1.62 Pretendard,'Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.018em}
+h1,h2,h3,p,ul,figure,fieldset{margin:0}h1,h2,h3{line-height:1.3;letter-spacing:-.045em}a{color:var(--green);text-underline-offset:4px}a:focus-visible,summary:focus-visible,input:focus-visible+label{outline:3px solid #d08a28;outline-offset:3px}
+main{width:min(1060px,93%);margin:auto;padding:22px 0 48px}
+nav,footer,.meta,.meter,.labels,.title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav,footer{font-size:14px;color:var(--muted);font-weight:650}nav a,footer a{text-decoration:none}
+nav{margin:2px 0 18px}footer{padding-top:22px}
+header,section{border-radius:19px;padding:32px 38px;background:white;border:1px solid var(--line)}
+section{margin-top:18px}header{background:#122d3f;color:#fff;border:0}
+.meta{font-size:14px;font-weight:620;color:#c7dde6}.meta b{font:700 14px var(--mono);color:#7de7c3;letter-spacing:.09em}
+h1{font-size:clamp(29px,4.5vw,44px);margin:16px 0 9px}
+header p{color:#deebf1;max-width:780px;font-size:17px}
+.meter{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #ffffff35;margin-top:23px;padding-top:18px;gap:18px}
+.meter div{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.meter b{font-size:32px;line-height:1;color:#82e5c5;font-weight:720;font-variant-numeric:tabular-nums}.meter span{font-size:15px;color:#d7e8ee}
+h2{font-size:25px}h2 small{font:700 16px var(--mono);color:var(--green);padding-right:11px}
+.title span,.desc,figcaption{color:var(--muted);font-size:14px}.desc{margin-top:9px;font-size:16px}
+.scale{display:flex;height:13px;border-radius:8px;overflow:hidden;gap:3px;margin:20px 0 10px}
+.scale i{background:var(--c);flex:var(--n)}
+.labels{font-size:14px;gap:10px}.labels span:before{content:"";display:inline-block;background:var(--c);height:9px;width:9px;border-radius:3px;margin-right:7px}
+figcaption{margin-top:14px}
+fieldset{border:0;padding:0;min-width:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
+legend,input{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}
+label{display:block;cursor:pointer;padding:11px 6px;text-align:center;font-weight:680;border:1px solid var(--line);border-radius:10px;color:#385469;background:#f8fafb}
+label:hover{border-color:var(--green)}
+input:checked+label{background:#096757;border-color:#096757;color:white}
+article{display:none;grid-column:1/-1;background:#edf7f3;padding:22px 24px;border-radius:12px;margin-top:5px}
+#soc:checked~.soc,#ir:checked~.ir,#engineer:checked~.engineer,#dev:checked~.dev{display:block}
+h3{font-size:20px;margin-bottom:9px}article p{margin-top:7px}article b{color:var(--green);margin-right:8px}
+details{border-top:1px solid var(--line)}details:first-of-type{margin-top:18px}
+summary{cursor:pointer;font-weight:660;font-size:17px;padding:15px 0;display:flex;align-items:center;gap:12px;list-style:none}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";margin-left:auto;color:var(--muted);font:23px var(--mono)}
+details[open] summary:after{content:"−"}
+summary code{color:var(--c);font:700 17px var(--mono);border:1px solid var(--c);border-radius:8px;padding:5px 9px}
+details p{margin:0 0 16px 60px;color:#375262;max-width:790px}
+.note{margin-top:16px;padding:15px 18px;font-size:15px;background:#f4f7fa;border-radius:9px}
+@media(max-width:700px){main{padding:14px 0 24px}header,section{padding:22px 19px;border-radius:14px}h1{font-size:30px}h2{font-size:22px}header p,.desc,body{font-size:15px}.meta,nav,footer{font-size:13px;gap:5px}nav{margin-bottom:13px}.meter{gap:8px}.meter div{display:block}.meter b{font-size:24px}.meter span{display:block;font-size:13px;margin-top:5px}.labels,fieldset{display:grid;grid-template-columns:1fr 1fr}.labels{font-size:13px}article{padding:18px 15px}h3{font-size:18px}details p{margin-left:0}summary{font-size:16px;gap:9px}.title{gap:6px}}
+@media print{nav,footer,label{display:none}article{display:block}section,article,details{break-inside:avoid}header{color:var(--ink);background:white}header p,.meter span,.meter b,.meta b,.meta{color:var(--ink)}}
+@media(max-width:700px){.meter{align-items:start}}
+</style>
+</head>
+<body><main>
+<nav><a href="index.html#week03">← 3주차 실습으로</a><span>지형주 &nbsp; / &nbsp; Blue Team Quest</span></nav>
+<header>
+<div class="meta"><b>WEEK 03 &nbsp; / &nbsp; SECURITY MONITORING</b><span>2026.12.21 · 개인 실습</span></div>
+<h1>오류 응답 6건, 어떤 조치가 필요할까?</h1>
+<p>로그인에 실패했을 때와 시도 제한이 걸렸을 때는 화면에서 모두 로그인이 멈췄습니다. 서버가 돌려준 상태 코드와 다음 요청을 함께 보니 원인을 구분할 수 있었습니다.</p>
+<div class="meter"><div><b>119</b><span>로그 행</span></div><div><b>105</b><span>HTTP 요청</span></div><div><b>14 / 14</b><span>POST와 이벤트 일치</span></div></div>
+</header>
+<section>
+<div class="title"><h2><small>01</small>상태 코드별 검토 대상</h2><span>HTTP 요청 105건 중 6건</span></div>
+<figure>
+<div class="scale" aria-hidden="true"><i style="--c:var(--blue);--n:2"></i><i style="--c:var(--gold);--n:1"></i><i style="--c:var(--green);--n:2"></i><i style="--c:var(--purple);--n:1"></i></div>
+<div class="labels"><span style="--c:var(--blue)">401 · 로그인 실패 2건</span><span style="--c:var(--gold)">429 · 시도 제한 1건</span><span style="--c:var(--green)">404 · 폴더 보호 2건</span><span style="--c:var(--purple)">503 · 모의 장애 1건</span></div>
+<figcaption>상태 코드가 400 이상인 요청만 집계했습니다. 6건 모두 미리 정한 시험 조건과 일치했습니다. 실제 침해가 발생했다는 의미는 없습니다.</figcaption></figure>
+</section>
+<section>
+<h2><small>02</small>하나의 기록, 네 가지 직무</h2>
+<p class="desc">직무를 선택하면 그 역할에서 확인할 근거와 인계 내용을 볼 수 있습니다.</p>
+<fieldset>
+<legend>보안 실습 직무 선택</legend>
+<input id="soc" name="role" type="radio" checked><label for="soc">보안관제</label>
+<input id="ir" name="role" type="radio"><label for="ir">침해사고 대응</label>
+<input id="engineer" name="role" type="radio"><label for="engineer">보안 엔지니어</label>
+<input id="dev" name="role" type="radio"><label for="dev">웹 개발</label>
+<article class="soc">
+<h3>로그 119행을 요청 105건으로 센 이유는?</h3>
+<p><b>확인</b>로그인 한 번에 처리 이벤트와 HTTP 요청이 각각 한 줄씩 생겼습니다. 두 줄을 별개 요청으로 세면 실패 횟수가 부풀려집니다.</p>
+<p><b>인계</b>처리 이벤트 14건을 각각의 POST 요청에 연결했습니다. 요청만 센 뒤 오류 응답 6건을 추렸습니다.</p>
+</article>
+<article class="ir">
+<h3>503 한 건 뒤에도 서비스가 멈춰 있었을까?</h3>
+<p><b>확인</b>첫 조회에서만 DB 예외가 발생하도록 설정했습니다. 응답 본문에는 일반 안내가 담겼고 다음 조회는 200으로 끝났습니다.</p>
+<p><b>인계</b>실습에서는 모의 장애가 해소됐습니다. 운영 환경이라면 다른 요청의 실패 여부와 실제 영향 시간을 따로 확인해야 합니다.</p>
+</article>
+<article class="engineer">
+<h3>올바른 비밀번호로도 로그인이 제한된 이유는?</h3>
+<p><b>확인</b>임시 서버에 미리 넣은 이력 5건 중 가장 오래된 이력이 59.999초 전이면 429, 60초와 60.001초 전이면 200을 확인했습니다.</p>
+<p><b>인계</b>제한 시간 경계가 설계와 일치했습니다. 가상 시계로 확인한 조건과 별도 서버의 HTTP 응답도 구분해 기록했습니다.</p>
+</article>
+<article class="dev">
+<h3>저장 성공 응답이 와도 작성 중이던 글이 남을까?</h3>
+<p><b>확인</b>두 브라우저에서 저장 응답을 약 0.5초 늦추고 그사이에 다음 초안을 입력했습니다. 첫 글은 한 번 저장됐고 다음 초안은 입력창에 남았습니다.</p>
+<p><b>인계</b>예전에 이모지 300개가 250개로 잘리던 문제도 재검사했습니다. 두 브라우저 모두 300개를 보존했고 500개와 501개의 유효성 판정도 일치했습니다.</p>
+</article>
+</fieldset>
+</section>
+<section>
+<h2><small>03</small>상태별 판정 근거</h2>
+<p class="desc">각 응답을 펼쳐 어떤 기록을 함께 확인했는지 살펴보세요.</p>
+<details style="--c:var(--blue)"><summary><code>401</code>입력 오류 뒤 정상 로그인</summary><p>Chrome과 Edge에서 각 한 번씩 고정된 입력 오류를 확인한 후 임시 계정으로 정상 로그인했습니다. 이 기록만으로 다른 이용자의 신원을 추정할 수 없습니다.</p></details>
+<details style="--c:var(--gold)"><summary><code>429</code>로그인 제한과 해제</summary><p>실패 이력은 메모리에 설정했습니다. 제한 중에는 정확한 계정 정보에도 429가 돌아왔고, 이력을 만료 조건으로 바꾸면 정상 처리됐습니다. 이력 5건은 실제 요청 건수에 더하지 않았습니다.</p></details>
+<details style="--c:var(--green)"><summary><code>404</code>공개 파일과 폴더 목록의 차이</summary><p>공개한 CSS는 200으로 원본과 같은 파일을 반환했습니다. UI 폴더에는 404와 일반 안내가 표시됐고 파일 이름은 없었습니다. 이 시험에서는 설계한 공개 범위와 일치했습니다.</p></details>
+<details style="--c:var(--purple)"><summary><code>503</code>모의 DB 예외 후 조회 복구</summary><p>첫 조회 응답에서 내부 오류 메시지가 보이지 않았고, 모의 예외를 제거한 뒤 다음 조회가 성공했습니다. 장기 장애나 실제 데이터 복구는 시험하지 않았습니다.</p></details>
+<div class="note"><strong>점검 범위</strong>　2주차 웹앱을 PC의 임시 환경에서 자동 검사했습니다. <a href="https://top10.owasp.org/2025/" rel="noreferrer">OWASP Top 10:2025</a> 분류별로 확인한 내용과 남은 범위를 따로 기록했습니다. 이 페이지에는 방어 기능의 관찰 결과와 집계만 공개합니다.</div>
+</section>
+<footer><span>지형주 · 인프라보안 15기</span><a href="index.html#week03">포트폴리오로 돌아가기 ↑</a></footer>
+</main></body></html>

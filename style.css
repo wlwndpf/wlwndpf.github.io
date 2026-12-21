@@ -827,3 +827,36 @@ pre {margin:0;white-space:pre-wrap;font-size:14px;line-height:1.8;min-width:0}
   #week02-session h4 {font-size:18px}
   #week02-session p {font-size:14px}
 }
+
+/* Week 03 · 요청과 이벤트 대조 */
+.w3-review {display:grid;grid-template-columns:minmax(280px,31%) 1fr;gap:clamp(24px,3.6vw,48px);align-items:stretch}
+.w3-review dl,.w3-review dd {margin:0}
+.w3-review h3 {font-size:21px}
+.w3-review p,.w3-findings dd,.w3-scope {color:var(--copy);font-size:15px}
+.w3-count {display:flex;flex-direction:column;padding:23px 25px;background:var(--panel);border:1px solid var(--border);border-radius:14px}
+.w3-count p {margin:9px 0 16px}
+.w3-count dl {margin-top:auto}
+.w3-count dl div {display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--border);padding:10px 0}
+.w3-count dl div:last-child {padding-bottom:0;color:var(--mint)}
+.w3-count dt {font-size:15px}
+.w3-count dd {font-size:20px;font-weight:680;font-variant-numeric:tabular-nums}
+.w3-findings {align-self:center}
+.w3-findings dl {margin-top:13px;border-bottom:1px solid var(--border)}
+.w3-findings dl div {display:grid;grid-template-columns:93px 1fr;gap:17px;border-top:1px solid var(--border);padding:12px 0}
+.w3-findings dt {display:flex;align-items:center;gap:10px;align-self:start;font-size:14px;color:var(--soft)}
+.w3-findings code {font-size:15px;font-weight:670;color:var(--mint);padding:1px 10px;background:var(--tint);border-radius:5px}
+.w3-findings b {color:var(--title);margin-right:6px;font-weight:650}
+.w3-scope {margin-top:22px;border-left:3px solid var(--active);padding-left:13px}
+@media(max-width:860px){
+  .w3-review {grid-template-columns:1fr}
+  .w3-count {padding:18px}
+  .w3-count dl {display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:14px}
+  .w3-count dl div {display:block;padding-bottom:0}
+}
+@media(max-width:540px){
+  .w3-count dl {display:block}
+  .w3-count dl div {display:flex;padding:6px 0}
+  .w3-count dd {font-size:18px}
+  .w3-findings dl div {grid-template-columns:1fr;gap:6px;padding:14px 0}
+  .w3-review h3 {font-size:19px}
+}
