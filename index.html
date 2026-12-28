@@ -443,6 +443,7 @@
           </div>
         </details>
         <p class="footnote">브라우저 자동 검사에서 새싹 이모지 300개가 모두 남았습니다. 저장 응답을 4초 늦춘 경우에도 다음 초안이 보존됐습니다. 수동 검증 결과는 아직 기록되지 않았습니다.</p>
+        <details class="rerun"><summary><svg aria-hidden="true"><use href="#notebook"/></svg><span class="subject">코드 해설 · 글 저장과 화면 표시를 어떻게 확인했나?</span><svg aria-hidden="true"><use href="#chev"/></svg></summary><div class="run-body"><p>브라우저와 서버는 이모지 길이를 같은 기준으로 셉니다. 서버는 글을 SQLite에 저장하고 201을 돌려줍니다. 화면은 저장된 본문을 글자로 표시하며 HTML 태그로 해석하지 않습니다.</p><p>저장 중 새 글을 쓰면 입력할 때마다 올라가는 수정 번호가 전송 시점과 달라집니다. 그래서 첫 글의 저장 성공 응답이 도착해도 새 초안을 지우지 않습니다. 공개 파일은 주소별 허용 목록으로 제공하고 폴더 목록은 제공하지 않습니다. 이 설명은 소스와 자동 검사에 근거하며 본인의 수동 관찰 기록은 따로 필요합니다.</p></div></details>
       </div>
     </section>
 
@@ -475,6 +476,7 @@
           </div>
         </div>
         <p class="w3-scope">Windows 검사에서 여섯 건 모두 예상한 응답이었습니다. 별도로 VMware와 VirtualBox에서 각각 두 번 더 검사했습니다. HTTP 요청 28건의 처리 결과는 일치했지만 VMware 기록 시각은 약 9시간 앞섰습니다.</p>
+        <p class="footnote">기록을 다시 세면 400 이상인 행은 9개입니다. 그중 실제 HTTP 요청은 6건이고 나머지 3행은 같은 요청의 처리 이벤트입니다. 요청과 이벤트를 함께 세면 검토 대상 요청을 50% 많게 집계합니다. 이 검토는 기존 자동 검사 기록의 재분석이며 개인 직접 실습 증빙은 별도로 남아 있습니다.</p>
         <div class="proof-links"><a href="week03.html#vm"><svg aria-hidden="true"><use href="#stack"/></svg>두 VM의 방어 검사와 로그 시각 비교</a></div>
         <a class="proof-link" href="week03.html"><svg aria-hidden="true"><use href="#flow"/></svg><span><b>네 직무에서 살펴본 로그</b> <small>보안관제 · 침해사고 대응 · 보안 엔지니어 · 웹 개발</small></span><strong>직무별 분석 보기<svg aria-hidden="true"><use href="#arrow"/></svg></strong></a>
       </div>
