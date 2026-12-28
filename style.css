@@ -169,7 +169,7 @@ h1,h2,h3 {text-wrap:balance}
 .stats strong {display:block;font-size:37px;font-weight:700;letter-spacing:-.04em;line-height:1.23;margin:14px 0 6px;font-variant-numeric:tabular-nums}
 .stats small {color:var(--soft);font-size:19px;font-weight:550;padding-left:4px}
 .stats p,.next-line,.footnote {font-size:14px;color:var(--soft)}
-.ring {width:54px;aspect-ratio:1;position:absolute;right:24px;bottom:31px;border-radius:50%;background:conic-gradient(var(--mint) calc(100% / 13),var(--btn-edge) 0);mask:radial-gradient(farthest-side,transparent 77%,#000 79%)}
+.ring {width:54px;aspect-ratio:1;position:absolute;right:24px;bottom:31px;border-radius:50%;background:conic-gradient(var(--mint) calc(400% / 13),var(--btn-edge) 0);mask:radial-gradient(farthest-side,transparent 77%,#000 79%)}
 .ring::after {content:"";position:absolute;inset:0;background:repeating-conic-gradient(var(--panel) 0deg 5deg,transparent 5deg calc(360deg / 13))}
 .next-line,.next-line span,.proof {display:flex;align-items:baseline;gap:13px}
 .next-line {margin-top:23px;color:var(--copy);font-size:15px}
@@ -859,4 +859,23 @@ pre {margin:0;white-space:pre-wrap;font-size:14px;line-height:1.8;min-width:0}
   .w3-count dd {font-size:18px}
   .w3-findings dl div {grid-template-columns:1fr;gap:6px;padding:14px 0}
   .w3-review h3 {font-size:19px}
+}
+
+/* 4주차 · 전원 기록에서 확인할 수 있는 범위 */
+.w4-summary {display:grid;grid-template-columns:minmax(314px,36%) 1fr;gap:clamp(24px,3.6vw,48px);align-items:center}
+.w4-summary p {margin-top:9px;font-size:16px;color:var(--copy)}
+.w4-count {padding:20px 23px 18px;background:var(--panel);border:1px solid var(--border);border-radius:14px}
+.w4-count figcaption,.w4-legend {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;line-height:1.55}
+.w4-count figcaption {font-size:19px;font-weight:670}
+.w4-count figcaption span {margin:0}
+.w4-count figcaption span,.w4-legend {font-size:14px;font-weight:500;color:var(--copy)}
+.w4-bar {display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:16px 0 11px}
+.w4-bar i {height:14px;border-radius:3px;background:var(--mint)}
+.w4-bar i:nth-child(n+4) {background:repeating-linear-gradient(125deg,var(--soft) 0 2px,transparent 2px 6px);border:1px solid var(--soft)}
+.w4-legend b {color:var(--title);font-weight:690;margin-left:2px}
+.w4-legend span:first-child b {color:var(--mint)}
+@media(max-width:860px){
+  .w4-summary {grid-template-columns:1fr;gap:18px}
+  .w4-count {padding:17px 18px}
+  .w4-summary p {font-size:15px}
 }

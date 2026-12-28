@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="지형주 · 4주 차 보안관제 프로젝트. 1단계 실습 회고, Wazuh 구조 비교, 개인용 SIEM의 구성 요소와 데이터 흐름, 중복 입력 검증 결과.">
+<link rel="icon" href="assets/shield.svg" type="image/svg+xml">
+<title>로그가 없을 때 0건으로 표시해도 될까? | 지형주 · 4주차</title>
+<style>
+@font-face{font-family:Pretendard;src:url("assets/PretendardVariable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#132e3b;--teal:#006958;--mint:#8aeac5;--sub:#496371;--line:#d1dfdf;--pale:#eef7f4;--surface:#f2f6f7;--amber:#895117;--sand:#fff5e5;--blue:#275b90;--mono:Consolas,"Cascadia Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#edf2f3;font:460 17px/1.66 Pretendard,"Malgun Gothic",sans-serif;letter-spacing:-.018em;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+main,header{width:min(100% - 36px,1000px);margin:auto}
+header,nav,.line,.foot,.actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header{justify-content:space-between;padding:20px 4px 0;font-size:15px;font-weight:690}
+nav{gap:18px}a{color:var(--teal);text-underline-offset:4px}header a,.actions a{text-decoration:none}a:hover{text-decoration:underline}
+a:focus-visible,summary:focus-visible,input:focus-visible+label{outline:3px solid #cc7726;outline-offset:4px}
+.download{background:var(--ink);padding:8px 15px;border-radius:8px;color:white}
+.sheet{padding:42px 57px 34px;margin:20px auto 32px;background:white;border-radius:16px;border:1px solid #d9e3e5;scroll-margin:12px}
+.line,.foot{justify-content:space-between;font-size:14px;color:var(--sub);font-weight:640}
+.line{padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.line b,.no,.meta,code,.code{font:700 14px var(--mono);letter-spacing:.045em;color:var(--teal)}
+.foot{margin-top:30px;border-top:1px solid var(--line);padding-top:13px}
+h1,h2,h3,p,figure,dl,dd,ol,ul{margin:0}h1,h2,h3{letter-spacing:-.045em;font-weight:750;line-height:1.32}
+h1,h2{font-size:clamp(30px,4.4vw,43px);margin:28px 0 12px}
+h2{font-size:clamp(27px,3.7vw,36px)}h3{font-size:22px;margin:26px 0 9px}
+h3 span{color:var(--teal);font:700 16px var(--mono);margin-right:12px}
+.lead{font-size:18px;line-height:1.65;color:var(--sub)}
+.intro{margin-top:12px}
+.hero{background:var(--ink);color:white;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;padding:23px 30px;align-items:center;border-radius:13px;gap:16px;margin:23px 0 17px}
+.hero div{text-align:center}.hero strong{display:block;font:700 44px/1.16 var(--mono);letter-spacing:-.055em;color:var(--mint)}
+.hero span{font-size:15px;font-weight:580;color:#d9e9ef}.hero i{font:450 28px var(--mono);color:#88abae}
+.note{font-size:14px;color:var(--sub);line-height:1.6;margin-top:10px}.note a{font-weight:610}
+.call{background:var(--pale);border-left:4px solid var(--teal);padding:16px 20px;font-size:16px;margin-top:18px;border-radius:0 8px 8px 0}
+.call b{color:var(--teal)}.amber{background:var(--sand);border-color:#c38537}.amber b{color:var(--amber)}
+.actions{margin-top:20px;font-size:15px;font-weight:660;gap:10px 22px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0}
+.grid div,.signal{padding:16px 19px;border:1px solid var(--line);border-radius:9px}
+.grid div b,.signal b{display:block;font-size:17px;color:var(--teal);margin-bottom:5px}
+.grid div p,.signal p{font-size:15px;line-height:1.56}
+.flow,.wazuh{margin:20px 0 12px}.flow{text-align:center}
+.inputs,.chain,.wazuh,.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;list-style:none;padding:0}
+.inputs{grid-template-columns:repeat(3,1fr);gap:10px}
+.inputs div,.chain li,.wazuh div{position:relative;padding:15px 10px;background:var(--surface);border-radius:8px}
+.inputs b,.chain b,.wazuh b{display:block;font-size:17px;font-weight:740}
+.inputs small,.chain small,.wazuh small{display:block;font-size:14px;color:var(--sub);font-weight:520;line-height:1.4;margin-top:3px}
+.merge{display:block;margin:0 auto;width:100%;height:35px}
+.chain li{background:var(--ink);color:white}.chain small{color:#daeaef}.chain .no{color:var(--mint);font-size:13px;display:block}
+.chain li+li:before,.wazuh div+div:before{content:'→';color:var(--teal);font-size:17px;font-weight:760;position:absolute;left:-18px;top:50%;transform:translateY(-50%);width:18px;text-align:center}
+.wazuh div{background:var(--pale);text-align:center}.wazuh b{color:var(--teal);font-family:var(--mono);letter-spacing:-.04em}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:15.5px;line-height:1.56}
+th,td{border-bottom:1px solid var(--line);padding:11px 12px;vertical-align:top}
+th{background:#edf3f4;font-size:14px;font-weight:690;color:var(--sub)}
+td:first-child{font-weight:700;color:var(--teal);width:19%}
+.compare td:first-child{width:16%}.compare td:nth-child(2){width:41%}
+td b{font-weight:720}code{font-size:.94em;letter-spacing:-.02em}
+.sources{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:10px;font-size:14px}
+.sources a{font-weight:650}
+.demo{margin:20px 0 12px;border:1px solid var(--line);border-radius:11px;padding:18px 22px;background:#f8fbfb}
+fieldset{margin:0;padding:0;min-width:0;border:none}
+legend{font-size:15px;font-weight:680;padding:0 0 8px;color:var(--sub)}
+input[type=radio]{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+label{display:inline-block;margin-right:6px;border:1px solid var(--line);padding:7px 15px;font-size:15px;font-weight:650;cursor:pointer;background:white;border-radius:7px}
+input:checked+label{background:var(--teal);border-color:var(--teal);color:white}
+.numbers{gap:0;margin:19px 0 15px}
+.numbers div{text-align:center;border-left:1px solid var(--line)}.numbers div:first-child{border-left:none}
+.numbers strong{display:block;font:720 36px/1.18 var(--mono);color:var(--teal)}
+.numbers small{color:var(--sub);font-weight:610;font-size:14px}.numbers .incomplete strong{color:var(--amber)}
+#again:checked~.initial,#once:checked~.repeated{display:none}.result{font-size:15px;font-weight:560}
+.repeated{color:var(--teal)}.print{display:none}
+@media screen and (max-width:760px){
+body{font-size:16px}main,header{width:calc(100% - 20px)}header{padding:12px 4px 0;font-size:14px;gap:11px}nav{order:3;width:100%;gap:8px 14px}
+.sheet{padding:21px 17px;margin:12px auto 22px;border-radius:11px}.line,.foot{gap:5px;font-size:12px}.line b{font-size:12px}
+h1,h2{margin-top:21px}.lead{font-size:16px}h3{font-size:20px;margin-top:21px}
+.hero{padding:16px 5px;gap:3px;margin-top:17px}.hero strong{font-size:28px}.hero span{font-size:12px;display:block;line-height:1.4}.hero i{font-size:17px}
+.grid,.chain,.wazuh,.inputs{grid-template-columns:1fr}.grid,.inputs{gap:7px}.merge{height:24px}.merge path{display:none}
+.inputs div,.chain li,.wazuh div{padding:10px}.chain li+li:before,.wazuh div+div:before{left:50%;top:-10px;transform:translate(-50%,-50%);content:'↓'}
+.call{font-size:15px;padding:12px 14px}
+table,tbody,tr,td{display:block;width:100%!important}thead{display:none}tr{padding:9px 0;border-top:1px solid var(--line)}td{padding:3px 0;border:none;font-size:15px}
+td:first-child{font-size:16px}td[data-caption]:before{content:attr(data-caption);display:block;font-size:13px;font-weight:680;color:var(--sub)}
+.demo{padding:14px}.numbers{grid-template-columns:repeat(2,1fr);row-gap:16px}.numbers div:nth-child(3){border:none}
+label{padding:6px 9px;font-size:13px;margin-right:2px}.sources{gap:5px 12px}.note{font-size:13px}
+}
+@page{size:A4;margin:0}
+@media print{
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body,main{margin:0;padding:0;background:white;width:100%}body{font-size:10.9pt;line-height:1.54}
+header,.screen,.actions,.demo label,.demo input,.demo legend,.initial{display:none!important}
+.print,.repeated{display:block!important}
+.sheet{width:210mm;height:296mm;padding:13.5mm 15mm 11mm;border:0;border-radius:0;margin:0;break-after:page;display:flex;flex-direction:column}
+.sheet:last-child{break-after:auto}.sheet>*{flex-shrink:0}
+.line,.foot,.line b{font-size:9pt}.line{padding-bottom:10px}.foot{margin-top:auto;padding-top:10px}
+h1{font-size:25pt}h2{font-size:22pt}h1,h2{margin:19px 0 8px}h3{font-size:14pt;margin:17px 0 7px}h3 span{font-size:11pt}
+.lead{font-size:11.1pt;line-height:1.54}.intro{margin-top:9px}.hero{margin:17px 0 13px;padding:17px 20px}.hero strong{font-size:27pt}.hero span{font-size:10pt}
+table{font-size:10pt;line-height:1.49}th,td{padding:8px 9px}th,.note,.sources,.result{font-size:9.3pt}.note{margin-top:7px}
+.call{margin-top:14px;padding:12px 15px;font-size:10.3pt}
+.inputs div,.chain li,.wazuh div{padding:10px 5px}.inputs b,.chain b,.wazuh b{font-size:11pt}.inputs small,.chain small,.wazuh small,.chain .no{font-size:9pt}
+.flow,.wazuh{margin:14px 0 6px}.grid{margin:12px 0;gap:10px}.grid div{padding:10px 14px}.grid div b{font-size:11pt}.grid div p{font-size:10pt}
+.demo{margin:13px 0 4px;padding:11px 16px}.numbers{margin:4px 0 9px}.numbers strong{font-size:22pt}.numbers small{font-size:9pt}
+a{color:inherit}.sources{gap:10px;margin-top:8px}
+body{font-variant-numeric:normal;font-size:11.5pt;line-height:1.62}
+.lead{font-size:11.7pt;line-height:1.6}h3{margin:21px 0 8px}
+#review .hero{margin:20px 0 16px;padding:21px 20px}
+table{font-size:10.35pt}th,td{padding:9px}
+.call{font-size:10.8pt;line-height:1.54}
+.note{font-size:9.6pt}
+}
+@media screen and (max-width:760px){.merge polygon{transform:translateX(276px)}}
+</style>
+</head>
+<body>
+<header><a href="index.html#week04">← 포트폴리오</a>
+<nav aria-label="4주 차 목차"><a href="#review">1단계 회고</a><a href="#design">SIEM 설계</a><a href="#comparison">Wazuh 비교</a><a href="#check">집계 검증</a></nav>
+<a href="week04.pdf" class="download">PDF 받기 ↓</a></header>
+<main>
+<section class="sheet" id="review" aria-labelledby="heading">
+<div class="line"><b>BLUE TEAM QUEST &nbsp; / &nbsp; 04</b><span>지형주 · 2026.12.28 – 2027.01.03</span></div>
+<h1 id="heading">로그가 없을 때 0건으로 표시해도 될까?</h1>
+<p class="lead">1단계 회고를 시작하면서 3주 차 기록을 다시 셌습니다. 로그 파일엔 119행이 있었지만 브라우저와 검사 프로그램이 보낸 HTTP 요청은 105건이었습니다. 차이가 난 14행에 이번 설계의 출발점이 있었습니다.</p>
+<div class="hero" aria-label="Windows 검사 기록 119행은 HTTP 요청 105건과 처리 이벤트 14건의 합"><div><strong>119</strong><span>Windows 로그 행</span></div><i>=</i><div><strong>105</strong><span>HTTP 요청</span></div><i>+</i><div><strong>14</strong><span>처리 이벤트</span></div></div>
+<p>로그인에 실패하면 앱은 실패 이벤트를 한 줄 쓰고, 그 요청의 응답이 401이었다는 기록을 한 줄 더 남겼습니다. 두 줄을 각각 실패로 세면 한 번의 시도가 두 번이 됩니다. 그래서 앞으로는 숫자를 보여 줄 때 무엇을 한 건으로 셌는지 함께 적기로 했습니다.</p>
+<h3><span>01</span>1주 차에 배운 것 · 200이 와도 본문을 확인하기</h3>
+<p>두 번째로 실습 환경을 다시 만드는 데 7분 17초가 걸렸습니다. 같은 결과를 되풀이할 수 있게 된 뒤에는 점검 프로그램 자체를 돌아봤습니다. 응답이 8바이트를 예고하고 3바이트에서 끊겨도 초안은 성공으로 처리했습니다. 길이를 대조하도록 고치자 정상 응답과 끊긴 응답을 구별할 수 있었습니다.</p>
+<h3><span>02</span>2주 차에 배운 것 · 저장된 글과 다음 초안을 따로 보기</h3>
+<p>이모지 300개를 넣었는데 250개만 남았습니다. 화면과 서버가 글자 수를 세는 단위가 달랐습니다. 또 첫 글의 저장이 끝나자 이미 쓰기 시작한 다음 글까지 지워졌습니다. 글자 수 단위를 맞추고 저장 요청 이후에 입력이 바뀌었는지 확인하도록 고쳤습니다. 이후 두 브라우저에서 첫 글의 저장과 다음 초안의 보존을 각각 확인했습니다.</p>
+<h3><span>03</span>3주 차에 배운 것 · 시각에는 출처를 붙이기</h3>
+<p>별도 VM 시험에서는 두 환경에서 HTTP 요청 28건과 처리 이벤트 12건이 남았습니다. 같은 순서로 동작했는데 VMware의 UTC 표시는 호스트보다 약 9시간 앞섰습니다. 원인은 확인하지 못했습니다. 순서를 대조할 때는 같은 회차의 행 번호를 사용하고 추정한 시각은 원본과 분리했습니다.</p>
+<p class="intro">이번 주에는 실행 중인 VM 두 대의 종료 기록이 비어 있었습니다. 전원 상태를 따로 확인하기 전까지는 로그 수집이 끊겼는지, 실행이 이어지고 있는지 알 수 없었습니다. 같은 빈칸에도 여러 설명이 가능했습니다.</p>
+<div class="call"><b>4주 차의 결정</b>　수집하지 않은 항목은 ‘미수집’으로 표시합니다. 수집 대상이었고 관측 범위까지 확인된 경우에만 0건이라고 적습니다. 이 기준을 다음 단계의 개인용 보안 정보 및 이벤트 관리 시스템(SIEM)에 적용합니다.</div>
+<div class="actions"><a href="index.html#evidence">1주 차 재구축</a><a href="index.html#week02-logs">2주 차 수정 기록</a><a href="week03.html#vm">3주 차 VM 비교</a></div>
+<div class="foot"><span>1단계 회고 · 인프라보안 15기</span><span>01 / 04</span></div>
+</section>
+<section class="sheet" id="design" aria-labelledby="design-title">
+<div class="line"><b>02 &nbsp; / &nbsp; DATA FLOW</b><span>개인용 SIEM 설계서 · 구성 요소와 데이터 흐름</span></div>
+<h2 id="design-title">세 종류의 기록을 한 화면에서 읽는 법</h2>
+<p class="lead">한 PC에서 파일을 읽고 분석하는 구조로 시작합니다. VM의 외부 네트워크와 공유 폴더는 그대로 끈 채, Windows에서 이미 확인할 수 있는 기록만 사용합니다.</p>
+<figure class="flow" aria-label="VM 전원, 방어 검사 집계, Windows 웹앱 기록이 검증과 정규화, SQLite 저장, 규칙 판정과 화면 조회로 이어지는 설계">
+<div class="inputs">
+<div><b>VM 전원 기록</b><small>호스트가 기록한 시작·종료</small></div>
+<div><b>전용 VM 검사 집계</b><small>확인된 회차의 건수만</small></div>
+<div><b>Windows 웹앱</b><small>시험별 요청·이벤트 JSONL</small></div>
+</div>
+<svg class="merge" viewBox="0 0 720 36" preserveAspectRatio="none" aria-hidden="true">
+<path d="M117 0 V14 M360 0 V14 M603 0 V14 H84 V26" fill="none" stroke="#4e9e8a" stroke-width="1.7"/>
+<polygon points="78,23 90,23 84,33" fill="#006958"/></svg>
+<ol class="chain">
+<li><span class="no">01</span><b>입력 검증</b><small>파일·필드 확인</small></li>
+<li><span class="no">02</span><b>정규화·저장</b><small>UTC · SQLite</small></li>
+<li><span class="no">03</span><b>규칙 판정</b><small>조건과 근거 연결</small></li>
+<li><span class="no">04</span><b>관제 화면</b><small>조회·검토·종결</small></li>
+</ol>
+<figcaption class="note">VM 두 입력은 일별 ZIP의 한 요약 파일에서 분리합니다. 웹앱 자료는 별도 경로로 받습니다.</figcaption>
+</figure>
+<h3>데이터 흐름과 중복 방지</h3>
+<table><thead><tr><th>입력</th><th>저장 단위와 식별 기준</th><th>처리 원칙</th></tr></thead><tbody>
+<tr><td>전원 기록</td><td data-caption="식별 기준">VM 구분과 호스트 시작 UTC로 한 회를 식별하고, 순번으로 이벤트를 구분합니다.</td><td data-caption="처리 원칙">같은 ZIP에 종료 행이 추가되면 기존 회차만 갱신합니다. 짧은 과거 기록이 최신 상태를 덮지 않게 합니다.</td></tr>
+<tr><td>방어 집계</td><td data-caption="식별 기준">전용 VM의 실행 회차별 검사 수, HTTP 상태별 건수, 처리 이벤트별 건수를 구분합니다.</td><td data-caption="처리 원칙">검증이 끝난 집계만 사용합니다. 개별 시각이나 사용자를 추정해 상세 행을 만들지 않습니다.</td></tr>
+<tr><td>웹앱 요청</td><td data-caption="식별 기준">시험 실행 번호, 검사 그룹, 요청 행 번호를 묶습니다. 연결된 이벤트 행 번호는 근거로 남깁니다.</td><td data-caption="처리 원칙">같은 검사에서 순서와 경로, 상태가 맞을 때만 두 행을 연결합니다. 요청 수에는 요청 행만 반영합니다.</td></tr>
+</tbody></table>
+<div class="grid">
+<div><b>경보에 남길 정보</b><p>규칙 이름, 기록 출처, 근거 행, 관찰 시각과 검토 상태를 저장합니다. 담당자가 확인한 뒤 종결 사유를 적습니다.</p></div>
+<div><b>공개 범위</b><p>사용자명, 쿠키, 비밀번호, 게시글 본문은 분석 대상에서 뺍니다. 원본은 PC에 두고 공개 페이지에는 건수와 해석만 싣습니다.</p></div>
+</div>
+<div class="call"><b>현재 구현 범위</b>　전원 기록 자동 저장과 ZIP 재입력 시험까지 확인했습니다. 웹앱 통합, 상시 저장, 경보 처리와 운영 화면은 5~8주 차에 구현할 계획입니다.</div>
+<div class="foot"><span>설계 v1 · Windows 호스트 1대 / VM 4대</span><span>02 / 04</span></div>
+</section>
+<section class="sheet" id="comparison" aria-labelledby="compare-title">
+<div class="line"><b>03 &nbsp; / &nbsp; COMPARISON</b><span>기존 SIEM 조사 · Wazuh 5.x 공식 문서 기준</span></div>
+<h2 id="compare-title">Wazuh에서 가져올 구조와 달리 설계할 부분</h2>
+<p class="lead">Wazuh는 단말에서 기록을 모으고, 형식을 정리하고, 검색과 탐지를 수행한 뒤 결과를 보여 줍니다. 개인 실습에서도 이 네 역할을 구분하되, 프로그램 사이의 전달 수단은 로컬 파일과 데이터베이스로 정했습니다.</p>
+<div class="wazuh" aria-label="Wazuh의 주요 구성 요소">
+<div><b>Agent</b><small>단말 기록 수집</small></div>
+<div><b>Manager</b><small>분석 가능한 형식으로 변환</small></div>
+<div><b>Indexer</b><small>색인·저장·규칙 평가</small></div>
+<div><b>Dashboard</b><small>검색·검토·관리</small></div>
+</div>
+<p class="note">위 화살표는 기록을 조회하는 대표 경로를 단순화한 것입니다. 대시보드는 인덱서에서 데이터를 조회하고, 관리 작업에는 매니저 API를 사용합니다.</p>
+<h3>기능별 비교표</h3>
+<table class="compare">
+<thead><tr><th>비교 항목</th><th>Wazuh 5.x</th><th>내 SIEM 설계</th></tr></thead>
+<tbody>
+<tr><td>수집 범위</td><td data-caption="Wazuh 5.x">에이전트가 단말의 시스템과 앱에서 보안 데이터를 수집합니다.</td><td data-caption="내 SIEM 설계">일별 VM 요약과 정해진 웹앱 시험 기록만 읽습니다. 기존 Ubuntu는 전원 상태만 기록합니다.</td></tr>
+<tr><td>전달 방법</td><td data-caption="Wazuh 5.x">에이전트에서 매니저로 전송하고, 매니저가 가공한 이벤트를 인덱서로 보냅니다.</td><td data-caption="내 SIEM 설계">Windows에서 갱신된 파일을 읽습니다. VM 안에 새 에이전트나 외부 통신 경로를 추가하지 않습니다.</td></tr>
+<tr><td>형식 통일</td><td data-caption="Wazuh 5.x">매니저의 정규화 엔진이 원본을 해석하고 공통 형식으로 바꾸며 관련 정보를 보강합니다.</td><td data-caption="내 SIEM 설계">출처, 수집 범위, 기준 시각을 구분합니다. 구조가 맞지 않는 ZIP은 제외하고 건수를 남깁니다.</td></tr>
+<tr><td>저장·검색</td><td data-caption="Wazuh 5.x">인덱서가 보안 이벤트와 탐지 결과 등을 색인해 검색을 지원합니다.</td><td data-caption="내 SIEM 설계">한 PC의 SQLite에서 VM 실행과 요청을 별도 표로 관리합니다. 같은 기록의 재입력은 한 번만 셉니다.</td></tr>
+<tr><td>탐지·검토</td><td data-caption="Wazuh 5.x">인덱서의 탐지기가 규칙을 적용하고 일치하면 탐지 결과를 생성합니다.</td><td data-caption="내 SIEM 설계">기록 누락과 요청 처리 오류를 구분합니다. 시험에서 의도한 결과는 조건과 대조한 뒤 별도로 표시합니다.</td></tr>
+<tr><td>조회·대응</td><td data-caption="Wazuh 5.x">대시보드에서 탐지 결과를 조회하고 관리합니다. 설정한 자동 대응도 지원합니다.</td><td data-caption="내 SIEM 설계">로컬 화면에 원인과 근거 행을 함께 보여 줍니다. 초기 버전은 담당자가 확인하고 기록을 종결합니다.</td></tr>
+<tr><td>배포·한계</td><td data-caption="Wazuh 5.x">중앙 구성 요소를 한 서버에 모으거나 여러 노드로 분리할 수 있습니다.</td><td data-caption="내 SIEM 설계">개인 PC 한 대에서 재현하기 쉽습니다. 호스트가 꺼지면 수집이 중단되고, 집계만으로 개별 요청을 복원할 수 없습니다.</td></tr>
+</tbody></table>
+<div class="call"><b>선택 근거</b>　현재 궁금한 것은 같은 로그를 두 번 읽었을 때 숫자가 달라지는지, 기록이 없는 이유를 구별할 수 있는지입니다. 그래서 파일을 다시 읽어도 같은 답을 내는지부터 시험했습니다.</div>
+<div class="sources"><b>Wazuh 공식 문서</b>
+<a href="https://documentation.wazuh.com/current/getting-started/architecture.html">아키텍처·데이터 흐름</a>
+<a href="https://documentation.wazuh.com/current/getting-started/components/wazuh-agent.html">Agent</a>
+<a href="https://documentation.wazuh.com/current/getting-started/components/wazuh-manager.html">Manager</a>
+<a href="https://documentation.wazuh.com/current/getting-started/components/wazuh-indexer.html">Indexer</a>
+<a href="https://documentation.wazuh.com/current/getting-started/components/wazuh-dashboard.html">Dashboard</a></div>
+<div class="foot"><span>문서 확인일 2026.12.28 · Wazuh 설치 시험 제외</span><span>03 / 04</span></div>
+</section>
+<section class="sheet" id="check" aria-labelledby="check-title">
+<div class="line"><b>04 &nbsp; / &nbsp; VALIDATION</b><span>설계 검증 · 2026.12.28 기준</span></div>
+<h2 id="check-title">같은 ZIP을 두 번 읽어도 실행은 5회</h2>
+<p class="lead">자동 저장한 ZIP 두 개에서 <code>summary.json</code>만 읽었습니다. 이 자료를 메모리 SQLite에 두 차례 반영했을 때 실행 5회와 전원 이벤트 8건이 그대로 유지됐습니다.</p>
+<div class="demo">
+<fieldset>
+<legend>실측 결과 비교</legend>
+<input id="once" type="radio" name="round" checked><label for="once">첫 번째 반영</label>
+<input id="again" type="radio" name="round"><label for="again">같은 자료 재반영</label>
+<div class="numbers"><div><strong>5</strong><small>실행 회차</small></div><div><strong>8</strong><small>전원 이벤트</small></div><div><strong>3</strong><small>종료 확인</small></div><div class="incomplete"><strong>2</strong><small>종료 미확인</small></div></div>
+<p class="initial result">처음 읽을 때 5회를 등록했습니다. 시작 5건과 종료 3건이 각각 한 행씩 남았습니다.</p>
+<p class="repeated result">재반영 결과　신규 0회 · 변경 0회 · 기존 5회 유지. 중복으로 늘어난 행은 없었습니다.</p>
+</fieldset>
+</div>
+<p class="note">화면은 검사 당시의 집계입니다. 다섯 회차 모두 전원만 수집한 VM이므로 HTTP 요청 수는 미수집입니다. 3주 차의 별도 VM 시험 40행도 이 집계에 더하지 않았습니다.</p>
+<p class="note">가상 자료로는 종료 기록 추가, 뒤늦은 집계 도착, 과거 상태 재입력을 검사했습니다. 예시 ZIP, 잘못된 시각, 중복 회차 등 받아들이면 안 되는 입력 10건을 모두 제외했습니다.</p>
+<h3><span>01</span>밀린 점검에서 발견한 가정</h3>
+<p>기존 자동 저장 시험은 네 VM이 모두 종료됐다고 가정했습니다. 그 때문에 두 VM이 켜져 있을 때 시험이 실패했습니다. 시험용 전원 기록을 분리하고 시작만 남은 상태를 따로 검사했습니다. 실제 VM을 끄지 않고도 시작, 종료, 재시작과 날짜 변경을 확인할 수 있었습니다.</p>
+<h3><span>02</span>관제 규칙 초안</h3>
+<table><thead><tr><th>관찰</th><th>판정 조건</th><th>화면에서 할 일</th></tr></thead>
+<tbody>
+<tr><td>종료 미확인</td><td data-caption="판정 조건">시작 이후 종료·중단·상태 저장 기록이 없습니다.</td><td data-caption="화면에서 할 일">마지막 관찰 시각과 전원 상태를 따로 확인합니다. 장애로 자동 판정하지 않습니다.</td></tr>
+<tr><td>검사 미확인</td><td data-caption="판정 조건">전용 VM 실행이 끝났지만 정해진 검사 집계를 확인할 수 없습니다.</td><td data-caption="화면에서 할 일">‘확인 안 됨’으로 남기고 같은 회차의 결과가 늦게 도착하면 갱신합니다.</td></tr>
+<tr><td>처리 기록 불일치</td><td data-caption="판정 조건">웹앱 검사에서 POST와 연결될 이벤트가 없거나 상태가 다릅니다.</td><td data-caption="화면에서 할 일">시험 그룹과 해당 행을 함께 표시하고 수집 누락과 앱 동작을 구분해 살핍니다.</td></tr>
+</tbody></table>
+<div class="call"><b>5~8주 차 계획</b>　5주 차에는 수집 전후 건수를 대조합니다. 6주 차에는 SQLite에 보존하고 검색합니다. 7주 차에는 판정 규칙을 검증하고, 8주 차에는 화면에서 근거 행까지 따라가도록 연결합니다.</div>
+<p class="note">미확인 항목　2주 차 개인 관찰·코드 설명과 3주 차 직접 실습 증빙은 이번 자동 검사로 확인할 수 없어 완료 집계에서 제외했습니다.</p>
+<div class="actions"><a href="#review">회고 첫머리로 ↑</a><a href="index.html#roadmap">13주 로드맵 →</a></div>
+<div class="foot"><span>집계 검증 · Python 3.12 / SQLite</span><span>04 / 04</span></div>
+</section>
+</main></body></html>

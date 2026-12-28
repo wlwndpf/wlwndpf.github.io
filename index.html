@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <meta name="description" content="지형주의 Blue Team Quest. Ubuntu 실습 환경 구축, 로그인과 게시판의 방어 검사, HTTP 응답과 이벤트를 대조한 보안관제 실습을 기록합니다.">
+  <meta name="description" content="지형주의 Blue Team Quest. Ubuntu 실습 환경 구축부터 웹앱 방어 검사, 로그 분석, Wazuh 구조를 참고한 개인용 SIEM 설계까지 기록합니다.">
   <meta name="referrer" content="no-referrer">
   <title>지형주 | Blue Team Quest · 보안 포트폴리오</title>
   <link rel="icon" href="assets/shield.svg" type="image/svg+xml">
   <link rel="preload" href="assets/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
   <script src="portfolio.js?v=5" defer></script>
 </head>
 <body>
@@ -74,7 +74,7 @@
           <h1 id="intro-title">안녕하세요,<br><span>지형주</span>입니다<span class="period">.</span></h1>
           <p>인프라보안 15기에서 보안관제를 공부합니다.<br>같은 오류를 다시 만들고, 수정 전후를 비교합니다.<br class="wide"> 목표는 고객의 로그인 문제를 더 빨리 발견하는 것입니다.</p>
           <div class="ctas">
-            <a class="btn primary" href="#week03">3주차 실습 보기<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="btn primary" href="#week04">4주차 회고와 설계<svg aria-hidden="true"><use href="#arrow"/></svg></a>
             <a class="btn secondary" href="#logs"><svg aria-hidden="true"><use href="#book"/></svg>문제 해결 로그</a>
           </div>
         </div>
@@ -90,11 +90,11 @@
       <div class="wrap content" id="dashboard">
         <div class="kicker"><span>01</span>Dashboard</div>
         <div class="title-row">
-          <div class="title"><h2 id="project-title">Blue Team Quest</h2><span class="status"><i></i>3주차 진행 중</span></div>
+          <div class="title"><h2 id="project-title">Blue Team Quest</h2><span class="status"><i></i>4주차 회고와 SIEM 설계</span></div>
           <div class="date"><svg aria-hidden="true"><use href="#date"/></svg>2026.12.07 <span>—</span> 2027.03.05 <em></em> 13주</div>
         </div>
         <div class="stats">
-          <a href="#roadmap"><div class="stat-top"><svg aria-hidden="true"><use href="#radar"/></svg>완료한 주차<svg aria-hidden="true"><use href="#link"/></svg></div><strong>01<small> / 13</small></strong><span class="ring" aria-hidden="true"></span><p>실습 랩 구축</p></a>
+          <a href="#roadmap"><div class="stat-top"><svg aria-hidden="true"><use href="#radar"/></svg>현재 주차<svg aria-hidden="true"><use href="#link"/></svg></div><strong>04<small> / 13</small></strong><span class="ring" aria-hidden="true"></span><p>1단계 회고와 SIEM 설계</p></a>
           <a href="#vms"><div class="stat-top"><svg aria-hidden="true"><use href="#stack"/></svg>1주차 가상머신<svg aria-hidden="true"><use href="#link"/></svg></div><strong>12<small>대</small></strong><p>Linux 6대 부팅 확인</p></a>
           <a href="#docker"><div class="stat-top"><svg aria-hidden="true"><use href="#cube"/></svg>Docker 검증<svg aria-hidden="true"><use href="#link"/></svg></div><strong>2<small> / 2</small></strong><p>두 환경 모두 HTTP 200</p></a>
           <a href="#observation"><div class="stat-top"><svg aria-hidden="true"><use href="#notebook"/></svg>오류 재현 검사<svg aria-hidden="true"><use href="#link"/></svg></div><strong>02<small>건</small></strong><p>수정 전후 비교 완료</p></a>
@@ -112,6 +112,7 @@
           <a href="week02-teams.html"><svg aria-hidden="true"><use href="#right"/></svg>실습 6건의 수정 전후 비교</a>
         </div>
         <a class="proof-link" href="#week03"><svg aria-hidden="true"><use href="#activity"/></svg><span><b>3주차 웹앱 로그 분석</b> <small>HTTP 요청 105건 · POST 요청과 처리 이벤트 14쌍 일치</small></span><strong>응답별 분석 보기<svg aria-hidden="true"><use href="#arrow"/></svg></strong></a>
+        <a class="proof-link" href="#week04"><svg aria-hidden="true"><use href="#flow"/></svg><span><b>4주차 1단계 회고와 SIEM 설계</b> <small>VM 전원 기록 8건 · Wazuh와 수집 구조 비교</small></span><strong>설계 근거 보기<svg aria-hidden="true"><use href="#arrow"/></svg></strong></a>
       </div>
     </section>
 
@@ -479,6 +480,35 @@
       </div>
     </section>
 
+    <section id="week04" aria-labelledby="w4-title">
+      <div class="wrap content">
+        <div class="kicker"><span>4주차</span>SIEM Design</div>
+        <div class="title-row">
+          <h2 id="w4-title">로그가 없을 때 0건으로 표시해도 될까?</h2>
+          <div class="date">2026.12.28 – 2027.01.03</div>
+        </div>
+        <p class="lead">3주차에는 HTTP 요청과 처리 이벤트를 따로 세야 정확한 요청 수를 알 수 있었습니다. 이번에는 보안 정보 및 이벤트 관리 시스템(SIEM)을 설계하면서, 각 자료로 어디까지 판단할 수 있는지 먼저 확인했습니다.</p>
+        <div class="w4-summary">
+          <figure class="w4-count">
+            <figcaption>VM 실행 5회 <span>ZIP 2개 · 전원 기록 8건</span></figcaption>
+            <div class="w4-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="w4-legend"><span>시작과 종료 <b>3회</b></span><span>시작만 확인 <b>2회</b></span></div>
+          </figure>
+          <div>
+            <h3>종료 기록이 없으면 ‘종료 미확인’으로</h3>
+            <p>시작만 기록된 두 회차의 현재 전원 상태는 이 자료로 알 수 없습니다. 또 두 ZIP에는 웹앱 기록이 없어 로그인 실패 건수는 ‘수집 안 함’으로 표시하기로 했습니다. 수집 여부를 확인해야 0건이라는 숫자에도 의미가 생깁니다.</p>
+          </div>
+        </div>
+        <a class="proof-link" href="week04.html#review"><svg aria-hidden="true"><use href="#book"/></svg><span><b>1단계 회고</b> <small>1~3주차 실습에서 찾은 설계 기준</small></span><strong>회고 읽기<svg aria-hidden="true"><use href="#right"/></svg></strong></a>
+        <div class="proof-links">
+          <a href="week04.html#design"><svg aria-hidden="true"><use href="#flow"/></svg>SIEM 구성과 데이터 흐름</a>
+          <a href="week04.html#comparison"><svg aria-hidden="true"><use href="#chart"/></svg>Wazuh 비교표</a>
+          <a href="week04.html#check"><svg aria-hidden="true"><use href="#shieldcheck"/></svg>ZIP 집계 검증</a>
+          <a href="week04.pdf"><svg aria-hidden="true"><use href="#notebook"/></svg>회고와 설계서 PDF</a>
+        </div>
+      </div>
+    </section>
+
     <section id="roadmap" aria-labelledby="roadmap-title">
       <div class="wrap content">
         <div class="kicker"><span>03</span>Roadmap</div>
@@ -513,8 +543,8 @@
           </article>
           <article data-stage="1">
             <div><strong>04주차</strong> <span>12.28 – 01.03</span></div>
-            <div><h3>보안 점검과 로그 비교</h3><p>격리한 환경에서 정상과 비정상 사례를 구분하고 수집할 필드를 고릅니다.</p><small class="output-label">예정 산출물 · 정상·이상 이벤트 비교표</small></div>
-            <span class="future">예정</span>
+            <div><h3>1단계 회고와 SIEM 설계</h3><p>VM 전원 기록을 대조해 수집 여부와 종료 상태를 구분하고, Wazuh와 개인용 SIEM의 데이터 흐름을 비교했습니다.</p><small class="output-label">12.28 회고 · 구성도 · Wazuh 비교표 · ZIP 집계 검증</small></div>
+            <a class="inline-link" href="#week04">4주차 설계 보기<svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </article>
           <article data-stage="2">
             <div><strong>05주차</strong> <span>01.04 – 01.10</span></div>
@@ -620,14 +650,14 @@
           <p class="lab-note">두 Ubuntu VM에서 같은 구조를 각각 실행했습니다. 웹서버의 호스트 공개 포트는 양쪽 모두 0개입니다.</p>
         </figure>
         <figure class="diagram" id="planned-lab">
-          <figcaption><svg aria-hidden="true"><use href="#flow"/></svg>2–12주차 설계안 <span>·</span> 구현 예정</figcaption>
+          <figcaption><svg aria-hidden="true"><use href="#flow"/></svg>웹앱 기록부터 대응까지 <span>·</span> 4주차 설계와 5–12주차 계획</figcaption>
           <div class="pipeline">
             <div><svg aria-hidden="true"><use href="#app"/></svg><b>웹앱</b><small>이벤트 기록</small></div><svg aria-hidden="true"><use href="#right"/></svg>
             <div><svg aria-hidden="true"><use href="#chart"/></svg><b>SIEM</b><small>수집과 규칙 탐지</small></div><svg aria-hidden="true"><use href="#right"/></svg>
             <div><svg aria-hidden="true"><use href="#activity"/></svg><b>ML</b><small>이상 패턴 비교</small></div><svg aria-hidden="true"><use href="#right"/></svg>
             <div><svg aria-hidden="true"><use href="#flow"/></svg><b>SOAR</b><small>승인과 대응 이력</small></div>
           </div>
-          <p class="lab-note">규칙과 모델이 찾은 경보를 한곳에서 비교하고, 담당자 확인을 거쳐 조치한 과정을 기록할 계획입니다.</p>
+          <p class="lab-note">4주차에는 웹앱과 VM 기록을 수집하는 흐름을 설계했습니다. 5주차부터 SIEM을 구축하고, 이후 규칙과 모델이 찾은 경보를 비교해 담당자의 판단과 조치 이력을 기록할 계획입니다.</p>
         </figure>
         <div class="subhead" id="vms"><h3>1주차 가상머신 12대 구성 현황</h3><span>2026.12.13 기준</span></div>
         <p class="hint">가상화 프로그램마다 독립된 가상 디스크로 6대씩 등록했습니다. Linux 6대는 부팅을 확인했고 Windows 6대는 설치를 준비했습니다.</p>
