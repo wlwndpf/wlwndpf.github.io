@@ -105,7 +105,7 @@
           <a href="#isolation"><svg aria-hidden="true"><use href="#shieldcheck"/></svg>두 내부망 비교</a>
           <a href="briefing.html"><svg aria-hidden="true"><use href="#chart"/></svg>투자자 발표 5장</a>
         </div>
-        <a class="proof-link" href="#week02"><svg aria-hidden="true"><use href="#app"/></svg><span><b>2주차 로그인과 게시판</b> <small>자동 테스트 34개 통과 · Chrome과 Edge 각 10단계 확인</small></span><strong>실습 기록 보기<svg aria-hidden="true"><use href="#arrow"/></svg></strong></a>
+        <a class="proof-link" href="#week02"><svg aria-hidden="true"><use href="#app"/></svg><span><b>2주차 로그인과 게시판</b> <small>자동 테스트 34개 통과 · Chrome·Edge 브라우저 자동 검사 각 10단계 통과</small></span><strong>자동 검사 기록 보기<svg aria-hidden="true"><use href="#arrow"/></svg></strong></a>
         <div class="proof-links">
           <a href="#week02-session"><svg aria-hidden="true"><use href="#app"/></svg>로그인 전후 10단계</a>
           <a href="#week02-teams"><svg aria-hidden="true"><use href="#flow"/></svg>레드팀·블루팀 교차 검증</a>
@@ -221,7 +221,7 @@
           <h2 id="w2-title">로그인에 실패하면 무엇이 남을까?</h2>
           <div class="date">2026.12.16 · 재검증</div>
         </div>
-        <p class="lead">로그인에 실패하면 서버에 실패 기록이 남지만 로그인 전에는 이 기록이 보이지 않았습니다. Chrome과 Edge에서 각각 임시 계정으로 검사했고, 로그에 시험용 비밀번호나 세션 값, 게시글 본문은 남지 않았습니다.</p>
+        <p class="lead">로그인 실패 기록은 로그인 전 화면에 표시되지 않습니다. Chrome과 Edge 브라우저 자동 검사에서 각각 임시 계정을 사용했습니다. 서버 이벤트 로그에는 요청 종류와 처리 결과만 기록하고 시험용 비밀번호, 세션 값, 게시글 본문은 기록하지 않습니다.</p>
         <div class="proof-story w2-proof">
           <div>
             <p class="round-tag">01 / 실제 웹앱 · WINDOWS</p>
@@ -229,7 +229,7 @@
             <ol class="test-flow" aria-label="웹앱 자동 검사 순서">
               <li class="away">로그인 실패<b>HTTP 401</b></li><li>로그인 성공<b>HTTP 200</b></li><li>게시글 등록<b>HTTP 201</b></li>
             </ol>
-            <p>Python으로 로그인과 게시판을 만들고 SQLite에 글을 저장했습니다. 요청 기록에는 시각과 요청 종류, 처리 결과를 남겼습니다. 로그아웃하면 글이 보이지 않고, 다시 로그인하면 작성한 글이 남아 있었습니다.</p>
+            <p>Python으로 로그인과 게시판을 만들고 SQLite에 글을 저장했습니다. 요청 기록에는 시각과 요청 종류, 처리 결과를 남겼습니다. 자동 검사에서 로그아웃 뒤 글이 보이지 않고, 다시 로그인하면 작성한 글이 남는 흐름을 확인했습니다.</p>
             <p class="fine">자동 테스트 34개가 모두 통과했습니다. 웹앱 13개, 교육용 모형 8개, 별빛 게시판 9개, 모의 판정 4개입니다. 비밀번호, 세션 값, 글 본문과 플래그가 이벤트 기록에 포함되지 않는지도 검사했습니다.</p>
           </div>
           <figure>
@@ -241,11 +241,11 @@
           </figure>
         </div>
         <div id="week02-session" role="region" aria-labelledby="ws-title">
-          <div class="ws-heading"><span class="ws-label">2026.12.16 · 실습 기록</span><span class="ws-browser">Chrome · Edge 각 10단계 통과</span></div>
+          <div class="ws-heading"><span class="ws-label">2026.12.16 · 브라우저 자동 검사</span><span class="ws-browser">Chrome · Edge 각 10단계 통과</span></div>
           <h3 id="ws-title">로그아웃하면 저장한 글도 사라질까?</h3>
-          <p>두 브라우저에서 같은 순서로 확인한 결과입니다. 단계를 선택하면 당시의 응답과 화면에 보인 건수가 바뀝니다.</p>
+          <p>두 브라우저에 자동화 스크립트로 같은 10단계를 적용한 기록입니다. 단계를 선택하면 당시의 응답과 화면에 보인 건수가 바뀝니다.</p>
           <div class="ws-trace">
-            <div role="group" aria-label="실습 단계 선택" class="ws-steps" hidden>
+            <div role="group" aria-label="자동 검사 단계 선택" class="ws-steps" hidden>
               <button type="button" data-step="1" aria-controls="ws-1" aria-pressed="false"><span>01</span>첫 화면</button>
               <button type="button" data-step="2" aria-controls="ws-2" aria-pressed="false"><span>02</span>로그인 실패</button>
               <button type="button" data-step="3" aria-controls="ws-3" aria-pressed="false"><span>03</span>로그인 성공</button>
@@ -442,7 +442,7 @@
             <p>입력할 때마다 수정 번호를 올리고 제출 시점과 번호가 같을 때만 입력창을 비웠습니다. 같은 지연을 적용해 <b>첫 글 저장과 다음 초안 보존</b>을 함께 확인했습니다.</p>
           </div>
         </details>
-        <p class="footnote">브라우저 자동 검사에서 새싹 이모지 300개가 모두 남았습니다. 저장 응답을 4초 늦춘 경우에도 다음 초안이 보존됐습니다. 수동 검증 결과는 아직 기록되지 않았습니다.</p>
+        <p class="footnote">브라우저 자동 검사에서 새싹 이모지 300개가 모두 남았습니다. 2주차 보존 검사는 저장 응답을 4초 늦춘 조건이며, 3주차에는 약 0.5초 지연 조건을 별도로 자동 검사했습니다. 두 기록에서 다음 초안은 보존됐습니다. 수동 검증 결과는 아직 기록되지 않았습니다.</p>
         <details class="rerun"><summary><svg aria-hidden="true"><use href="#notebook"/></svg><span class="subject">코드 해설 · 글 저장과 화면 표시를 어떻게 확인했나?</span><svg aria-hidden="true"><use href="#chev"/></svg></summary><div class="run-body"><p>브라우저와 서버는 이모지 길이를 같은 기준으로 셉니다. 서버는 글을 SQLite에 저장하고 201을 돌려줍니다. 화면은 저장된 본문을 글자로 표시하며 HTML 태그로 해석하지 않습니다.</p><p>저장 중 새 글을 쓰면 입력할 때마다 올라가는 수정 번호가 전송 시점과 달라집니다. 그래서 첫 글의 저장 성공 응답이 도착해도 새 초안을 지우지 않습니다. 공개 파일은 주소별 허용 목록으로 제공하고 폴더 목록은 제공하지 않습니다. 이 설명은 소스와 자동 검사에 근거하며 본인의 수동 관찰 기록은 따로 필요합니다.</p></div></details>
       </div>
     </section>
@@ -458,7 +458,7 @@
         <div class="w3-review">
           <div class="w3-count">
             <h3>서버 로그 119행</h3>
-            <p>Chrome과 Edge에서 각각 10단계를 실행했습니다. 로그인 제한과 DB 오류는 별도 임시 서버에서 확인했습니다.</p>
+            <p>Chrome과 Edge 브라우저 자동 검사에서 각각 10단계를 실행했습니다. 로그인 제한과 DB 오류도 별도 임시 서버에서 자동 검사했습니다.</p>
             <dl>
               <div><dt>HTTP 요청</dt><dd>105건</dd></div>
               <div><dt>처리 이벤트</dt><dd>14건</dd></div>
@@ -475,8 +475,8 @@
             </dl>
           </div>
         </div>
-        <p class="w3-scope">Windows 검사에서 여섯 건 모두 예상한 응답이었습니다. 별도로 VMware와 VirtualBox에서 각각 두 번 더 검사했습니다. HTTP 요청 28건의 처리 결과는 일치했지만 VMware 기록 시각은 약 9시간 앞섰습니다.</p>
-        <p class="footnote">기록을 다시 세면 400 이상인 행은 9개입니다. 그중 실제 HTTP 요청은 6건이고 나머지 3행은 같은 요청의 처리 이벤트입니다. 요청과 이벤트를 함께 세면 검토 대상 요청을 50% 많게 집계합니다. 이 검토는 기존 자동 검사 기록의 재분석이며 개인 직접 실습 증빙은 별도로 남아 있습니다.</p>
+        <p class="w3-scope">Windows 자동 검사에서 여섯 건 모두 예상한 응답이었습니다. 기존 VM 검사 기록에는 VMware와 VirtualBox에서 각각 두 차례 같은 조건을 실행한 결과가 있습니다. HTTP 요청 28건의 처리 결과는 일치했지만 VMware 기록 시각은 약 9시간 앞섰습니다.</p>
+        <p class="footnote">기록을 다시 세면 400 이상인 행은 9개입니다. 그중 실제 HTTP 요청은 6건이고 나머지 3행은 같은 요청의 처리 이벤트입니다. 요청과 이벤트를 함께 세면 검토 대상 요청을 50% 많게 집계합니다. 이 문서는 기존 자동 검사 기록의 재분석이며 본인 직접 실습 결과는 포함하지 않습니다. 원본 로그와 상세 해시 목록은 비공개 작업 기록에 보관합니다.</p>
         <div class="proof-links"><a href="week03.html#vm"><svg aria-hidden="true"><use href="#stack"/></svg>두 VM의 방어 검사와 로그 시각 비교</a></div>
         <a class="proof-link" href="week03.html"><svg aria-hidden="true"><use href="#flow"/></svg><span><b>네 직무에서 살펴본 로그</b> <small>보안관제 · 침해사고 대응 · 보안 엔지니어 · 웹 개발</small></span><strong>직무별 분석 보기<svg aria-hidden="true"><use href="#arrow"/></svg></strong></a>
       </div>
@@ -535,7 +535,7 @@
           </article>
           <article data-stage="1">
             <div><strong>02주차</strong> <span>12.14 – 12.20</span></div>
-            <div><h3>로그인과 게시판</h3><p>요청과 로그인 실패 기록을 대조했습니다. 로그인 제한과 폴더 목록 보호를 확인하고, 로그아웃과 재로그인 뒤에 어떤 글이 보이는지 검사했습니다.</p><small class="output-label">12.16 자동 검사 34개 통과 · 브라우저 2종 확인 · 직접 관찰 예정</small></div>
+            <div><h3>로그인과 게시판</h3><p>요청과 로그인 실패 기록을 대조했습니다. 로그인 제한과 폴더 목록 보호를 확인하고, 로그아웃과 재로그인 뒤에 어떤 글이 보이는지 검사했습니다.</p><small class="output-label">12.16 자동 테스트 34개 통과 · Chrome·Edge 자동 검사 각 10단계 · 수동 관찰 예정</small></div>
             <a class="inline-link" href="#week02-session">10단계 보기<svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </article>
           <article data-stage="1">
