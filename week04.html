@@ -125,11 +125,11 @@ table{font-size:10.35pt}th,td{padding:9px}
 <h3><span>01</span>1주 차에 배운 것 · 200이 와도 본문을 확인하기</h3>
 <p>두 번째로 실습 환경을 다시 만드는 데 7분 17초가 걸렸습니다. 같은 결과를 되풀이할 수 있게 된 뒤에는 점검 프로그램 자체를 돌아봤습니다. 응답이 8바이트를 예고하고 3바이트에서 끊겨도 초안은 성공으로 처리했습니다. 길이를 대조하도록 고치자 정상 응답과 끊긴 응답을 구별할 수 있었습니다.</p>
 <h3><span>02</span>2주 차에 확인한 수정 · 다음 초안 보존</h3>
-<p>이모지 300개를 넣었는데 250개만 남았습니다. 화면과 서버가 글자 수를 세는 단위가 달랐습니다. 또 첫 글의 저장이 끝나자 이미 쓰기 시작한 다음 글까지 지워졌습니다. 글자 수 단위를 맞추고 저장 요청 이후에 입력이 바뀌었는지 확인하도록 고쳤습니다. 두 브라우저에서 수정 결과를 확인했고 소스를 근거로 코드 해설을 작성했습니다. 개인 관찰 기록은 아직 확인되지 않았습니다.</p>
+<p>이모지 300개를 넣었는데 250개만 남았습니다. 화면과 서버가 글자 수를 세는 단위가 달랐습니다. 또 첫 글의 저장이 끝나자 이미 쓰기 시작한 다음 글까지 지워졌습니다. 글자 수 단위를 맞추고 저장 요청 이후에 입력이 바뀌었는지 확인하도록 고쳤습니다. Chrome·Edge 브라우저 자동 검사에서 수정 결과를 확인했고 소스를 근거로 코드 해설을 작성했습니다. 본인의 수동 관찰 기록은 아직 작성하지 않았습니다.</p>
 <h3><span>03</span>3주 차에 배운 것 · 시각에는 출처를 붙이기</h3>
-<p>별도 VM 시험에서는 두 환경에서 HTTP 요청 28건과 처리 이벤트 12건이 남았습니다. 같은 순서로 동작했는데 VMware의 UTC 표시는 호스트보다 약 9시간 앞섰습니다. 원인은 확인하지 못했습니다. 순서를 대조할 때는 같은 회차의 행 번호를 사용하고 추정한 시각은 원본과 분리했습니다. 3주 차 직접 실습과 당시 증빙은 별도 확인이 남았습니다.</p>
-<p class="intro">이번 주에는 실행 중인 VM 두 대의 종료 기록이 비어 있었습니다. 전원 상태를 따로 확인하기 전까지는 로그 수집이 끊겼는지, 실행이 이어지고 있는지 알 수 없었습니다. 같은 빈칸에도 여러 설명이 가능했습니다.</p>
-<div class="call"><b>4주 차의 결정</b>　수집하지 않은 항목은 ‘미수집’, 수집 대상이나 확인이 끝나지 않은 항목은 ‘미확인’으로 표시합니다. 관측 범위까지 확인된 경우에만 0건이라고 적습니다. 이 기준을 다음 단계의 개인용 SIEM에 적용합니다.</div>
+<p>12월 21일 별도 VM 시험에서는 두 환경에서 HTTP 요청 28건과 처리 이벤트 12건이 남았습니다. 같은 순서로 동작했는데 VMware의 UTC 표시는 호스트 수집 시각보다 약 9시간 앞섰습니다. 원인은 확인하지 못했습니다. 순서를 대조할 때는 같은 회차의 행 번호를 사용하고 추정한 시각은 원본과 분리했습니다. 3주 차 직접 실습과 당시 증빙은 아직 확인되지 않아 미완료로 두었습니다.</p>
+<p class="intro">12월 21~22일 ZIP을 28일에 점검했을 때는 두 실행 회차의 종료 기록이 비어 있었습니다. 전원 상태를 따로 확인하기 전까지는 로그 수집이 끊겼는지, 실행이 이어지고 있는지 알 수 없었습니다. 같은 빈칸에도 여러 설명이 가능했습니다.</p>
+<div class="call"><b>4주 차의 결정</b>　수집하지 않은 항목은 ‘미수집’, 수집 대상이지만 확인이 끝나지 않은 항목은 ‘미확인’으로 표시합니다. 관측 범위까지 확인된 경우에만 0건이라고 적습니다. 이 기준을 다음 단계의 개인용 SIEM에 적용합니다.</div>
 <div class="actions"><a href="index.html#evidence">1주 차 재구축</a><a href="index.html#week02-logs">2주 차 수정 기록</a><a href="week03.html#vm">3주 차 VM 비교</a></div>
 <div class="foot"><span>1단계 회고 · 인프라보안 15기</span><span>01 / 04</span></div>
 </section>
@@ -165,39 +165,39 @@ table{font-size:10.35pt}th,td{padding:9px}
 <div><b>공개 범위</b><p>입력 단계에서 사용자명, 쿠키, 비밀번호, 게시글 본문을 제외할 계획입니다. 원본은 PC에 두고 공개 페이지에는 건수와 해석만 싣습니다.</p></div>
 </div>
 <div class="call amber"><b>현재 구현 범위</b>　호스트 전원 기록의 일별 ZIP 자동 저장과 메모리 SQLite의 전원 요약 재입력 시험을 확인했습니다. 전용 VM의 직렬 파일 집계 코드는 구현됐지만 새 회차가 없어 실측 검증은 남았습니다. SIEM과 웹앱 연동, 파일 SQLite 영구 보존, 경보 처리와 운영 화면은 5~8주 차 계획입니다.</div>
-<div class="foot"><span>설계 v1.1 · Windows 호스트 1대 / VM 4대</span><span>02 / 04</span></div>
+<div class="foot"><span>설계 v1.1 · Windows 호스트 1대 / 기존 Ubuntu 2대·전용 VM 2대</span><span>02 / 04</span></div>
 </section>
 <section class="sheet" id="comparison" aria-labelledby="compare-title">
-<div class="line"><b>03 &nbsp; / &nbsp; COMPARISON</b><span>기존 SIEM 조사 · Wazuh 5.x 공식 문서 기준</span></div>
+<div class="line"><b>03 &nbsp; / &nbsp; COMPARISON</b><span>기존 SIEM 조사 · Wazuh 5.0 공식 문서 기준</span></div>
 <h2 id="compare-title">Wazuh에서 가져올 구조와 달리 설계할 부분</h2>
 <p class="lead">Wazuh는 단말에서 기록을 모으고, 형식을 정리하고, 검색과 탐지를 수행한 뒤 결과를 보여 줍니다. 개인 실습에서도 이 네 역할을 구분하되, 프로그램 사이의 전달 수단은 로컬 파일과 데이터베이스로 정했습니다.</p>
 <div class="wazuh" aria-label="Wazuh의 주요 구성 요소">
 <div><b>Agent</b><small>단말 기록 수집·점검</small></div>
-<div><b>Manager</b><small>정규화·일부 보안 검사</small></div>
+<div><b>Manager</b><small>정규화·보강·취약점 탐지</small></div>
 <div><b>Indexer</b><small>색인·저장·규칙 평가</small></div>
 <div><b>Dashboard</b><small>검색·검토·관리</small></div>
 </div>
 <p class="note">위 화살표는 수집부터 저장과 조회까지의 데이터 흐름을 단순화한 것입니다. 대시보드는 인덱서에서 데이터를 조회하고, 관리 작업에는 매니저 API를 사용합니다.</p>
 <h3>기능별 비교표</h3>
 <table class="compare">
-<thead><tr><th>비교 항목</th><th>Wazuh 5.x</th><th>내 SIEM 설계 · 계획</th></tr></thead>
+<thead><tr><th>비교 항목</th><th>Wazuh 5.0</th><th>내 SIEM 설계 · 계획</th></tr></thead>
 <tbody>
-<tr><td>수집 범위</td><td data-caption="Wazuh 5.x">에이전트가 단말의 시스템과 앱에서 보안 데이터를 수집합니다.</td><td data-caption="내 SIEM 계획">일별 VM 요약과 정해진 웹앱 시험 기록만 읽습니다. 기존 Ubuntu는 전원 상태만 기록합니다.</td></tr>
-<tr><td>전달 방법</td><td data-caption="Wazuh 5.x">에이전트에서 매니저로 전송하고, 매니저가 가공한 이벤트를 인덱서로 보냅니다.</td><td data-caption="내 SIEM 계획">Windows에서 갱신된 파일을 읽습니다. VM 안에 새 에이전트나 외부 통신 경로를 추가하지 않습니다.</td></tr>
-<tr><td>형식 통일</td><td data-caption="Wazuh 5.x">매니저의 정규화 엔진이 원본을 해석하고 공통 형식으로 바꾸며 관련 정보를 보강합니다.</td><td data-caption="내 SIEM 계획">출처, 수집 범위, 기준 시각을 구분합니다. 구조가 맞지 않는 ZIP은 제외하고 건수를 남깁니다.</td></tr>
-<tr><td>저장·검색</td><td data-caption="Wazuh 5.x">인덱서가 보안 이벤트와 탐지 결과 등을 색인해 검색을 지원합니다.</td><td data-caption="내 SIEM 계획">한 PC의 SQLite에서 VM 실행과 요청을 별도 표로 관리합니다. 같은 기록의 재입력은 한 번만 셉니다.</td></tr>
-<tr><td>탐지·검토</td><td data-caption="Wazuh 5.x">인덱서의 탐지기가 규칙 일치를 평가합니다. 매니저와 에이전트도 일부 보안 검사를 수행합니다.</td><td data-caption="내 SIEM 계획">기록 누락과 요청 처리 오류를 구분할 계획입니다. 시험의 기대 조건은 별도 입력으로 대조합니다.</td></tr>
-<tr><td>조회·대응</td><td data-caption="Wazuh 5.x">대시보드에서 탐지 결과를 조회합니다. 자동 대응은 탐지 결과가 매니저와 에이전트에 전달되어 실행됩니다.</td><td data-caption="내 SIEM 계획">로컬 화면에 원인과 근거 행을 함께 보여 줄 계획입니다. 초기 버전은 담당자가 확인하고 기록을 종결합니다.</td></tr>
-<tr><td>배포·한계</td><td data-caption="Wazuh 5.x">중앙 구성 요소를 한 서버에 모으거나 여러 노드로 분리할 수 있습니다.</td><td data-caption="내 SIEM 계획">개인 PC 한 대에서 재현하기 쉽습니다. 호스트가 꺼지면 수집이 중단되고, 집계만으로 개별 요청을 복원할 수 없습니다.</td></tr>
+<tr><td>수집 범위</td><td data-caption="Wazuh 5.0">에이전트가 단말의 시스템과 앱에서 보안 데이터를 수집합니다.</td><td data-caption="내 SIEM 계획">일별 VM 요약과 정해진 웹앱 시험 기록만 읽습니다. 기존 Ubuntu는 전원 상태만 기록합니다.</td></tr>
+<tr><td>전달 방법</td><td data-caption="Wazuh 5.0">에이전트에서 매니저로 전송하고, 매니저가 가공한 이벤트를 인덱서로 보냅니다.</td><td data-caption="내 SIEM 계획">Windows에서 갱신된 파일을 읽습니다. VM 안에 새 에이전트나 외부 통신 경로를 추가하지 않습니다.</td></tr>
+<tr><td>형식 통일</td><td data-caption="Wazuh 5.0">매니저의 정규화 엔진이 원본을 해석하고 공통 형식으로 바꾸며 관련 정보를 보강합니다.</td><td data-caption="내 SIEM 계획">출처, 수집 범위, 기준 시각을 구분합니다. 구조가 맞지 않는 ZIP은 제외하고 건수를 남깁니다.</td></tr>
+<tr><td>저장·검색</td><td data-caption="Wazuh 5.0">인덱서가 보안 이벤트와 탐지 결과 등을 색인해 검색을 지원합니다.</td><td data-caption="내 SIEM 계획">한 PC의 SQLite에서 VM 실행과 요청을 별도 표로 관리합니다. 같은 기록의 재입력은 한 번만 셉니다.</td></tr>
+<tr><td>탐지·검토</td><td data-caption="Wazuh 5.0">인덱서의 탐지기가 규칙 일치를 평가합니다. 매니저의 취약점 탐지와 에이전트의 설정 점검도 함께 쓰입니다.</td><td data-caption="내 SIEM 계획">기록 누락과 요청 처리 오류를 구분할 계획입니다. 시험의 기대 조건은 별도 입력으로 대조합니다.</td></tr>
+<tr><td>조회·대응</td><td data-caption="Wazuh 5.0">대시보드에서 탐지 결과를 조회합니다. 자동 대응은 인덱서가 대기열에 넣은 요청을 매니저가 에이전트에 보내 실행합니다.</td><td data-caption="내 SIEM 계획">로컬 화면에 원인과 근거 행을 함께 보여 줄 계획입니다. 초기 버전은 담당자가 확인하고 기록을 종결합니다.</td></tr>
+<tr><td>배포·한계</td><td data-caption="Wazuh 5.0">중앙 구성 요소를 한 서버에 모으거나 여러 노드로 분리할 수 있습니다.</td><td data-caption="내 SIEM 계획">개인 PC 한 대에서 재현하기 쉽습니다. 호스트가 꺼지면 수집이 중단되고, 집계만으로 개별 요청을 복원할 수 없습니다.</td></tr>
 </tbody></table>
 <div class="call"><b>선택 근거</b>　현재 궁금한 것은 같은 로그를 두 번 읽었을 때 숫자가 달라지는지, 기록이 없는 이유를 구별할 수 있는지입니다. 그래서 파일을 다시 읽어도 같은 답을 내는지부터 시험했습니다.</div>
 <div class="sources"><b>Wazuh 공식 문서</b>
-<a href="https://documentation.wazuh.com/current/getting-started/architecture.html">아키텍처·데이터 흐름</a>
-<a href="https://documentation.wazuh.com/current/getting-started/components/wazuh-agent.html">Agent</a>
-<a href="https://documentation.wazuh.com/current/getting-started/components/wazuh-manager.html">Manager</a>
-<a href="https://documentation.wazuh.com/current/getting-started/components/wazuh-indexer.html">Indexer</a>
-<a href="https://documentation.wazuh.com/current/getting-started/components/wazuh-dashboard.html">Dashboard</a></div>
-<div class="foot"><span>문서 확인일 2026.12.28 · Wazuh 설치 시험 제외</span><span>03 / 04</span></div>
+<a href="https://documentation.wazuh.com/5.0/getting-started/architecture.html">아키텍처·데이터 흐름</a>
+<a href="https://documentation.wazuh.com/5.0/getting-started/components/wazuh-agent.html">Agent</a>
+<a href="https://documentation.wazuh.com/5.0/getting-started/components/wazuh-manager.html">Manager</a>
+<a href="https://documentation.wazuh.com/5.0/getting-started/components/wazuh-indexer.html">Indexer</a>
+<a href="https://documentation.wazuh.com/5.0/getting-started/components/wazuh-dashboard.html">Dashboard</a></div>
+<div class="foot"><span>문서 확인일 2026.12.28(5.0 기준) · Wazuh 설치 시험 제외</span><span>03 / 04</span></div>
 </section>
 <section class="sheet" id="check" aria-labelledby="check-title">
 <div class="line"><b>04 &nbsp; / &nbsp; VALIDATION</b><span>설계 검증 · 2026.12.28 기준</span></div>
@@ -214,18 +214,18 @@ table{font-size:10.35pt}th,td{padding:9px}
 </fieldset>
 </div>
 <p class="note">12월 21일 ZIP은 실행 1회·전원 2건, 22일 ZIP은 실행 4회·전원 6건입니다. 다섯 회차 모두 전원만 수집한 VM이어서 HTTP 요청 수와 전용 VM 검사 집계는 미수집입니다. 3주 차 별도 시험 40행은 더하지 않았습니다. 파일 DB 영구 저장은 6주 차 계획입니다.</p>
-<p class="note">가상 자료로는 종료 추가, 지연 도착, 과거 상태 재입력을 검사했습니다. 예시, 잘못된 형식·VM·시각·순서·집계와 한 요약 파일 안의 회차 키 중복 등 오류 입력 10건을 제외했습니다. 실측 ZIP의 정상 재입력은 유지했습니다.</p>
+<p class="note">가상 자료로는 종료 추가, 지연 도착, 과거 상태 재입력을 검사했습니다. 예시 표시 자료와 잘못된 형식·VM·시각·순서·집계, 한 요약 파일 안의 회차 키 중복 등 오류 입력 10종(각 1건)을 제외했습니다. 실측 ZIP의 정상 재입력은 유지했습니다.</p>
 <h3><span>01</span>밀린 점검에서 발견한 가정</h3>
-<p>기존 자동 저장 시험은 네 VM이 모두 종료됐다고 가정했습니다. 그 때문에 두 VM이 켜져 있을 때 시험이 실패했습니다. 시험용 전원 기록을 분리하고 시작만 남은 상태를 따로 검사했습니다. 실제 VM을 끄지 않고도 시작, 종료, 재시작과 날짜 변경을 확인할 수 있었습니다.</p>
+<p>기존 자동 저장 시험은 감시 대상 VM 네 대가 모두 종료됐다고 가정했습니다. 그 때문에 호스트에서 두 VM이 실행 중일 때(시작 기록만 있는 상태) 시험이 실패했습니다. 시험용 전원 기록을 분리하고 시작만 남은 상태를 따로 검사했습니다. 실제 VM을 끄지 않고도 시작, 종료, 재시작과 날짜 변경을 확인할 수 있었습니다.</p>
 <h3><span>02</span>관제 규칙 초안 · 구현 및 검증 전</h3>
 <table><thead><tr><th>관찰</th><th>판정 조건</th><th>화면에서 할 일</th></tr></thead>
 <tbody>
 <tr><td>종료 미확인</td><td data-caption="판정 조건">시작 이후 종료·중단·상태 저장 기록이 없습니다.</td><td data-caption="화면에서 할 일">마지막 관찰 시각과 전원 상태를 따로 확인합니다. 장애로 자동 판정하지 않습니다.</td></tr>
-<tr><td>검사 미확인</td><td data-caption="판정 조건">전용 VM 실행이 끝났지만 정해진 검사 집계를 확인할 수 없습니다.</td><td data-caption="화면에서 할 일">‘확인 안 됨’으로 남기고 같은 회차의 결과가 늦게 도착하면 갱신합니다.</td></tr>
+<tr><td>검사 미확인</td><td data-caption="판정 조건">전용 VM 실행이 끝났지만 정해진 검사 집계를 확인할 수 없습니다.</td><td data-caption="화면에서 할 일">‘미확인’(‘검사 미확인’)으로 남기고 같은 회차의 결과가 늦게 도착하면 갱신합니다.</td></tr>
 <tr><td>처리 기록 불일치</td><td data-caption="판정 조건">웹앱 검사에서 POST와 연결될 이벤트가 없거나 상태가 다릅니다.</td><td data-caption="화면에서 할 일">시험 그룹과 해당 행을 함께 표시하고 수집 누락과 앱 동작을 구분해 살핍니다.</td></tr>
 </tbody></table>
 <div class="call plan"><b>5~8주 차 계획</b>　5주 차에는 이미 구현된 전용 VM 집계 경로의 새 회차를 확인하고 수집 전후 건수를 대조합니다. 6주 차에는 웹앱 자료를 통합하고 SQLite에 보존합니다. 7주 차에는 경보 이력과 판정 규칙을 검증하고, 8주 차에는 화면에서 근거 행까지 연결합니다.</div>
-<p class="note">이월 항목　2주 차 코드 해설은 작성했습니다. 2주 차 개인 관찰과 3주 차 직접 실습의 당시 증빙은 아직 확인되지 않아 미완료로 관리합니다.</p>
+<p class="note">이월 항목　2주 차 코드 해설은 소스와 자동 검사 근거로 작성했습니다. 2주 차 본인의 수동 관찰 기록과 3주 차 직접 실습의 당시 증빙은 아직 작성·확인되지 않아 미완료로 관리합니다.</p>
 <div class="actions"><a href="#review">회고 첫머리로 ↑</a><a href="index.html#roadmap">13주 로드맵 →</a></div>
 <div class="foot"><span>집계 검증 · Python 3.12 / SQLite</span><span>04 / 04</span></div>
 </section>

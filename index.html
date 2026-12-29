@@ -148,7 +148,7 @@
             <figcaption><span>02</span><div><b>점검 프로그램 수정 전후 비교</b><small>반례 2건 · 단위 테스트 7개 통과</small></div></figcaption>
           </figure>
         </div>
-        <div class="timing" aria-label="2차 실행의 시작 후 경과 시간"><span><b>1:24</b> 빈 디스크 확인</span><span><b>5:23</b> OS 설치 완료</span><span><b>6:18</b> HTTP 검사 통과</span><span><b>7:17</b> VM 종료 확인</span></div>
+        <div class="timing" aria-label="2차 실행의 시작 후 경과 시간"><span><b>1:24</b> 빈 디스크 확인</span><span><b>5:23</b> OS 설치 완료</span><span><b>6:18</b> HTTP 검사 통과</span><span><b>7:17</b> VM 종료·등록 해제</span></div>
         <p class="footnote">새 Ubuntu VM에서 자동 검사가 끝난 직후 캡처한 콘솔입니다. 화면에 검사 결과만 출력해 원본 로그와 내부 주소가 포함되지 않도록 했습니다.</p>
 
         <div class="proof-story" id="replay">
@@ -195,7 +195,7 @@
         <details class="rerun" id="automation">
           <summary><svg aria-hidden="true"><use href="#terminal"/></svg><span class="subject">한 명령으로 랩을 다시 만드는 방법</span><svg aria-hidden="true"><use href="#chev"/></svg></summary>
           <div class="run-body">
-            <p>Windows PC의 비공개 실습 저장소에서 아래 명령을 실행합니다. VirtualBox와 Ubuntu 설치 ISO, Docker 패키지 4개, 이미지 파일 3개, Compose 설정을 로컬에 미리 준비했습니다.</p>
+            <p>Windows PC의 비공개 실습 저장소에서 아래 명령을 실행합니다. VirtualBox와 Ubuntu 설치 ISO, Docker 패키지 4개, 이미지 파일 3개(Ubuntu 24.04·웹서버·점검기), Compose 설정을 로컬에 미리 준비했습니다.</p>
             <div class="snippet"><pre><code>pwsh -NoProfile -File .\rebuild.ps1</code></pre><button type="button" class="copy-code" hidden><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">복사</span></button></div>
             <p>PowerShell이 외부 네트워크 어댑터 없이 새 VM을 만듭니다. 설치 프로그램은 빈 가상 디스크가 하나일 때만 진행합니다. 설치 DVD를 분리하고 새로 설치한 Ubuntu에서 두 컨테이너와 Python 검사를 실행합니다.</p>
             <p>검사가 끝나면 실습용 VM이 종료되고 등록이 해제됩니다. 디스크와 증빙은 PC에 남습니다. 기존에 등록한 12대는 이 자동화의 대상에서 제외했습니다.</p>
@@ -320,7 +320,7 @@
         </div>
             </div>
           </div>
-          <p class="ws-foot">브라우저별로 POST 요청 6건의 응답과 서버 이벤트가 모두 일치했습니다. 화면의 이벤트 건수에는 페이지를 여는 동안 발생한 파일 요청도 포함됩니다.</p>
+          <p class="ws-foot">브라우저별로 POST 요청 6건의 응답과 서버 이벤트가 모두 일치했습니다. 화면의 ‘보이는 이벤트’ 건수에는 페이지를 여는 동안 발생한 파일 요청도 포함되며, 3·4주차의 ‘처리 이벤트(14건)’는 POST 처리 기록만 따로 센 값입니다.</p>
         </div>
         <div class="w2-checks" id="week02-defense">
           <p class="round-tag">02 / 방어 검사 · 3건 통과</p>
@@ -393,7 +393,7 @@
             <h3>그림 목록에 왜 한 작품이 더 보일까?</h3>
             <p>그림 목록은 두 모드 모두 열렸지만 취약 모드에는 비공개 작품의 제목까지 보였습니다. 이 예시처럼 공개 범위, 중복 투표, 칸 수, 전시 승인, 퀴즈 기회를 같은 입력으로 비교했습니다.</p>
             <div class="w2-pair"><div>취약 모드<strong>그림 3개 표시</strong>다섯 카드에서 플래그 5개</div><div>안전 모드<strong>공개 그림 2개</strong>다섯 카드에서 플래그 0개</div></div>
-            <p class="fine">안전 모드에서 카드별로 8회씩 입력하는 모든 순서 7,330개를 검사했고 규칙 위반은 없었습니다. 이 플래그는 로그인 세션 안의 교육용 카드에서만 발급됩니다.</p>
+            <p class="fine">안전 모드에서 다섯 카드에 8회씩 입력하는 모든 순서 합계 7,330개를 자동 검사했고 규칙 위반은 없었습니다. 이 플래그는 로그인 세션 안의 교육용 카드에서만 발급됩니다.</p>
           </div>
           <figure>
             <button class="enlarge" type="button" aria-haspopup="dialog" aria-label="별빛 게시판 전후 비교 확대">
@@ -406,12 +406,12 @@
         <div class="w2-checks" id="week02-teams" role="region" aria-labelledby="w2-teams-title">
           <p class="round-tag">05 / 레드팀과 블루팀 · Ubuntu 24.04</p>
           <h3 id="w2-teams-title">한 장 더 발급된 입장권을 찾아낼 수 있을까?</h3>
-          <p>한 회차에 다섯 장만 발급해야 하는데 여섯 번째 요청도 통과했습니다. VirtualBox의 레드팀이 이 결과를 보내자 VMware의 블루팀은 한도 초과로 판정했습니다. 수정 후에는 여섯 번째 발급이 거절됐고 다음 회차의 첫 표는 정상 발급됐습니다.</p>
+          <p>한 회차에 다섯 장만 발급해야 하는데 여섯 번째 요청도 통과했습니다. VirtualBox의 레드팀 스크립트가 이 결과를 보내자 VMware의 블루팀 스크립트는 한도 초과로 판정했습니다. 수정 후에는 여섯 번째 발급이 거절됐고 다음 회차의 첫 표는 정상 발급됐습니다.</p>
           <div class="w2-grid">
             <article>
               <h4><svg aria-hidden="true"><use href="#stack"/></svg>레드팀 · VirtualBox</h4>
               <strong>6개 사례 전송</strong>
-              <p>입장권 발급, 저장한 글의 서식, 카드 목록에서 결함과 정상 동작을 한 쌍씩 관찰했습니다.</p>
+              <p>입장권 발급, 저장한 글의 서식, 카드 목록에서 결함과 정상 동작을 한 쌍씩 자동 실행해 기록했습니다.</p>
             </article>
             <article>
               <h4><svg aria-hidden="true"><use href="#shieldcheck"/></svg>블루팀 · VMware</h4>
@@ -438,12 +438,12 @@
         <details class="rerun">
           <summary><svg aria-hidden="true"><use href="#notebook"/></svg><span class="subject">오류 02 · 첫 글을 저장하다 다음 초안이 사라졌다</span><svg aria-hidden="true"><use href="#chev"/></svg></summary>
           <div class="run-body">
-            <p>저장 응답을 0.5초 늦춘 뒤 다음 글을 쓰자, 늦게 도착한 성공 응답이 새 초안까지 지웠습니다. 초안 코드는 입력창의 내용이 바뀌었는지 확인하지 않았습니다.</p>
-            <p>입력할 때마다 수정 번호를 올리고 제출 시점과 번호가 같을 때만 입력창을 비웠습니다. 같은 지연을 적용해 <b>첫 글 저장과 다음 초안 보존</b>을 함께 확인했습니다.</p>
+            <p>저장 응답이 늦게 도착하는 동안 다음 글을 쓰자, 뒤늦은 성공 응답이 새 초안까지 지웠습니다. 초안 코드는 입력창의 내용이 바뀌었는지 확인하지 않았습니다.</p>
+            <p>입력할 때마다 수정 번호를 올리고 제출 시점과 번호가 같을 때만 입력창을 비웠습니다. 저장 응답 지연 조건(2주차 자동 검사 4초, 3주차 재검사 약 0.5초)에서 <b>첫 글 저장과 다음 초안 보존</b>을 자동 검사로 확인했습니다.</p>
           </div>
         </details>
-        <p class="footnote">브라우저 자동 검사에서 새싹 이모지 300개가 모두 남았습니다. 2주차 보존 검사는 저장 응답을 4초 늦춘 조건이며, 3주차에는 약 0.5초 지연 조건을 별도로 자동 검사했습니다. 두 기록에서 다음 초안은 보존됐습니다. 수동 검증 결과는 아직 기록되지 않았습니다.</p>
-        <details class="rerun"><summary><svg aria-hidden="true"><use href="#notebook"/></svg><span class="subject">코드 해설 · 글 저장과 화면 표시를 어떻게 확인했나?</span><svg aria-hidden="true"><use href="#chev"/></svg></summary><div class="run-body"><p>브라우저와 서버는 이모지 길이를 같은 기준으로 셉니다. 서버는 글을 SQLite에 저장하고 201을 돌려줍니다. 화면은 저장된 본문을 글자로 표시하며 HTML 태그로 해석하지 않습니다.</p><p>저장 중 새 글을 쓰면 입력할 때마다 올라가는 수정 번호가 전송 시점과 달라집니다. 그래서 첫 글의 저장 성공 응답이 도착해도 새 초안을 지우지 않습니다. 공개 파일은 주소별 허용 목록으로 제공하고 폴더 목록은 제공하지 않습니다. 이 설명은 소스와 자동 검사에 근거하며 본인의 수동 관찰 기록은 따로 필요합니다.</p></div></details>
+        <p class="footnote">브라우저 자동 검사에서 새싹 이모지 300개가 모두 남았습니다. 2주차 보존 검사는 저장 응답을 4초 늦춘 조건이며, 3주차에는 약 0.5초 지연 조건을 별도로 자동 검사했습니다. 두 기록에서 다음 초안은 보존됐습니다. 본인의 수동 관찰 기록은 아직 작성하지 않았습니다.</p>
+        <details class="rerun"><summary><svg aria-hidden="true"><use href="#notebook"/></svg><span class="subject">코드 해설 · 글 저장과 화면 표시를 어떻게 확인했나?</span><svg aria-hidden="true"><use href="#chev"/></svg></summary><div class="run-body"><p>브라우저와 서버는 이모지 길이를 같은 기준으로 셉니다. 서버는 글을 SQLite에 저장하고 201을 돌려줍니다. 화면은 저장된 본문을 글자로 표시하며 HTML 태그로 해석하지 않습니다.</p><p>저장 중 새 글을 쓰면 입력할 때마다 올라가는 수정 번호가 전송 시점과 달라집니다. 그래서 첫 글의 저장 성공 응답이 도착해도 새 초안을 지우지 않습니다. 공개 파일은 주소별 허용 목록으로 제공하고 폴더 목록은 제공하지 않습니다. 이 설명은 소스와 자동 검사에 근거하며 본인의 수동 관찰 기록은 아직 작성하지 않았습니다.</p></div></details>
       </div>
     </section>
 
@@ -475,8 +475,8 @@
             </dl>
           </div>
         </div>
-        <p class="w3-scope">Windows 자동 검사에서 여섯 건 모두 예상한 응답이었습니다. 기존 VM 검사 기록에는 VMware와 VirtualBox에서 각각 두 차례 같은 조건을 실행한 결과가 있습니다. HTTP 요청 28건의 처리 결과는 일치했지만 VMware 기록 시각은 약 9시간 앞섰습니다.</p>
-        <p class="footnote">기록을 다시 세면 400 이상인 행은 9개입니다. 그중 실제 HTTP 요청은 6건이고 나머지 3행은 같은 요청의 처리 이벤트입니다. 요청과 이벤트를 함께 세면 검토 대상 요청을 50% 많게 집계합니다. 이 문서는 기존 자동 검사 기록의 재분석이며 본인 직접 실습 결과는 포함하지 않습니다. 원본 로그와 상세 해시 목록은 비공개 작업 기록에 보관합니다.</p>
+        <p class="w3-scope">Windows 자동 검사에서 여섯 건 모두 예상한 응답이었습니다. 12월 21일 별도 VM 자동 검사 기록에는 VMware와 VirtualBox에서 각각 두 차례 같은 조건을 실행한 결과가 있습니다. HTTP 요청 28건의 처리 결과는 일치했지만 VMware의 UTC 표시는 호스트 수집 시각보다 약 9시간 앞섰습니다(원인 미확인).</p>
+        <p class="footnote">POST 요청과 처리 이벤트 14쌍은 Chrome·Edge 각 6건과 로그인 제한 임시 서버 2건입니다. 400 이상인 행은 9개이며, 그중 실제 HTTP 요청은 6건이고 나머지 3행(401 2행, 429 1행)은 같은 요청의 처리 이벤트입니다. 요청과 이벤트를 함께 세면 검토 대상 요청을 50% 많게 집계합니다. 이 문서는 기존 자동 검사 기록의 재분석이며 본인 직접 실습 결과는 포함하지 않습니다. 원본 로그와 상세 해시 목록은 비공개 작업 기록에 보관합니다.</p>
         <div class="proof-links"><a href="week03.html#vm"><svg aria-hidden="true"><use href="#stack"/></svg>두 VM의 방어 검사와 로그 시각 비교</a></div>
         <a class="proof-link" href="week03.html"><svg aria-hidden="true"><use href="#flow"/></svg><span><b>네 직무에서 살펴본 로그</b> <small>보안관제 · 침해사고 대응 · 보안 엔지니어 · 웹 개발</small></span><strong>직무별 분석 보기<svg aria-hidden="true"><use href="#arrow"/></svg></strong></a>
       </div>
@@ -498,7 +498,7 @@
           </figure>
           <div>
             <h3>종료 기록이 없으면 ‘종료 미확인’으로</h3>
-            <p>시작만 기록된 두 회차의 현재 전원 상태는 이 자료로 알 수 없습니다. 또 두 ZIP에는 웹앱 기록이 없어 로그인 실패 건수는 ‘수집 안 함’으로 표시하기로 했습니다. 수집 여부를 확인해야 0건이라는 숫자에도 의미가 생깁니다.</p>
+            <p>시작만 기록된 두 회차의 현재 전원 상태는 이 자료로 알 수 없습니다. 또 두 ZIP에는 웹앱 기록이 없어 로그인 실패 건수는 ‘미수집’으로 표시하기로 했습니다. 수집 여부를 확인해야 0건이라는 숫자에도 의미가 생깁니다.</p>
           </div>
         </div>
         <a class="proof-link" href="week04.html#review"><svg aria-hidden="true"><use href="#book"/></svg><span><b>1단계 회고</b> <small>1~3주차 실습에서 찾은 설계 기준</small></span><strong>회고 읽기<svg aria-hidden="true"><use href="#right"/></svg></strong></a>
@@ -521,7 +521,7 @@
         <p class="lead">웹앱에서 수집한 로그로 탐지 규칙을 만들고, 이상 징후를 발견하면 대응하는 시스템까지 연결합니다.</p>
         <div class="roadmap" role="group" aria-label="단계별 일정">
           <button data-phase="0" aria-pressed="false" aria-controls="weeks"><svg aria-hidden="true"><use href="#computer"/></svg><span>1주</span><b>실습 랩 구축</b></button>
-          <button data-phase="1" aria-pressed="true" aria-controls="weeks"><svg aria-hidden="true"><use href="#app"/></svg><span>2–4주</span><b>웹앱 개발</b></button>
+          <button data-phase="1" aria-pressed="true" aria-controls="weeks"><svg aria-hidden="true"><use href="#app"/></svg><span>2–4주</span><b>웹앱·회고·설계</b></button>
           <button data-phase="2" aria-pressed="false" aria-controls="weeks"><svg aria-hidden="true"><use href="#chart"/></svg><span>5–8주</span><b>SIEM 구축</b></button>
           <button data-phase="3" aria-pressed="false" aria-controls="weeks"><svg aria-hidden="true"><use href="#activity"/></svg><span>9–10주</span><b>ML 이상 탐지</b></button>
           <button data-phase="4" aria-pressed="false" aria-controls="weeks"><svg aria-hidden="true"><use href="#flow"/></svg><span>11–12주</span><b>SOAR 구현</b></button>
@@ -535,7 +535,7 @@
           </article>
           <article data-stage="1">
             <div><strong>02주차</strong> <span>12.14 – 12.20</span></div>
-            <div><h3>로그인과 게시판</h3><p>요청과 로그인 실패 기록을 대조했습니다. 로그인 제한과 폴더 목록 보호를 확인하고, 로그아웃과 재로그인 뒤에 어떤 글이 보이는지 검사했습니다.</p><small class="output-label">12.16 자동 테스트 34개 통과 · Chrome·Edge 자동 검사 각 10단계 · 수동 관찰 예정</small></div>
+            <div><h3>로그인과 게시판</h3><p>요청과 로그인 실패 기록을 대조했습니다. 로그인 제한과 폴더 목록 보호를 확인하고, 로그아웃과 재로그인 뒤에 어떤 글이 보이는지 검사했습니다.</p><small class="output-label">12.16 자동 테스트 34개 통과 · Chrome·Edge 자동 검사 각 10단계 · 본인 수동 관찰 미작성</small></div>
             <a class="inline-link" href="#week02-session">10단계 보기<svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </article>
           <article data-stage="1">

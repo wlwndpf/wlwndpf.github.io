@@ -182,14 +182,14 @@
       <div class="body">
         <p class="key">02 · REPRODUCIBILITY</p>
         <h2 id="rebuild-title">같은 조건에서 다시 실험할 수 있을까?</h2>
-        <p class="lead">한 명령으로 새 VirtualBox 가상머신 한 대에 Ubuntu와 Docker를 설치했습니다. 두 차례 모두 빈 디스크에서 시작해 웹 응답과 코드 검사를 통과했습니다.</p>
+        <p class="lead">한 명령으로 새 VirtualBox 가상머신 한 대에 Ubuntu와 Docker를 설치했습니다. 기본 재구축 두 차례 모두 빈 디스크에서 시작해 웹 응답과 코드 검사를 통과했습니다.</p>
         <p class="duration">7<small>분</small> 17<small>초</small></p>
-        <p class="note">두 번째 실행에서 준비된 설치 자료 검사부터 VM 종료와 등록 해제까지 걸린 시간입니다. 첫 번째 실행은 6분 33초였습니다.</p>
+        <p class="note">두 번째 실행에서 준비된 설치 자료 검사부터 VM 종료와 등록 해제까지 걸린 시간입니다. 첫 번째 실행은 6분 33초였고, 내부망 격리 대조를 포함한 세 번째 실행은 6분 56초였습니다.</p>
         <ol class="steps" aria-label="두 번째 실행의 단계별 누적 경과 시간">
           <li><b>1:24</b>빈 디스크 확인</li>
           <li><b>5:23</b>Ubuntu 설치 완료</li>
           <li><b>6:18</b>웹 응답 검사 통과</li>
-          <li><b>7:17</b>VM 등록 해제</li>
+          <li><b>7:17</b>VM 종료·등록 해제</li>
         </ol>
       </div>
       <footer><span class="folio">02 / 05</span><div class="links"><a href="#intro">↑ 이전</a><a href="#web">웹 응답 검증 ↓</a></div></footer>
